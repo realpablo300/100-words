@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -52,3 +54,22 @@ jobs:
           name: Polski100Slow-Release-APK
           path: app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION_NAME=$(grep -E 'versionName[[:space:]]+["'\'']' app/build.gradle | head -n1 | sed -E 's/.*versionName[[:space:]]+["'\'']([^"'\'']+)["'\''].*/\1/')
+          VERSION_CODE=$(grep -E 'versionCode[[:space:]]+[0-9]+' app/build.gradle | head -n1 | sed -E 's/.*versionCode[[:space:]]+([0-9]+).*/\1/')
+          TAG="v${VERSION_NAME}"
+          APK_NAME="Polski100Slow-${TAG}.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$APK_NAME"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK_NAME" --clobber
+          else
+            gh release create "$TAG" "$APK_NAME" \
+              --title "100 слів PL ${TAG} (build ${VERSION_CODE})" \
+              --notes "Підписаний Release APK застосунку «100 слів PL» (${TAG}, versionCode ${VERSION_CODE})." \
+              --latest
+          fi
