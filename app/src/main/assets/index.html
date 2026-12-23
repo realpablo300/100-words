@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>100 слів польською на старт</title>
+<style>
+  :root {
+    --bg: #0F172A;
+    --surface: #1E293B;
+    --surface2: #273549;
+    --border: #334155;
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+    --primary: #38BDF8;
+    --accent: #F43F5E;
+    --green: #22C55E;
+    --amber: #F59E0B;
+    --purple: #A855F7;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+  }
+  button:active { transform: scale(0.96); }
+
+  /* Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px 8px;
+  }
+  .top-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .pl-flag {
+    width: 24px; height: 16px; border-radius: 3px;
+    background: linear-gradient(to bottom, #FFFFFF 50%, #DC2626 50%);
+    flex-shrink: 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+  .brand h1 {
+    margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.2px;
+  }
+  .top-actions {
+    display: flex; align-items: center; gap: 6px;
+  }
+  .icon-btn {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .icon-btn.active {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  /* Global Progress */
+  .prog-wrap {
+    margin-top: 8px;
+  }
+  .prog-meta {
+    display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 4px;
+  }
+  .prog-meta strong { color: var(--green); }
+  .prog-bar {
+    height: 7px; border-radius: 99px; background: var(--surface2); overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%; border-radius: 99px;
+    background: linear-gradient(90deg, #22C55E, #38BDF8);
+    transition: width 0.3s ease;
+  }
+
+  /* TTS Warning Banner */
+  .tts-banner {
+    display: none;
+    margin: 10px 14px 0;
+    padding: 10px 12px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-radius: 12px;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: #FDE68A;
+  }
+  .tts-banner.show { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .tts-banner button {
+    background: var(--amber); color: #0F172A; font-weight: 800;
+    padding: 7px 11px; border-radius: 8px; font-size: 12px; white-space: nowrap;
+  }
+
+  /* Filter Pills */
+  .scroll-row {
+    display: flex; gap: 6px; overflow-x: auto; padding: 10px 14px 4px;
+    scrollbar-width: none;
+  }
+  .scroll-row::-webkit-scrollbar { display: none; }
+  .pill {
+    flex-shrink: 0;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 7px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .pill.active {
+    background: var(--primary);
+    color: #0F172A;
+    border-color: var(--primary);
+  }
+  .pill.done { border-color: rgba(34, 197, 94, 0.6); }
+  .pill .badge {
+    font-size: 11px; padding: 1px 6px; border-radius: 99px;
+    background: rgba(255,255,255,0.1); color: inherit;
+  }
+  .pill.active .badge { background: rgba(15,23,42,0.2); }
+  .pill.unlearned-pill { border-color: rgba(244, 63, 94, 0.5); color: #FDA4AF; }
+  .pill.unlearned-pill.active { background: var(--accent); color: #FFF; border-color: var(--accent); }
+
+  /* Mode Tabs */
+  .tabs {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+    padding: 8px 14px 10px;
+  }
+  .tab-btn {
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+  }
+  .tab-btn span.ico { font-size: 18px; line-height: 1; }
+  .tab-btn.active {
+    background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(168,85,247,0.22));
+    border-color: var(--primary);
+    color: var(--text);
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 6px 14px 36px;
+  }
+
+  /* Shared Controls */
+  .ctrl-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 8px 10px;
+  }
+  .seg {
+    display: flex; gap: 4px; flex-wrap: wrap;
+  }
+  .seg-btn {
+    background: var(--surface2);
+    color: var(--muted);
+    border-radius: 8px;
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .seg-btn.active {
+    background: var(--primary);
+    color: #0F172A;
+  }
+
+  /* Flashcards */
+  .fc-scene {
+    perspective: 1000px;
+    width: 100%;
+    height: 365px;
+    margin-bottom: 14px;
+  }
+  .fc-card {
+    width: 100%; height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.45s cubic-bezier(.2,.8,.2,1);
+    cursor: pointer;
+  }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute; inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 18px;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+  }
+  .fc-back { transform: rotateY(180deg); }
+  .fc-top {
+    width: 100%; display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: var(--muted);
+  }
+  .art-badge {
+    width: 112px; height: 112px;
+    border-radius: 28px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 58px;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.3);
+    position: relative;
+  }
+  .art-badge::after {
+    content: "";
+    position: absolute; inset: 4px;
+    border-radius: 24px;
+    border: 2px solid rgba(255,255,255,0.22);
+  }
+  .word-big {
+    font-size: 32px; font-weight: 900; text-align: center; letter-spacing: -0.5px;
+    margin: 6px 0 2px;
+  }
+  .word-tr {
+    font-size: 16px; color: var(--primary); font-weight: 700;
+  }
+  .audio-row {
+    display: flex; gap: 10px; margin-top: 8px;
+  }
+  .speak-btn {
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    color: #BAE6FD;
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 14px;
+    font-weight: 800;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .speak-btn.slow {
+    background: rgba(168, 85, 247, 0.16);
+    border-color: rgba(168, 85, 247, 0.5);
+    color: #E9D5FF;
+  }
+  .example-box {
+    width: 100%;
+    background: var(--surface2);
+    border-radius: 14px;
+    padding: 12px;
+    text-align: center;
+  }
+  .example-pl { font-size: 17px; font-weight: 800; color: #FFF; margin-bottom: 4px; }
+  .example-ua { font-size: 14px; color: var(--muted); }
+  .note-box {
+    width: 100%;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    color: #FDE68A;
+    border-radius: 12px;
+    padding: 8px 11px;
+    font-size: 12.5px;
+    text-align: center;
+  }
+  .fc-actions {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;
+  }
+  .btn-main {
+    border-radius: 14px; padding: 13px 14px; font-size: 15px; font-weight: 800;
+    color: #FFF; display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-green { background: linear-gradient(135deg, #16A34A, #22C55E); }
+  .btn-amber { background: linear-gradient(135deg, #D97706, #F59E0B); color: #0F172A; }
+  .btn-blue { background: linear-gradient(135deg, #0284C7, #38BDF8); color: #0F172A; }
+  .btn-ghost { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+
+  .fc-nav {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .fc-nav button {
+    background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    border-radius: 12px; padding: 10px 18px; font-weight: 800; font-size: 14px;
+  }
+
+  /* Quiz */
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 18px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .quiz-opts {
+    display: grid; grid-template-columns: 1fr; gap: 10px;
+  }
+  .opt-btn {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: left;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .opt-btn.correct { background: rgba(34, 197, 94, 0.22); border-color: var(--green); color: #BBF7D0; }
+  .opt-btn.wrong { background: rgba(239, 68, 68, 0.22); border-color: #EF4444; color: #FECACA; }
+
+  /* Match game */
+  .match-stats {
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 10px 14px; margin-bottom: 12px;
+    font-size: 13.5px; font-weight: 700;
+  }
+  .match-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  }
+  .match-col {
+    display: flex; flex-direction: column; gap: 9px;
+  }
+  .m-tile {
+    min-height: 62px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 10px;
+    color: var(--text);
+    font-size: 14.5px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    text-align: center;
+  }
+  .m-tile.selected {
+    border-color: var(--primary);
+    background: rgba(56, 189, 248, 0.2);
+    transform: scale(1.02);
+  }
+  .m-tile.matched {
+    opacity: 0.28;
+    border-color: var(--green);
+    background: rgba(34, 197, 94, 0.16);
+    pointer-events: none;
+  }
+  .m-tile.shake {
+    border-color: #EF4444;
+    background: rgba(239, 68, 68, 0.22);
+  }
+
+  /* Spelling */
+  .spell-input {
+    width: 100%;
+    background: var(--bg);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    color: #FFF;
+    font-size: 20px;
+    font-weight: 800;
+    text-align: center;
+    outline: none;
+    margin: 10px 0;
+  }
+  .spell-input:focus { border-color: var(--primary); }
+  .diacritics {
+    display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; margin-bottom: 12px;
+  }
+  .dia-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--primary);
+    border-radius: 10px;
+    padding: 10px 0;
+    font-size: 17px;
+    font-weight: 800;
+  }
+  .feedback-box {
+    border-radius: 14px; padding: 12px 14px; margin-top: 10px;
+    font-size: 14px; font-weight: 700; line-height: 1.45;
+  }
+  .feedback-box.ok { background: rgba(34,197,94,0.18); border: 1px solid var(--green); color: #BBF7D0; }
+  .feedback-box.warn { background: rgba(245,158,11,0.18); border: 1px solid var(--amber); color: #FDE68A; }
+  .feedback-box.err { background: rgba(239,68,68,0.18); border: 1px solid #EF4444; color: #FECACA; }
+
+  /* Dictionary */
+  .search-input {
+    width: 100%;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 11px 14px;
+    color: #FFF;
+    font-size: 15px;
+    margin-bottom: 10px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); }
+  .dict-list {
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .dict-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 11px 12px;
+    display: flex; align-items: center; gap: 11px;
+  }
+  .dict-ico {
+    width: 48px; height: 48px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; flex-shrink: 0;
+  }
+  .dict-info { flex: 1; min-width: 0; }
+  .dict-pl { font-size: 16px; font-weight: 800; }
+  .dict-tr { font-size: 12px; color: var(--primary); margin-left: 4px; font-weight: 600; }
+  .dict-ua { font-size: 13.5px; color: #CBD5E1; margin-top: 2px; }
+  .dict-ex { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  .dict-btns { display: flex; flex-direction: column; gap: 5px; align-items: flex-end; }
+  .mini-btn {
+    background: var(--surface2); border: 1px solid var(--border); color: var(--text);
+    border-radius: 9px; padding: 5px 9px; font-size: 12px; font-weight: 700;
+  }
+  .mini-btn.learned { background: rgba(34,197,94,0.2); border-color: var(--green); color: #86EFAC; }
+  .mini-btn.star { color: var(--amber); border-color: rgba(245,158,11,0.5); }
+
+  /* Summary / Empty */
+  .summary-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 22px; padding: 24px 18px; text-align: center;
+  }
+  .err-list {
+    text-align: left; margin: 14px 0; display: flex; flex-direction: column; gap: 7px;
+  }
+  .err-row {
+    background: var(--surface2); border-radius: 11px; padding: 9px 12px;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    font-size: 13.5px;
+  }
+
+  /* Modal */
+  .modal-bg {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(0,0,0,0.7); align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; padding: 20px; max-width: 340px; width: 100%; text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="top-row">
+    <div class="brand">
+      <div class="pl-flag"></div>
+      <h1>100 слів PL</h1>
+    </div>
+    <div class="top-actions">
+      <button id="rateBtn" class="icon-btn" onclick="toggleRate()">🔊 1.0x</button>
+      <button class="icon-btn" onclick="openResetModal()" title="Скинути прогрес">↺</button>
+    </div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-meta">
+      <span>Вивчено слів: <strong id="learnedCount">0 / 100</strong></span>
+      <span id="learnedPct">0%</span>
+    </div>
+    <div class="prog-bar"><div id="progFill" class="prog-fill" style="width:0%"></div></div>
+  </div>
+</div>
+
+<div id="ttsBanner" class="tts-banner">
+  <span>Для чистої польської вимови завантажте польський голос у налаштуваннях Android.</span>
+  <button onclick="openAndroidTtsSettings()">⚙️ Голос PL</button>
+</div>
+
+<div id="blockPills" class="scroll-row"></div>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="cards" onclick="switchTab('cards')"><span class="ico">🃏</span>Картки</button>
+  <button class="tab-btn" data-tab="quiz" onclick="switchTab('quiz')"><span class="ico">📝</span>Тест</button>
+  <button class="tab-btn" data-tab="match" onclick="switchTab('match')"><span class="ico">🧩</span>Пари</button>
+  <button class="tab-btn" data-tab="spell" onclick="switchTab('spell')"><span class="ico">⌨️</span>Письмо</button>
+  <button class="tab-btn" data-tab="dict" onclick="switchTab('dict')"><span class="ico">📖</span>Словник</button>
+</div>
+
+<div id="app" class="container"></div>
+
+<div id="resetModal" class="modal-bg" onclick="if(event.target===this)closeResetModal()">
+  <div class="modal-box">
+    <div style="font-size:34px;margin-bottom:8px;">🔄</div>
+    <h3 style="margin:0 0 8px;">Скинути весь прогрес?</h3>
+    <p style="margin:0 0 18px;font-size:13.5px;color:var(--muted);">Усі позначки вивчених і складних слів буде очищено.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <button class="btn-main btn-ghost" onclick="closeResetModal()">Скасувати</button>
+      <button class="btn-main" style="background:#EF4444;" onclick="confirmReset()">Скинути</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const WORDS = [{"id": 1, "block": 1, "pl": "dzień", "ua": "день", "tr": "[джєнь]", "exPl": "Miłego dnia!", "exUa": "Гарного дня!", "emoji": "☀️", "color": "#F59E0B", "note": "Чоловічий рід (ten dzień)."}, {"id": 2, "block": 1, "pl": "noc", "ua": "ніч", "tr": "[ноц]", "exPl": "Dobranoc!", "exUa": "На добраніч!", "emoji": "🌙", "color": "#4F46E5", "note": "Жіночий рід (ta noc), хоч і на приголосну."}, {"id": 3, "block": 1, "pl": "rano", "ua": "ранок", "tr": "[рАно]", "exPl": "Do zobaczenia rano.", "exUa": "Побачимося вранці.", "emoji": "🌅", "color": "#FB923C", "note": "Оманливе слово! Це «ранок», а «рано» (не пізно) буде wcześnie."}, {"id": 4, "block": 1, "pl": "dom", "ua": "дім", "tr": "[дом]", "exPl": "Wracam do domu.", "exUa": "Я повертаюся додому.", "emoji": "🏠", "color": "#10B981", "note": "Чоловічий рід (ten dom)."}, {"id": 5, "block": 1, "pl": "mieszkanie", "ua": "квартира / житло", "tr": "[мєшкАнє]", "exPl": "Szukam mieszkania.", "exUa": "Я шукаю квартиру.", "emoji": "🏢", "color": "#0EA5E9", "note": "Середній рід (to mieszkanie)."}, {"id": 6, "block": 1, "pl": "ulica", "ua": "вулиця", "tr": "[улІца]", "exPl": "Na jakiej ulicy mieszkasz?", "exUa": "На якій вулиці ти живеш?", "emoji": "🛣️", "color": "#64748B", "note": "Жіночий рід (ta ulica)."}, {"id": 7, "block": 1, "pl": "miasto", "ua": "місто", "tr": "[мЯсто]", "exPl": "Duże miasto.", "exUa": "Велике місто.", "emoji": "🏙️", "color": "#3B82F6", "note": "Середній рід (to miasto) → прикметник на -e."}, {"id": 8, "block": 1, "pl": "sklep", "ua": "магазин", "tr": "[склєп]", "exPl": "Idę do sklepu.", "exUa": "Я йду до магазину.", "emoji": "🛒", "color": "#EC4899", "note": "Фальшивий друг! Означає звичайний магазин."}, {"id": 9, "block": 1, "pl": "pieniądze", "ua": "гроші", "tr": "[пєньОндзе]", "exPl": "Nie mam pieniędzy.", "exUa": "У мене немає грошей.", "emoji": "💵", "color": "#16A34A", "note": "Тільки множина. У запереченні: pieniędzy."}, {"id": 10, "block": 1, "pl": "praca", "ua": "робота", "tr": "[прАца]", "exPl": "Szukam pracy.", "exUa": "Я шукаю роботу.", "emoji": "💼", "color": "#7C3AED", "note": "Жіночий рід (ta praca)."}, {"id": 11, "block": 1, "pl": "człowiek", "ua": "людина", "tr": "[чўОвєк]", "exPl": "Dobry człowiek.", "exUa": "Хороша людина.", "emoji": "🧑", "color": "#0891B2", "note": "Це «людина» загалом (і чоловік, і жінка)."}, {"id": 12, "block": 1, "pl": "kobieta", "ua": "жінка", "tr": "[кобЄта]", "exPl": "Ta kobieta czeka w kolejce.", "exUa": "Ця жінка чекає в черзі.", "emoji": "👩", "color": "#E11D48", "note": "Жіночий рід (ta kobieta)."}, {"id": 13, "block": 1, "pl": "mężczyzna", "ua": "чоловік", "tr": "[менжчИзна]", "exPl": "Ten mężczyzna pyta.", "exUa": "Цей чоловік питає.", "emoji": "👨", "color": "#2563EB", "note": "Закінчується на -a, але чоловічого роду (ten mężczyzna)."}, {"id": 14, "block": 1, "pl": "dziecko", "ua": "дитина", "tr": "[джЄцко]", "exPl": "Małe dziecko.", "exUa": "Мала дитина.", "emoji": "👶", "color": "#F472B6", "note": "Увага на рід! Середній рід (to małe dziecko)."}, {"id": 15, "block": 1, "pl": "rodzina", "ua": "родина / сім'я", "tr": "[роджІна]", "exPl": "Moja rodzina jest tutaj.", "exUa": "Моя родина тут.", "emoji": "👨‍👩‍👧‍👦", "color": "#EA580C", "note": "Вимовляється м'яко: [роджІна], не [родзІна]."}, {"id": 16, "block": 1, "pl": "kolega", "ua": "товариш / друг", "tr": "[колЄґа]", "exPl": "To mój kolega.", "exUa": "Це мій товариш.", "emoji": "🤝", "color": "#0D9488", "note": "Чоловічий рід (ten kolega). Друг або знайомий."}, {"id": 17, "block": 1, "pl": "szef", "ua": "шеф / начальник", "tr": "[шеф]", "exPl": "Rozmawiam z szefem.", "exUa": "Я розмовляю з шефом.", "emoji": "🧑‍💼", "color": "#475569", "note": "Чоловічий рід (ten szef)."}, {"id": 18, "block": 1, "pl": "lekarz", "ua": "лікар", "tr": "[лЄкаш]", "exPl": "Idę do lekarza.", "exUa": "Я йду до лікаря.", "emoji": "👨‍⚕️", "color": "#06B6D4", "note": "rz в кінці оглушується до [ш]."}, {"id": 19, "block": 1, "pl": "kierowca", "ua": "водій", "tr": "[кєрОфца]", "exPl": "Dobry kierowca.", "exUa": "Хороший водій.", "emoji": "🚗", "color": "#D97706", "note": "Чоловічий рід (ten kierowca)."}, {"id": 20, "block": 1, "pl": "pracownik", "ua": "працівник", "tr": "[працОвнік]", "exPl": "Nowy pracownik.", "exUa": "Новий працівник.", "emoji": "👷", "color": "#CA8A04", "note": "Чоловічий рід (ten pracownik)."}, {"id": 21, "block": 2, "pl": "dzień dobry", "ua": "добрий день", "tr": "[джєнь дОбри]", "exPl": "Dzień dobry, jestem Akim.", "exUa": "Добрий день, я Акім.", "emoji": "👋", "color": "#F59E0B", "note": "Базове ввічливе вітання вдень."}, {"id": 22, "block": 2, "pl": "proszę", "ua": "будь ласка / прошу", "tr": "[прОше]", "exPl": "Proszę wejść.", "exUa": "Будь ласка, заходьте.", "emoji": "🙏", "color": "#10B981", "note": "ę в кінці слова читається як звичайне [е]."}, {"id": 23, "block": 2, "pl": "dziękuję", "ua": "дякую", "tr": "[джєнькУє]", "exPl": "Dziękuję bardzo.", "exUa": "Дуже дякую.", "emoji": "💐", "color": "#EC4899", "note": "Пишеться з двома ę: dzi-ę-kuj-ę."}, {"id": 24, "block": 2, "pl": "przepraszam", "ua": "вибачте / перепрошую", "tr": "[пшепрАшам]", "exPl": "Przepraszam za spóźnienie.", "exUa": "Вибачте за запізнення.", "emoji": "🙇", "color": "#6366F1", "note": "Після p пишемо диграф rz (p-rz-e)."}, {"id": 25, "block": 2, "pl": "tak", "ua": "так", "tr": "[так]", "exPl": "Tak, zgadzam się.", "exUa": "Так, я погоджуюся.", "emoji": "✅", "color": "#22C55E", "note": "Коротка згода."}, {"id": 26, "block": 2, "pl": "nie", "ua": "ні", "tr": "[нє]", "exPl": "Nie, dziękuję.", "exUa": "Ні, дякую.", "emoji": "❌", "color": "#EF4444", "note": "З дієсловами завжди пишеться окремо."}, {"id": 27, "block": 2, "pl": "gdzie", "ua": "де", "tr": "[ґджє]", "exPl": "Gdzie to jest?", "exUa": "Де це знаходиться?", "emoji": "📍", "color": "#E11D48", "note": "Обов'язково з літерою g на початку."}, {"id": 28, "block": 2, "pl": "kiedy", "ua": "коли", "tr": "[кЄди]", "exPl": "Kiedy zaczynamy?", "exUa": "Коли починаємо?", "emoji": "📅", "color": "#3B82F6", "note": "Асоціація з відео: звучить як «кеди»."}, {"id": 29, "block": 2, "pl": "ile", "ua": "скільки", "tr": "[Ілє]", "exPl": "Ile to kosztuje?", "exUa": "Скільки це коштує?", "emoji": "🔢", "color": "#8B5CF6", "note": "М'яке польське l: [Ілє]."}, {"id": 30, "block": 2, "pl": "jak", "ua": "як", "tr": "[як]", "exPl": "Jak masz na imię?", "exUa": "Як тебе звати?", "emoji": "🤔", "color": "#0EA5E9", "note": "Точно як українське «як»."}, {"id": 31, "block": 2, "pl": "co", "ua": "що", "tr": "[цо]", "exPl": "Co to znaczy?", "exUa": "Що це означає?", "emoji": "❓", "color": "#F97316", "note": "Коротке тверде [цо]."}, {"id": 32, "block": 2, "pl": "kto", "ua": "хто", "tr": "[кто]", "exPl": "Kto to jest?", "exUa": "Хто це?", "emoji": "🕵️", "color": "#14B8A6", "note": "Пишеться й читається через k."}, {"id": 33, "block": 2, "pl": "dlaczego", "ua": "чому", "tr": "[длячЕґо]", "exPl": "Dlaczego tak jest?", "exUa": "Чому так є?", "emoji": "🤷", "color": "#A855F7", "note": "Увага! Означає саме «чому», а не «для чого»."}, {"id": 34, "block": 2, "pl": "może", "ua": "може / можливо", "tr": "[мОже]", "exPl": "Może później.", "exUa": "Може пізніше.", "emoji": "💭", "color": "#64748B", "note": "Пишеться через ż із крапкою (morze — море)."}, {"id": 35, "block": 2, "pl": "teraz", "ua": "зараз", "tr": "[тЕрас]", "exPl": "Zrób to teraz.", "exUa": "Зроби це зараз.", "emoji": "⚡", "color": "#EAB308", "note": "z в кінці оглушується до [с]."}, {"id": 36, "block": 2, "pl": "później", "ua": "пізніше", "tr": "[пУжьнєй]", "exPl": "Porozmawiamy później.", "exUa": "Поговоримо пізніше.", "emoji": "⏳", "color": "#0284C7", "note": "Два діакритики поруч: ó та ź."}, {"id": 37, "block": 2, "pl": "wcześnie", "ua": "рано", "tr": "[фчЕшьнє]", "exPl": "Przyszedłem wcześnie.", "exUa": "Я прийшов рано.", "emoji": "🐓", "color": "#EA580C", "note": "Антонім до «пізно» (на відміну від rano — ранок)."}, {"id": 38, "block": 2, "pl": "późno", "ua": "пізно", "tr": "[пУжно]", "exPl": "Jest już późno.", "exUa": "Вже пізно.", "emoji": "🌃", "color": "#312E81", "note": "Пишеться через ó та ź."}, {"id": 39, "block": 2, "pl": "zawsze", "ua": "завжди", "tr": "[зАфше]", "exPl": "Zawsze pomagam.", "exUa": "Я завжди допомагаю.", "emoji": "♾️", "color": "#059669", "note": "w перед sz читається як [ф]."}, {"id": 40, "block": 2, "pl": "często", "ua": "часто", "tr": "[чЕнсто]", "exPl": "Często tu jestem.", "exUa": "Я часто тут буваю.", "emoji": "🔄", "color": "#0D9488", "note": "Носове ę перед s дає [ен]."}, {"id": 41, "block": 3, "pl": "dobry", "ua": "добрий / хороший", "tr": "[дОбри]", "exPl": "Dobry pomysł.", "exUa": "Добра ідея.", "emoji": "👍", "color": "#22C55E", "note": "Без «й» у кінці! Pomysł — чоловічого роду."}, {"id": 42, "block": 3, "pl": "zły", "ua": "поганий / злий", "tr": "[зўи]", "exPl": "Zły dzień.", "exUa": "Поганий день.", "emoji": "👎", "color": "#DC2626", "note": "Перекреслене ł дає звук [ў]."}, {"id": 43, "block": 3, "pl": "tani", "ua": "дешевий", "tr": "[тАні]", "exPl": "Tani bilet.", "exUa": "Дешевий квиток.", "emoji": "🏷️", "color": "#10B981", "note": "М'яка основа: tani / tania / tanie."}, {"id": 44, "block": 3, "pl": "drogi", "ua": "дорогий", "tr": "[дрОґі]", "exPl": "Drogi produkt.", "exUa": "Дорогий товар.", "emoji": "💎", "color": "#8B5CF6", "note": "Після g пишемо -i / -ie (drogi, drogie)."}, {"id": 45, "block": 3, "pl": "duży", "ua": "великий", "tr": "[дУжи]", "exPl": "Duży problem.", "exUa": "Велика проблема.", "emoji": "🐘", "color": "#2563EB", "note": "Пишеться через ż із крапкою."}, {"id": 46, "block": 3, "pl": "mały", "ua": "малий", "tr": "[мАўи]", "exPl": "Mały pokój.", "exUa": "Мала кімната.", "emoji": "🐁", "color": "#F59E0B", "note": "Перекреслене ł, без «й» у кінці."}, {"id": 47, "block": 3, "pl": "blisko", "ua": "близько", "tr": "[блІско]", "exPl": "To jest blisko.", "exUa": "Це близько.", "emoji": "🎯", "color": "#06B6D4", "note": "Пишеться через s (не z!)."}, {"id": 48, "block": 3, "pl": "daleko", "ua": "далеко", "tr": "[далЄко]", "exPl": "Daleko stąd.", "exUa": "Далеко звідси.", "emoji": "🔭", "color": "#4F46E5", "note": "stąd читається з носовим [он]: [стонт]."}, {"id": 49, "block": 3, "pl": "dobrze", "ua": "добре", "tr": "[дОбже]", "exPl": "To jest dobrze.", "exUa": "Це добре.", "emoji": "👌", "color": "#16A34A", "note": "Прислівник із диграфом rz."}, {"id": 50, "block": 3, "pl": "ważne", "ua": "важливо / важливе", "tr": "[вАжне]", "exPl": "To jest ważne.", "exUa": "Це важливо.", "emoji": "❗", "color": "#E11D48", "note": "Пишеться через ż із крапкою."}, {"id": 51, "block": 3, "pl": "jeść", "ua": "їсти", "tr": "[єшьчь]", "exPl": "Chcę jeść.", "exUa": "Я хочу їсти.", "emoji": "🍽️", "color": "#EA580C", "note": "Два м'які діакритики в кінці: ś та ć."}, {"id": 52, "block": 3, "pl": "pić", "ua": "пити", "tr": "[пічь]", "exPl": "Muszę coś pić.", "exUa": "Мені треба щось випити.", "emoji": "🥤", "color": "#0EA5E9", "note": "Інфінітив закінчується на -ć."}, {"id": 53, "block": 3, "pl": "kupować", "ua": "купувати", "tr": "[купОвачь]", "exPl": "Kupuję chleb.", "exUa": "Я купую хліб.", "emoji": "🛍️", "color": "#EC4899", "note": "«Я купую» — kupuję."}, {"id": 54, "block": 3, "pl": "szukać", "ua": "шукати", "tr": "[шУкачь]", "exPl": "Szukam pracy.", "exUa": "Я шукаю роботу.", "emoji": "🔍", "color": "#7C3AED", "note": "Займенник «ja» поляки зазвичай опускають: Szukam."}, {"id": 55, "block": 3, "pl": "mówić", "ua": "говорити", "tr": "[мУвічь]", "exPl": "Mówię po polsku.", "exUa": "Я говорю польською.", "emoji": "🗣️", "color": "#3B82F6", "note": "Пишеться через ó (читається [у])."}, {"id": 56, "block": 3, "pl": "rozumieć", "ua": "розуміти", "tr": "[розУмєчь]", "exPl": "Nie rozumiem.", "exUa": "Я не розумію.", "emoji": "💡", "color": "#EAB308", "note": "Дуже потрібна фраза на старті: Nie rozumiem."}, {"id": 57, "block": 3, "pl": "prosić", "ua": "просити", "tr": "[прОшічь]", "exPl": "Proszę o pomoc.", "exUa": "Прошу про допомогу.", "emoji": "🤲", "color": "#14B8A6", "note": "si читається м'яко як [ші]."}, {"id": 58, "block": 3, "pl": "pomagać", "ua": "допомагати", "tr": "[помАґачь]", "exPl": "Pomagam kolegom.", "exUa": "Я допомагаю друзям.", "emoji": "🛟", "color": "#059669", "note": "«Я допомагаю» — pomagam."}, {"id": 59, "block": 3, "pl": "pracować", "ua": "працювати", "tr": "[працОвачь]", "exPl": "Pracuję w Polsce.", "exUa": "Я працюю в Польщі.", "emoji": "💻", "color": "#475569", "note": "«Я працюю» — pracuję."}, {"id": 60, "block": 3, "pl": "mieszkać", "ua": "мешкати / жити", "tr": "[мЄшкачь]", "exPl": "Mieszkam w Krakowie.", "exUa": "Я живу в Кракові.", "emoji": "🏡", "color": "#D97706", "note": "Про місто/квартиру завжди кажемо mieszkać, а не żyć!"}, {"id": 61, "block": 4, "pl": "iść", "ua": "іти", "tr": "[ішьчь]", "exPl": "Idę do domu.", "exUa": "Я йду додому.", "emoji": "🚶", "color": "#10B981", "note": "«Я йду» — idę (пішки)."}, {"id": 62, "block": 4, "pl": "jechać", "ua": "їхати", "tr": "[Єхачь]", "exPl": "Jadę autobusem.", "exUa": "Я їду автобусом.", "emoji": "🚌", "color": "#F59E0B", "note": "«Я їду» — jadę (транспортом)."}, {"id": 63, "block": 4, "pl": "wracać", "ua": "повертатися", "tr": "[врАцачь]", "exPl": "Wracam późno.", "exUa": "Я повертаюся пізно.", "emoji": "↩️", "color": "#6366F1", "note": "«Я повертаюся» — wracam."}, {"id": 64, "block": 4, "pl": "pytać", "ua": "питати", "tr": "[пИтачь]", "exPl": "Pytam o adres.", "exUa": "Я питаю адресу.", "emoji": "🙋", "color": "#0EA5E9", "note": "Конструкція: pytać o + щось."}, {"id": 65, "block": 4, "pl": "odpowiadać", "ua": "відповідати", "tr": "[отповЯдачь]", "exPl": "Odpowiadam na pytanie.", "exUa": "Я відповідаю на питання.", "emoji": "💬", "color": "#8B5CF6", "note": "d перед p оглушується до [т]."}, {"id": 66, "block": 4, "pl": "widzieć", "ua": "бачити", "tr": "[вІджєчь]", "exPl": "Widzę szkołę.", "exUa": "Я бачу школу.", "emoji": "👁️", "color": "#06B6D4", "note": "«Я бачу» — widzę."}, {"id": 67, "block": 4, "pl": "słyszeć", "ua": "чути", "tr": "[сўИшечь]", "exPl": "Słyszę hałas.", "exUa": "Я чую шум.", "emoji": "👂", "color": "#EC4899", "note": "«Я чую» — słyszę."}, {"id": 68, "block": 4, "pl": "znać", "ua": "знати", "tr": "[значь]", "exPl": "Znam to miejsce.", "exUa": "Я знаю це місце.", "emoji": "🧠", "color": "#D97706", "note": "Про місця, людей і мови кажемо znać."}, {"id": 69, "block": 4, "pl": "potrzebować", "ua": "потребувати", "tr": "[потшебОвачь]", "exPl": "Potrzebuję pomocy.", "exUa": "Я потребую допомоги.", "emoji": "🆘", "color": "#EF4444", "note": "trz читається як [тш]."}, {"id": 70, "block": 4, "pl": "umieć", "ua": "вміти", "tr": "[Умєчь]", "exPl": "Umiem czytać.", "exUa": "Я вмію читати.", "emoji": "🎓", "color": "#3B82F6", "note": "«Я вмію» — umiem."}, {"id": 71, "block": 4, "pl": "telefon", "ua": "телефон", "tr": "[телЄфон]", "exPl": "Mam nowy telefon.", "exUa": "У мене новий телефон.", "emoji": "📱", "color": "#475569", "note": "Чоловічий рід (ten telefon)."}, {"id": 72, "block": 4, "pl": "internet", "ua": "інтернет", "tr": "[інтЕрнет]", "exPl": "Jest tu internet?", "exUa": "Тут є інтернет?", "emoji": "🌐", "color": "#0284C7", "note": "Наголос на передостанній склад: [інтЕрнет]."}, {"id": 73, "block": 4, "pl": "bilet", "ua": "квиток", "tr": "[бІлєт]", "exPl": "Kupuję bilet.", "exUa": "Я купую квиток.", "emoji": "🎫", "color": "#E11D48", "note": "Чоловічий рід (ten bilet)."}, {"id": 74, "block": 4, "pl": "dowód", "ua": "посвідчення (ID)", "tr": "[дОвут]", "exPl": "Mam dowód.", "exUa": "Я маю документ.", "emoji": "🪪", "color": "#0D9488", "note": "Dowód osobisty — ID-картка. ó = [у], d = [т]."}, {"id": 75, "block": 4, "pl": "paszport", "ua": "паспорт", "tr": "[пАшпорт]", "exPl": "Gdzie jest mój paszport?", "exUa": "Де мій паспорт?", "emoji": "🛂", "color": "#1D4ED8", "note": "Пишеться через sz: pa-sz-port."}, {"id": 76, "block": 4, "pl": "karta", "ua": "картка", "tr": "[кАрта]", "exPl": "Płacę kartą.", "exUa": "Я плачу карткою.", "emoji": "💳", "color": "#7C3AED", "note": "На касі: Płacę kartą [пўАце кАртон]."}, {"id": 77, "block": 4, "pl": "bank", "ua": "банк", "tr": "[банк]", "exPl": "Idę do banku.", "exUa": "Я йду до банку.", "emoji": "🏦", "color": "#059669", "note": "Чоловічий рід (ten bank)."}, {"id": 78, "block": 4, "pl": "konto", "ua": "рахунок", "tr": "[кОнто]", "exPl": "Zakładam konto.", "exUa": "Я відкриваю рахунок.", "emoji": "🧾", "color": "#CA8A04", "note": "Середній рід (to konto). Також акаунт."}, {"id": 79, "block": 4, "pl": "umowa", "ua": "договір / контракт", "tr": "[умОва]", "exPl": "Podpisuję umowę.", "exUa": "Я підписую договір.", "emoji": "📄", "color": "#2563EB", "note": "Жіночий рід (ta umowa)."}, {"id": 80, "block": 4, "pl": "czynsz", "ua": "орендна плата", "tr": "[чинш]", "exPl": "Płacę czynsz.", "exUa": "Я плачу оренду.", "emoji": "🔑", "color": "#EA580C", "note": "Чоловічий рід (ten czynsz). Два диграфи: cz і sz."}, {"id": 81, "block": 5, "pl": "pokój", "ua": "кімната", "tr": "[пОкуй]", "exPl": "Duży pokój.", "exUa": "Велика кімната.", "emoji": "🛋️", "color": "#7C3AED", "note": "Увага на рід! Чоловічий рід (ten duży pokój) та ó!"}, {"id": 82, "block": 5, "pl": "łóżko", "ua": "ліжко", "tr": "[ўУшко]", "exPl": "Mam nowe łóżko.", "exUa": "У мене нове ліжко.", "emoji": "🛏️", "color": "#4F46E5", "note": "Аж три діакритики поспіль: ł, ó, ż!"}, {"id": 83, "block": 5, "pl": "klucz", "ua": "ключ", "tr": "[ключ]", "exPl": "To mój klucz.", "exUa": "Це мій ключ.", "emoji": "🗝️", "color": "#D97706", "note": "М'яке польське l: [ключ]."}, {"id": 84, "block": 5, "pl": "drzwi", "ua": "двері", "tr": "[джві]", "exPl": "Otwórz drzwi.", "exUa": "Відкрий двері.", "emoji": "🚪", "color": "#92400E", "note": "Тільки множина. drz читається як [дж]."}, {"id": 85, "block": 5, "pl": "okno", "ua": "вікно", "tr": "[Окно]", "exPl": "Zamknij okno.", "exUa": "Закрий вікно.", "emoji": "🪟", "color": "#0EA5E9", "note": "Середній рід (to okno)."}, {"id": 86, "block": 5, "pl": "szkoła", "ua": "школа", "tr": "[шкОўа]", "exPl": "Idę do szkoły.", "exUa": "Я йду до школи.", "emoji": "🏫", "color": "#F59E0B", "note": "Перекреслене ł: szkoła."}, {"id": 87, "block": 5, "pl": "przystanek", "ua": "зупинка", "tr": "[пшистАнек]", "exPl": "Na przystanku.", "exUa": "На зупинці.", "emoji": "🚏", "color": "#10B981", "note": "Диграф rz після p: p-rz-ystanek."}, {"id": 88, "block": 5, "pl": "autobus", "ua": "автобус", "tr": "[аутОбус]", "exPl": "Autobus przyjeżdża.", "exUa": "Автобус приїжджає.", "emoji": "🚍", "color": "#2563EB", "note": "Вимовляємо «ау», а не «ав»!"}, {"id": 89, "block": 5, "pl": "pociąg", "ua": "поїзд", "tr": "[пОчьонк]", "exPl": "Pociąg odjeżdża.", "exUa": "Поїзд від'їжджає.", "emoji": "🚆", "color": "#0891B2", "note": "Носове ą перед g: [онк]."}, {"id": 90, "block": 5, "pl": "taksówka", "ua": "таксі", "tr": "[таксУфка]", "exPl": "Biorę taksówkę.", "exUa": "Я беру таксі.", "emoji": "🚕", "color": "#EAB308", "note": "Пишеться через ó (читається [у])."}, {"id": 91, "block": 5, "pl": "szpital", "ua": "лікарня", "tr": "[шпІталь]", "exPl": "Jestem w szpitalu.", "exUa": "Я в лікарні.", "emoji": "🏥", "color": "#EF4444", "note": "Чоловічий рід (ten szpital)."}, {"id": 92, "block": 5, "pl": "apteka", "ua": "аптека", "tr": "[аптЕка]", "exPl": "Idę do apteki.", "exUa": "Я йду в аптеку.", "emoji": "⚕️", "color": "#16A34A", "note": "Жіночий рід (ta apteka)."}, {"id": 93, "block": 5, "pl": "leki", "ua": "ліки", "tr": "[лЄкі]", "exPl": "Kupuję leki.", "exUa": "Я купую ліки.", "emoji": "💊", "color": "#EC4899", "note": "Множина від lek (лікарський засіб)."}, {"id": 94, "block": 5, "pl": "problem", "ua": "проблема", "tr": "[прОблєм]", "exPl": "Mam problem.", "exUa": "У мене проблема.", "emoji": "⚠️", "color": "#F97316", "note": "Увага на рід! Чоловічий рід (ten duży problem)."}, {"id": 95, "block": 5, "pl": "pomoc", "ua": "допомога", "tr": "[пОмоц]", "exPl": "Potrzebuję pomocy.", "exUa": "Я потребую допомоги.", "emoji": "🤝", "color": "#14B8A6", "note": "Жіночий рід (ta pomoc)."}, {"id": 96, "block": 5, "pl": "ważny", "ua": "важливий", "tr": "[вАжни]", "exPl": "To ważny dokument.", "exUa": "Це важливий документ.", "emoji": "📌", "color": "#DC2626", "note": "Пишеться через ż із крапкою."}, {"id": 97, "block": 5, "pl": "łatwy", "ua": "легкий", "tr": "[ўАтфи]", "exPl": "To łatwe zadanie.", "exUa": "Це легке завдання.", "emoji": "🪶", "color": "#22C55E", "note": "Перекреслене ł на початку, w після t = [ф]."}, {"id": 98, "block": 5, "pl": "trudny", "ua": "складний", "tr": "[трУдни]", "exPl": "Trudne pytanie.", "exUa": "Складне питання.", "emoji": "🧩", "color": "#6366F1", "note": "Антонім до łatwy."}, {"id": 99, "block": 5, "pl": "bezpieczny", "ua": "безпечний", "tr": "[беспЄчни]", "exPl": "To miejsce jest bezpieczne.", "exUa": "Це місце безпечне.", "emoji": "🛡️", "color": "#059669", "note": "z перед p оглушується до [с]."}, {"id": 100, "block": 5, "pl": "zdrowie", "ua": "здоров'я", "tr": "[здрОвє]", "exPl": "Na zdrowie!", "exUa": "Будьмо! / Будь здоров!", "emoji": "❤️", "color": "#E11D48", "note": "Кажуть і під час тосту, і коли хтось чхнув!"}];
+
+const BLOCK_NAMES = {
+  0: "Усі",
+  1: "1. Дім і люди",
+  2: "2. Питання і час",
+  3: "3. Опис і дії",
+  4: "4. Банк і справи",
+  5: "5. Побут і місто"
+};
+
+const STORAGE_KEY = "polski_100_android_v1";
+let state = {
+  learned: [],
+  hard: [],
+  rate: 0.95,
+  tab: "cards",
+  filter: "block:1", // "block:0".."block:5" | "unlearned" | "hard"
+  roundLen: 20,      // 20 | 10 | 0 (all)
+  quizDir: "pl2ua",  // pl2ua | ua2pl
+  autoSpeak: true
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed.learned)) state.learned = parsed.learned;
+      if (Array.isArray(parsed.hard)) state.hard = parsed.hard;
+      if (typeof parsed.rate === "number") state.rate = parsed.rate;
+      if (typeof parsed.autoSpeak === "boolean") state.autoSpeak = parsed.autoSpeak;
+    }
+  } catch (e) {}
+}
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      learned: state.learned,
+      hard: state.hard,
+      rate: state.rate,
+      autoSpeak: state.autoSpeak
+    }));
+  } catch (e) {}
+}
+
+// ---------- Native Android TTS + Web fallback ----------
+window.onAndroidTtsStatus = function(ready, polishAvailable) {
+  const banner = document.getElementById("ttsBanner");
+  if (ready && !polishAvailable) {
+    banner.classList.add("show");
+  } else {
+    banner.classList.remove("show");
+  }
+};
+
+function openAndroidTtsSettings() {
+  if (window.AndroidTTS && typeof window.AndroidTTS.openTtsSettings === "function") {
+    window.AndroidTTS.openTtsSettings();
+  }
+}
+
+function speakPL(text, slow) {
+  const r = slow ? 0.65 : state.rate;
+  if (window.AndroidTTS && typeof window.AndroidTTS.speak === "function") {
+    window.AndroidTTS.speak(text, r);
+    return;
+  }
+  if ("speechSynthesis" in window) {
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "pl-PL";
+      u.rate = r;
+      const voices = window.speechSynthesis.getVoices();
+      const pl = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("pl"));
+      if (pl) u.voice = pl;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+}
+
+function toggleRate() {
+  state.rate = state.rate > 0.8 ? 0.72 : 0.95;
+  saveState();
+  updateHeader();
+}
+
+// ---------- Helpers ----------
+function isLearned(id) { return state.learned.includes(id); }
+function isHard(id) { return state.hard.includes(id); }
+
+function markLearned(id, val) {
+  if (val) {
+    if (!state.learned.includes(id)) state.learned.push(id);
+    state.hard = state.hard.filter(x => x !== id);
+  } else {
+    state.learned = state.learned.filter(x => x !== id);
+  }
+  saveState();
+  updateHeader();
+  renderBlockPills();
+}
+
+function toggleHard(id) {
+  if (state.hard.includes(id)) {
+    state.hard = state.hard.filter(x => x !== id);
+  } else {
+    state.hard.push(id);
+  }
+  saveState();
+  renderBlockPills();
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function getFilteredPool() {
+  if (state.filter === "unlearned") {
+    return WORDS.filter(w => !isLearned(w.id));
+  }
+  if (state.filter === "hard") {
+    return WORDS.filter(w => isHard(w.id));
+  }
+  const blk = parseInt(state.filter.split(":")[1] || "0", 10);
+  if (blk === 0) return WORDS.slice();
+  return WORDS.filter(w => w.block === blk);
+}
+
+function pickSmartRound(pool, limit) {
+  const unlearned = shuffle(pool.filter(w => !isLearned(w.id)));
+  const learned = shuffle(pool.filter(w => isLearned(w.id)));
+  const combined = unlearned.concat(learned);
+  if (!limit || limit >= combined.length) return combined;
+  return combined.slice(0, limit);
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function stripPolishDiacritics(s) {
+  const map = {'ą':'a','ć':'c','ę':'e','ł':'l','ń':'n','ó':'o','ś':'s','ź':'z','ż':'z'};
+  return s.toLowerCase().replace(/[ąćęłńóśźż]/g, ch => map[ch] || ch);
+}
+
+// ---------- Header & Filter Pills ----------
+function updateHeader() {
+  const cnt = state.learned.length;
+  document.getElementById("learnedCount").textContent = cnt + " / 100";
+  document.getElementById("learnedPct").textContent = cnt + "%";
+  document.getElementById("progFill").style.width = cnt + "%";
+  const rBtn = document.getElementById("rateBtn");
+  rBtn.textContent = state.rate > 0.8 ? "🔊 1.0x" : "🐢 0.7x";
+  rBtn.classList.toggle("active", state.rate <= 0.8);
+}
+
+function renderBlockPills() {
+  const unlCount = WORDS.length - state.learned.length;
+  let html = "";
+
+  // Unlearned filter pill
+  html += `<button class="pill unlearned-pill ${state.filter==='unlearned'?'active':''}" onclick="setFilter('unlearned')">
+    🎯 Невивчені <span class="badge">${unlCount}</span>
+  </button>`;
+
+  // Blocks 1..5
+  for (let b = 1; b <= 5; b++) {
+    const blkWords = WORDS.filter(w => w.block === b);
+    const doneCnt = blkWords.filter(w => isLearned(w.id)).length;
+    const isDone = doneCnt === 20;
+    const active = state.filter === "block:" + b;
+    html += `<button class="pill ${active?'active':''} ${isDone?'done':''}" onclick="setFilter('block:${b}')">
+      ${BLOCK_NAMES[b]} <span class="badge">${isDone ? '✓ 20/20' : doneCnt + '/20'}</span>
+    </button>`;
+  }
+
+  // All 100
+  html += `<button class="pill ${state.filter==='block:0'?'active':''}" onclick="setFilter('block:0')">
+    Усі <span class="badge">${state.learned.length}/100</span>
+  </button>`;
+
+  // Hard words
+  if (state.hard.length > 0) {
+    html += `<button class="pill ${state.filter==='hard'?'active':''}" onclick="setFilter('hard')">
+      ★ Складні <span class="badge">${state.hard.length}</span>
+    </button>`;
+  }
+
+  document.getElementById("blockPills").innerHTML = html;
+}
+
+function setFilter(f) {
+  state.filter = f;
+  renderBlockPills();
+  initCurrentMode();
+}
+
+function switchTab(tab) {
+  state.tab = tab;
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tab === tab);
+  });
+  initCurrentMode();
+}
+
+function initCurrentMode() {
+  clearMatchTimer();
+  if (state.tab === "cards") initCards();
+  else if (state.tab === "quiz") initQuiz();
+  else if (state.tab === "match") initMatch();
+  else if (state.tab === "spell") initSpell();
+  else if (state.tab === "dict") renderDict();
+}
+
+// =========================================================
+// MODE 1: FLASHCARDS
+// =========================================================
+let fcList = [], fcIdx = 0, fcFlipped = false;
+
+function initCards() {
+  const pool = getFilteredPool();
+  fcList = pickSmartRound(pool, 0);
+  fcIdx = 0;
+  fcFlipped = false;
+  renderCards();
+}
+
+function renderCards() {
+  const app = document.getElementById("app");
+  if (fcList.length === 0) {
+    app.innerHTML = renderEmptyState();
+    return;
+  }
+  if (fcIdx >= fcList.length) fcIdx = 0;
+  const w = fcList[fcIdx];
+  const learned = isLearned(w.id);
+  const hard = isHard(w.id);
+
+  app.innerHTML = `
+    <div class="ctrl-bar">
+      <span style="font-size:13px;font-weight:700;color:var(--muted);">Картка ${fcIdx + 1} з ${fcList.length}</span>
+      <div class="seg">
+        <button class="seg-btn" onclick="fcList=shuffle(fcList);fcIdx=0;fcFlipped=false;renderCards()">🔀 Перемішати</button>
+        <button class="seg-btn ${hard?'active':''}" onclick="toggleHard(${w.id});renderCards()">${hard?'★ Складне':'☆ Складне'}</button>
+      </div>
+    </div>
+
+    <div class="fc-scene" id="fcScene">
+      <div class="fc-card ${fcFlipped?'flipped':''}" onclick="flipCard()">
+        <div class="fc-face">
+          <div class="fc-top">
+            <span>Блок ${w.block} · #${w.id}</span>
+            <span style="color:${learned?'var(--green)':'var(--muted)'};font-weight:800;">${learned?'✓ Вивчено':'Натисни, щоб перевернути'}</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;">
+            <div class="art-badge" style="background:linear-gradient(135deg,${w.color},#1E293B);">${w.emoji}</div>
+            <div class="word-big">${esc(w.pl)}</div>
+            <div class="word-tr">${esc(w.tr)}</div>
+            <div class="audio-row">
+              <button class="speak-btn" onclick="event.stopPropagation();speakPL('${esc(w.pl)}',false)">🔊 Слухати</button>
+              <button class="speak-btn slow" onclick="event.stopPropagation();speakPL('${esc(w.pl)}',true)">🐢 Повільно</button>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--muted);">👆 Торкнись картки для перекладу</div>
+        </div>
+
+        <div class="fc-face fc-back">
+          <div class="fc-top">
+            <span>${esc(w.pl)} ${esc(w.tr)}</span>
+            <button class="mini-btn" onclick="event.stopPropagation();speakPL('${esc(w.pl)}',false)">🔊</button>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:38px;margin-bottom:4px;">${w.emoji}</div>
+            <div class="word-big" style="font-size:28px;color:var(--primary);">${esc(w.ua)}</div>
+          </div>
+          <div class="example-box" onclick="event.stopPropagation();speakPL('${esc(w.exPl)}',false)">
+            <div class="example-pl">🔊 ${esc(w.exPl)}</div>
+            <div class="example-ua">${esc(w.exUa)}</div>
+          </div>
+          <div class="note-box">💡 ${esc(w.note)}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc-actions">
+      <button class="btn-main btn-amber" onclick="fcRepeat()">↻ Повторити</button>
+      <button class="btn-main btn-green" onclick="fcKnow()">✓ Знаю!</button>
+    </div>
+    <div class="fc-nav">
+      <button onclick="fcStep(-1)">← Назад</button>
+      <button onclick="flipCard()">🔄 Перевернути</button>
+      <button onclick="fcStep(1)">Далі →</button>
+    </div>
+  `;
+}
+
+function flipCard() {
+  fcFlipped = !fcFlipped;
+  const el = document.querySelector(".fc-card");
+  if (el) el.classList.toggle("flipped", fcFlipped);
+}
+
+function fcStep(d) {
+  fcIdx = (fcIdx + d + fcList.length) % fcList.length;
+  fcFlipped = false;
+  renderCards();
+}
+
+function fcKnow() {
+  const w = fcList[fcIdx];
+  markLearned(w.id, true);
+  if (state.filter === "unlearned") {
+    fcList = fcList.filter(x => x.id !== w.id);
+    if (fcIdx >= fcList.length) fcIdx = 0;
+  } else {
+    fcIdx = (fcIdx + 1) % fcList.length;
+  }
+  fcFlipped = false;
+  renderCards();
+}
+
+function fcRepeat() {
+  const w = fcList[fcIdx];
+  if (!isHard(w.id)) toggleHard(w.id);
+  markLearned(w.id, false);
+  fcIdx = (fcIdx + 1) % fcList.length;
+  fcFlipped = false;
+  renderCards();
+}
+
+// =========================================================
+// MODE 2: QUIZ (20-word rounds default)
+// =========================================================
+let qList = [], qIdx = 0, qScore = 0, qAnswered = false, qMistakes = [];
+
+function initQuiz(customList) {
+  const pool = customList || getFilteredPool();
+  const limit = customList ? 0 : state.roundLen;
+  qList = pickSmartRound(pool, limit);
+  qIdx = 0; qScore = 0; qAnswered = false; qMistakes = [];
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const app = document.getElementById("app");
+  if (qList.length === 0) {
+    app.innerHTML = renderEmptyState();
+    return;
+  }
+  if (qIdx >= qList.length) {
+    renderRoundSummary("Тест завершено!", qScore, qList.length, qMistakes, () => initQuiz(), () => initQuiz(qMistakes));
+    return;
+  }
+
+  const w = qList[qIdx];
+  const isPl2Ua = state.quizDir === "pl2ua";
+
+  // Build 4 options
+  const others = shuffle(WORDS.filter(x => x.id !== w.id)).slice(0, 3);
+  const opts = shuffle([w].concat(others));
+  qAnswered = false;
+
+  app.innerHTML = `
+    <div class="ctrl-bar">
+      <div class="seg">
+        <button class="seg-btn ${state.roundLen===20?'active':''}" onclick="state.roundLen=20;initQuiz()">20 слів</button>
+        <button class="seg-btn ${state.roundLen===10?'active':''}" onclick="state.roundLen=10;initQuiz()">10 слів</button>
+        <button class="seg-btn ${state.roundLen===0?'active':''}" onclick="state.roundLen=0;initQuiz()">Усі</button>
+      </div>
+      <div class="seg">
+        <button class="seg-btn ${isPl2Ua?'active':''}" onclick="state.quizDir='pl2ua';initQuiz()">PL→UA</button>
+        <button class="seg-btn ${!isPl2Ua?'active':''}" onclick="state.quizDir='ua2pl';initQuiz()">UA→PL</button>
+      </div>
+    </div>
+
+    <div class="quiz-card">
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:10px;">
+        <span>Питання ${qIdx + 1} / ${qList.length}</span>
+        <span style="color:var(--green);font-weight:800;">✓ ${qScore}</span>
+      </div>
+      <div class="art-badge" style="width:82px;height:82px;font-size:44px;margin:0 auto 10px;background:linear-gradient(135deg,${w.color},#1E293B);">${w.emoji}</div>
+      <div class="word-big" style="font-size:28px;">${esc(isPl2Ua ? w.pl : w.ua)}</div>
+      ${isPl2Ua ? `<div class="word-tr">${esc(w.tr)}</div>` : ''}
+      ${isPl2Ua ? `<div style="margin-top:10px;"><button class="speak-btn" onclick="speakPL('${esc(w.pl)}',false)">🔊 Озвучити</button></div>` : ''}
+    </div>
+
+    <div class="quiz-opts" id="quizOpts">
+      ${opts.map(o => `
+        <button class="opt-btn" data-id="${o.id}" onclick="answerQuiz(this, ${o.id}, ${w.id})">
+          <span>${esc(isPl2Ua ? o.ua : o.pl)}</span>
+          ${!isPl2Ua ? `<span style="font-size:12.5px;color:var(--muted);">${esc(o.tr)}</span>` : ''}
+        </button>
+      `).join("")}
+    </div>
+    <div id="quizNextWrap" style="margin-top:14px;"></div>
+  `;
+
+  if (isPl2Ua && state.autoSpeak) {
+    setTimeout(() => speakPL(w.pl, false), 120);
+  }
+}
+
+function answerQuiz(btn, pickedId, correctId) {
+  if (qAnswered) return;
+  qAnswered = true;
+  const w = qList[qIdx];
+  const allBtns = document.querySelectorAll("#quizOpts .opt-btn");
+  allBtns.forEach(b => {
+    const bid = parseInt(b.dataset.id, 10);
+    if (bid === correctId) b.classList.add("correct");
+  });
+  if (pickedId === correctId) {
+    qScore++;
+    markLearned(w.id, true);
+  } else {
+    btn.classList.add("wrong");
+    qMistakes.push(w);
+    if (!isHard(w.id)) toggleHard(w.id);
+  }
+  if (state.quizDir === "ua2pl") {
+    speakPL(w.pl, false);
+  }
+  document.getElementById("quizNextWrap").innerHTML = `
+    <div class="example-box" style="margin-bottom:10px;" onclick="speakPL('${esc(w.exPl)}',false)">
+      <div class="example-pl">🔊 ${esc(w.exPl)}</div>
+      <div class="example-ua">${esc(w.exUa)}</div>
+    </div>
+    <button class="btn-main btn-blue" style="width:100%;" onclick="qIdx++;renderQuiz()">
+      ${qIdx + 1 < qList.length ? 'Наступне питання →' : 'Показати результат 🏁'}
+    </button>
+  `;
+}
+
+// =========================================================
+// MODE 3: MATCH PAIRS (4 stages x 5 pairs = 20 words!)
+// =========================================================
+let mStages = [], mStageIdx = 0, mLeft = [], mRight = [];
+let mSelLeft = null, mSelRight = null, mMatchedIds = new Set();
+let mTimer = null, mSeconds = 0, mMistakeCount = 0;
+
+function clearMatchTimer() {
+  if (mTimer) { clearInterval(mTimer); mTimer = null; }
+}
+
+function initMatch() {
+  clearMatchTimer();
+  const pool = getFilteredPool();
+  const round = pickSmartRound(pool, 20);
+  mStages = [];
+  for (let i = 0; i < round.length; i += 5) {
+    mStages.push(round.slice(i, i + 5));
+  }
+  mStageIdx = 0;
+  mSeconds = 0;
+  mMistakeCount = 0;
+  if (mStages.length === 0) {
+    document.getElementById("app").innerHTML = renderEmptyState();
+    return;
+  }
+  mTimer = setInterval(() => {
+    mSeconds++;
+    const el = document.getElementById("mTimerEl");
+    if (el) el.textContent = "⏱️ " + mSeconds + "с";
+  }, 1000);
+  setupMatchStage();
+}
+
+function setupMatchStage() {
+  const cur = mStages[mStageIdx];
+  mLeft = shuffle(cur);
+  mRight = shuffle(cur);
+  mSelLeft = null;
+  mSelRight = null;
+  mMatchedIds = new Set();
+  renderMatch();
+}
+
+function renderMatch() {
+  const app = document.getElementById("app");
+  const totalWords = mStages.reduce((s, a) => s + a.length, 0);
+  app.innerHTML = `
+    <div class="match-stats">
+      <span>Етап <strong>${mStageIdx + 1} / ${mStages.length}</strong> (${totalWords} слів)</span>
+      <span id="mTimerEl">⏱️ ${mSeconds}с</span>
+      <span style="color:var(--amber);">Помилок: ${mMistakeCount}</span>
+    </div>
+    <div class="match-grid">
+      <div class="match-col">
+        ${mLeft.map(w => `
+          <button class="m-tile ${mMatchedIds.has(w.id)?'matched':''} ${mSelLeft===w.id?'selected':''}"
+                  onclick="selectMatchLeft(${w.id}, '${esc(w.pl)}')">
+            <span>${w.emoji}</span>
+            <span>${esc(w.pl)}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="match-col">
+        ${mRight.map(w => `
+          <button class="m-tile ${mMatchedIds.has(w.id)?'matched':''} ${mSelRight===w.id?'selected':''}"
+                  onclick="selectMatchRight(${w.id})">
+            <span>${esc(w.ua)}</span>
+          </button>
+        `).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function selectMatchLeft(id, plText) {
+  if (mMatchedIds.has(id)) return;
+  speakPL(plText, false);
+  mSelLeft = id;
+  checkMatchPair();
+}
+
+function selectMatchRight(id) {
+  if (mMatchedIds.has(id)) return;
+  mSelRight = id;
+  checkMatchPair();
+}
+
+function checkMatchPair() {
+  if (mSelLeft === null || mSelRight === null) {
+    renderMatch();
+    return;
+  }
+  if (mSelLeft === mSelRight) {
+    const id = mSelLeft;
+    mMatchedIds.add(id);
+    markLearned(id, true);
+    mSelLeft = null;
+    mSelRight = null;
+    renderMatch();
+
+    if (mMatchedIds.size === mStages[mStageIdx].length) {
+      setTimeout(() => {
+        mStageIdx++;
+        if (mStageIdx < mStages.length) {
+          setupMatchStage();
+        } else {
+          clearMatchTimer();
+          const total = mStages.reduce((s, a) => s + a.length, 0);
+          const stars = mMistakeCount <= 2 ? "⭐⭐⭐" : (mMistakeCount <= 6 ? "⭐⭐" : "⭐");
+          document.getElementById("app").innerHTML = `
+            <div class="summary-card">
+              <div style="font-size:48px;margin-bottom:8px;">${stars}</div>
+              <h2 style="margin:0 0 8px;">Усі ${total} пар знайдено!</h2>
+              <p style="color:var(--muted);margin:0 0 18px;">Час: <strong>${mSeconds}с</strong> · Помилок: <strong>${mMistakeCount}</strong><br>Усі слова позначено як вивчені ✓</p>
+              <button class="btn-main btn-blue" style="width:100%;" onclick="initMatch()">🔁 Грати ще раз</button>
+            </div>
+          `;
+        }
+      }, 350);
+    }
+  } else {
+    mMistakeCount++;
+    const badL = mSelLeft, badR = mSelRight;
+    mSelLeft = null; mSelRight = null;
+    renderMatch();
+    // Brief visual shake highlight
+    document.querySelectorAll(".m-tile").forEach(el => {
+      if (el.getAttribute("onclick").includes("(" + badL + ",") || el.getAttribute("onclick").includes("(" + badR + ")")) {
+        el.classList.add("shake");
+        setTimeout(() => el.classList.remove("shake"), 420);
+      }
+    });
+  }
+}
+
+// =========================================================
+// MODE 4: SPELLING TRAINER (with diacritics keyboard)
+// =========================================================
+let sList = [], sIdx = 0, sScore = 0, sChecked = false, sMistakes = [];
+const PL_CHARS = ["ą","ć","ę","ł","ń","ó","ś","ź","ż"];
+
+function initSpell(customList) {
+  const pool = customList || getFilteredPool();
+  const limit = customList ? 0 : state.roundLen;
+  sList = pickSmartRound(pool, limit);
+  sIdx = 0; sScore = 0; sChecked = false; sMistakes = [];
+  renderSpell();
+}
+
+function renderSpell() {
+  const app = document.getElementById("app");
+  if (sList.length === 0) {
+    app.innerHTML = renderEmptyState();
+    return;
+  }
+  if (sIdx >= sList.length) {
+    renderRoundSummary("Правопис завершено!", sScore, sList.length, sMistakes, () => initSpell(), () => initSpell(sMistakes));
+    return;
+  }
+  const w = sList[sIdx];
+  sChecked = false;
+
+  app.innerHTML = `
+    <div class="ctrl-bar">
+      <span style="font-size:13px;font-weight:700;color:var(--muted);">Слово ${sIdx + 1} / ${sList.length} · ✓ ${sScore}</span>
+      <div class="seg">
+        <button class="seg-btn ${state.roundLen===20?'active':''}" onclick="state.roundLen=20;initSpell()">20</button>
+        <button class="seg-btn ${state.roundLen===10?'active':''}" onclick="state.roundLen=10;initSpell()">10</button>
+        <button class="seg-btn ${state.roundLen===0?'active':''}" onclick="state.roundLen=0;initSpell()">Усі</button>
+      </div>
+    </div>
+
+    <div class="quiz-card">
+      <div class="art-badge" style="width:76px;height:76px;font-size:40px;margin:0 auto 8px;background:linear-gradient(135deg,${w.color},#1E293B);">${w.emoji}</div>
+      <div class="word-big" style="font-size:26px;">${esc(w.ua)}</div>
+      <div style="margin-top:8px;display:flex;justify-content:center;gap:8px;">
+        <button class="speak-btn" onclick="speakPL('${esc(w.pl)}',false)">🔊 Підказка звуком</button>
+        <button class="speak-btn slow" onclick="showSpellHint()">💡 Літери</button>
+      </div>
+
+      <input id="spellInput" class="spell-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+             placeholder="Напиши польською..." onkeydown="if(event.key==='Enter')checkSpell()" />
+
+      <div class="diacritics">
+        ${PL_CHARS.map(ch => `<button class="dia-btn" type="button" onclick="insertDia('${ch}')">${ch}</button>`).join("")}
+      </div>
+
+      <button id="spellSubmitBtn" class="btn-main btn-green" style="width:100%;" onclick="checkSpell()">Перевірити ✓</button>
+      <div id="spellFeedback"></div>
+    </div>
+  `;
+}
+
+function insertDia(ch) {
+  const inp = document.getElementById("spellInput");
+  if (!inp || sChecked) return;
+  const start = inp.selectionStart || inp.value.length;
+  const end = inp.selectionEnd || inp.value.length;
+  inp.value = inp.value.slice(0, start) + ch + inp.value.slice(end);
+  inp.focus();
+  inp.setSelectionRange(start + 1, start + 1);
+}
+
+function showSpellHint() {
+  const w = sList[sIdx];
+  const hint = w.pl[0] + " " + "•".repeat(Math.max(1, w.pl.length - 2)) + (w.pl.length > 1 ? " " + w.pl[w.pl.length - 1] : "");
+  const fb = document.getElementById("spellFeedback");
+  if (fb && !sChecked) {
+    fb.innerHTML = `<div class="feedback-box warn">Підказка: <strong>${esc(hint)}</strong> ${esc(w.tr)}</div>`;
+  }
+}
+
+function checkSpell() {
+  const inp = document.getElementById("spellInput");
+  if (!inp) return;
+  if (sChecked) {
+    sIdx++;
+    renderSpell();
+    return;
+  }
+  const w = sList[sIdx];
+  const userVal = inp.value.trim().toLowerCase().replace(/\s+/g, " ");
+  const target = w.pl.toLowerCase();
+  const fb = document.getElementById("spellFeedback");
+  const btn = document.getElementById("spellSubmitBtn");
+
+  sChecked = true;
+  speakPL(w.pl, false);
+
+  if (userVal === target) {
+    sScore++;
+    markLearned(w.id, true);
+    fb.innerHTML = `<div class="feedback-box ok">✅ Ідеально! <strong>${esc(w.pl)}</strong> ${esc(w.tr)}<br><span style="font-weight:500;">${esc(w.exPl)} — ${esc(w.exUa)}</span></div>`;
+  } else if (stripPolishDiacritics(userVal) === stripPolishDiacritics(target)) {
+    sMistakes.push(w);
+    if (!isHard(w.id)) toggleHard(w.id);
+    fb.innerHTML = `<div class="feedback-box warn">⚠️ Майже! Помилка саме в польських діакритиках.<br>Правильно: <strong>${esc(w.pl)}</strong> (у тебе: <em>${esc(userVal || 'порожньо')}</em>)</div>`;
+  } else {
+    sMistakes.push(w);
+    if (!isHard(w.id)) toggleHard(w.id);
+    fb.innerHTML = `<div class="feedback-box err">❌ Правильно: <strong>${esc(w.pl)}</strong> ${esc(w.tr)}<br><span style="font-weight:500;">💡 ${esc(w.note)}</span></div>`;
+  }
+
+  btn.textContent = sIdx + 1 < sList.length ? "Далі →" : "Показати результат 🏁";
+  btn.className = "btn-main btn-blue";
+}
+
+// =========================================================
+// MODE 5: DICTIONARY
+// =========================================================
+let dictQuery = "";
+
+function renderDict() {
+  const app = document.getElementById("app");
+  const pool = getFilteredPool();
+  const q = dictQuery.trim().toLowerCase();
+  const items = q
+    ? pool.filter(w => w.pl.toLowerCase().includes(q) || w.ua.toLowerCase().includes(q) || w.tr.toLowerCase().includes(q))
+    : pool;
+
+  app.innerHTML = `
+    <input class="search-input" type="search" placeholder="🔍 Пошук польською або українською..."
+           value="${esc(dictQuery)}" oninput="dictQuery=this.value;renderDictListOnly()" />
+    <div id="dictList" class="dict-list">
+      ${buildDictHtml(items)}
+    </div>
+  `;
+}
+
+function renderDictListOnly() {
+  const pool = getFilteredPool();
+  const q = dictQuery.trim().toLowerCase();
+  const items = q
+    ? pool.filter(w => w.pl.toLowerCase().includes(q) || w.ua.toLowerCase().includes(q) || w.tr.toLowerCase().includes(q))
+    : pool;
+  const el = document.getElementById("dictList");
+  if (el) el.innerHTML = buildDictHtml(items);
+}
+
+function buildDictHtml(items) {
+  if (items.length === 0) return renderEmptyState();
+  return items.map(w => {
+    const l = isLearned(w.id);
+    const h = isHard(w.id);
+    return `
+      <div class="dict-item">
+        <div class="dict-ico" style="background:linear-gradient(135deg,${w.color},#1E293B);">${w.emoji}</div>
+        <div class="dict-info">
+          <div><span class="dict-pl">${esc(w.pl)}</span><span class="dict-tr">${esc(w.tr)}</span></div>
+          <div class="dict-ua">${esc(w.ua)}</div>
+          <div class="dict-ex">${esc(w.exPl)} — ${esc(w.exUa)}</div>
+        </div>
+        <div class="dict-btns">
+          <button class="mini-btn" onclick="speakPL('${esc(w.pl)}',false)">🔊</button>
+          <button class="mini-btn ${l?'learned':''}" onclick="markLearned(${w.id}, ${!l});renderDictListOnly()">${l?'✓':'○'}</button>
+          <button class="mini-btn ${h?'star':''}" onclick="toggleHard(${w.id});renderDictListOnly()">${h?'★':'☆'}</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+// ---------- Shared Summary & Empty ----------
+function renderRoundSummary(title, score, total, mistakes, onAgain, onMistakes) {
+  const pct = Math.round((score / Math.max(1, total)) * 100);
+  const ico = pct >= 90 ? "🏆" : (pct >= 70 ? "🔥" : "💪");
+  // dedupe mistakes
+  const uniq = [];
+  mistakes.forEach(m => { if (!uniq.find(u => u.id === m.id)) uniq.push(m); });
+
+  window._retryAll = onAgain;
+  window._retryMistakes = onMistakes;
+
+  document.getElementById("app").innerHTML = `
+    <div class="summary-card">
+      <div style="font-size:48px;margin-bottom:6px;">${ico}</div>
+      <h2 style="margin:0 0 6px;">${title}</h2>
+      <p style="font-size:17px;font-weight:800;color:var(--primary);margin:0 0 12px;">${score} з ${total} (${pct}%)</p>
+      ${uniq.length > 0 ? `
+        <div style="text-align:left;font-size:13px;color:var(--muted);font-weight:700;margin-top:8px;">Помилки (${uniq.length}):</div>
+        <div class="err-list">
+          ${uniq.map(m => `
+            <div class="err-row">
+              <div><strong>${esc(m.pl)}</strong> <span style="color:var(--muted);">— ${esc(m.ua)}</span></div>
+              <button class="mini-btn" onclick="speakPL('${esc(m.pl)}',false)">🔊</button>
+            </div>
+          `).join("")}
+        </div>
+        <button class="btn-main btn-amber" style="width:100%;margin-bottom:10px;" onclick="window._retryMistakes()">🔁 Потренувати помилки (${uniq.length})</button>
+      ` : `<p style="color:var(--green);font-weight:700;margin-bottom:14px;">Жодної помилки! Чудова робота!</p>`}
+      <button class="btn-main btn-blue" style="width:100%;" onclick="window._retryAll()">▶ Пройти ще раунд</button>
+    </div>
+  `;
+}
+
+function renderEmptyState() {
+  if (state.filter === "unlearned") {
+    return `<div class="summary-card">
+      <div style="font-size:52px;margin-bottom:8px;">🎉</div>
+      <h2 style="margin:0 0 8px;">Усі 100 слів вивчено!</h2>
+      <p style="color:var(--muted);margin:0 0 16px;">Ти закрив увесь список із відео. Можеш обрати будь-який блок для повторення.</p>
+      <button class="btn-main btn-blue" style="width:100%;" onclick="setFilter('block:0')">Повторити всі 100 слів</button>
+    </div>`;
+  }
+  return `<div class="summary-card">
+    <div style="font-size:40px;margin-bottom:8px;">📭</div>
+    <p style="color:var(--muted);margin:0 0 14px;">У цьому фільтрі порожньо.</p>
+    <button class="btn-main btn-blue" style="width:100%;" onclick="setFilter('block:1')">Перейти до Блоку 1</button>
+  </div>`;
+}
+
+// ---------- Reset Modal ----------
+function openResetModal() { document.getElementById("resetModal").classList.add("open"); }
+function closeResetModal() { document.getElementById("resetModal").classList.remove("open"); }
+function confirmReset() {
+  state.learned = [];
+  state.hard = [];
+  saveState();
+  closeResetModal();
+  updateHeader();
+  renderBlockPills();
+  initCurrentMode();
+}
+
+// ---------- Boot ----------
+loadState();
+updateHeader();
+renderBlockPills();
+initCurrentMode();
+</script>
+</body>
+</html>

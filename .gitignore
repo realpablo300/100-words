@@ -1,0 +1,21 @@
+# Keystore & signing secrets (never commit!)
+*.jks
+*.keystore
+keystore_base64.txt
+
+# Gradle & Android build artifacts
+.gradle/
+build/
+app/build/
+local.properties
+captures/
+*.apk
+*.aab
+*.ap_
+
+# IDE & OS files
+.idea/
+*.iml
+.cxx/
+.DS_Store
+Thumbs.db
