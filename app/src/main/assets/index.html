@@ -3025,6 +3025,26 @@ function buildQuizDistractors(w, isPl2Ua) {
   return others;
 }
 
+function getCompactFormsHint(w) {
+  if (!w || !hasNativeDict() || w.id >= 90000 || typeof window.AndroidDict.getFormsForEntry !== "function") return "";
+  try {
+    const raw = JSON.parse(window.AndroidDict.getFormsForEntry(w.id) || "[]");
+    const picked = [];
+    const seen = new Set([(w.pl || "").toLowerCase()]);
+    for (const fm of raw) {
+      if (!fm || !fm.formPl) continue;
+      const low = fm.formPl.toLowerCase();
+      if (seen.has(low)) continue;
+      seen.add(low);
+      picked.push(fm.formPl);
+      if (picked.length >= 4) break;
+    }
+    return picked.length > 0 ? "📋 Форми: " + picked.join(" · ") : "";
+  } catch (e) {
+    return "";
+  }
+}
+
 function buildStickyExampleInner(w) {
   if (w.exPl) {
     return `
@@ -3033,11 +3053,14 @@ function buildStickyExampleInner(w) {
       <div class="sticky-ex-ua">${esc(w.exUa)}</div>
     `;
   }
-  const sub = [w.gram, w.note || (w.allUa && w.allUa !== w.ua ? w.allUa : "")].filter(Boolean).join(" · ");
+  const formsHint = getCompactFormsHint(w);
+  const gramNote = [w.gram, w.note].filter(Boolean).join(" · ");
+  const extraUa = (w.allUa && w.allUa !== w.ua) ? ("📖 " + w.allUa) : "";
+  const topLine = gramNote ? ("🔊 " + gramNote) : ("🔊 " + w.pl);
+  const details = [formsHint, extraUa].filter(Boolean);
   return `
-    <div class="sticky-ex-pl">🔊 ${esc(w.pl)} — ${esc(w.ua)}</div>
-    <div class="sticky-ex-tr">${esc(w.tr)}</div>
-    ${sub ? `<div class="sticky-ex-ua">${esc(sub)}</div>` : ''}
+    <div class="sticky-ex-pl">${esc(topLine)}</div>
+    ${details.map(d => `<div class="sticky-ex-ua">${esc(d)}</div>`).join("")}
   `;
 }
 
@@ -4417,10 +4440,12 @@ function buildSpellOkInner(w) {
       <div class="sticky-ex-ua">${esc(w.exUa)}</div>
     `;
   }
-  const sub = [w.gram, w.note || w.allUa].filter(Boolean).join(" · ");
+  const formsHint = getCompactFormsHint(w);
+  const sub = [w.gram, w.note || (w.allUa && w.allUa !== w.ua ? w.allUa : "")].filter(Boolean).join(" · ");
   return `
     <div class="sticky-ex-pl">✅ ${esc(w.pl)} ${esc(w.tr)}</div>
     ${sub ? `<div class="sticky-ex-ua">${esc(sub)}</div>` : ''}
+    ${formsHint ? `<div class="sticky-ex-ua">${esc(formsHint)}</div>` : ''}
   `;
 }
 

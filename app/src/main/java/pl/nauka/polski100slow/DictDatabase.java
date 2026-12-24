@@ -31,7 +31,7 @@ import java.util.zip.GZIPInputStream;
  */
 public class DictDatabase {
 
-    private static final int DB_VERSION = 3;
+    private static final int DB_VERSION = 4;
     private static final String ASSET_NAME = "dict_pl_uk.db.bin";
     private static final String DB_NAME = "dict_pl_uk.db";
     private static final String PREFS_NAME = "polski_dict_db_prefs";
