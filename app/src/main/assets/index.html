@@ -201,8 +201,8 @@
   .fc-scene {
     perspective: 1000px;
     width: 100%;
-    height: min(340px, 46vh);
-    min-height: 275px;
+    height: min(368px, 49vh);
+    min-height: 306px;
     margin-bottom: 12px;
   }
   .fc-card {
@@ -272,11 +272,12 @@
     width: 100%;
     background: var(--surface2);
     border-radius: 14px;
-    padding: 11px 12px;
+    padding: 9px 11px;
     text-align: center;
   }
-  .example-pl { font-size: 16px; font-weight: 800; color: #FFF; margin-bottom: 3px; }
-  .example-ua { font-size: 13.5px; color: var(--muted); }
+  .example-pl { font-size: 15px; font-weight: 800; color: #FFF; line-height: 1.3; }
+  .example-tr { font-size: 12px; font-weight: 700; color: var(--primary); margin: 2px 0; line-height: 1.25; }
+  .example-ua { font-size: 13px; color: var(--muted); line-height: 1.3; }
   .note-box {
     width: 100%;
     background: rgba(245, 158, 11, 0.12);
@@ -460,7 +461,8 @@
   .dict-pl { font-size: 16px; font-weight: 800; }
   .dict-tr { font-size: 12px; color: var(--primary); margin-left: 4px; font-weight: 600; }
   .dict-ua { font-size: 13.5px; color: #CBD5E1; margin-top: 2px; }
-  .dict-ex { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  .dict-ex { font-size: 11.5px; color: var(--muted); margin-top: 3px; cursor: pointer; }
+  .dict-ex-tr { font-size: 11px; color: rgba(56, 189, 248, 0.88); font-weight: 600; margin-top: 1px; line-height: 1.25; }
   .dict-btns { display: flex; flex-direction: column; gap: 5px; align-items: flex-end; }
   .mini-btn {
     background: var(--surface2); border: 1px solid var(--border); color: var(--text);
@@ -527,7 +529,7 @@
 
   /* Sticky Bottom Action Bar & Auto-Advance */
   .container.has-sticky {
-    padding-bottom: 168px;
+    padding-bottom: 192px;
   }
   .sticky-bar {
     display: none;
@@ -560,6 +562,7 @@
   .sticky-ex.warn { border-color: var(--amber); background: rgba(245, 158, 11, 0.14); }
   .sticky-ex.err { border-color: #EF4444; background: rgba(239, 68, 68, 0.14); }
   .sticky-ex-pl { font-size: 14px; font-weight: 800; color: #FFF; line-height: 1.3; }
+  .sticky-ex-tr { font-size: 12px; font-weight: 700; color: var(--primary); margin-top: 2px; line-height: 1.3; }
   .sticky-ex-ua { font-size: 12.5px; color: #CBD5E1; margin-top: 2px; line-height: 1.3; }
   .auto-btn {
     background: var(--surface2);
@@ -1115,10 +1118,238 @@ const BLOCK_NAMES = {
   25: "25. Займенники і зв'язки"
 };
 
+// =========================================================
+// POLISH -> UKRAINIAN PHONETIC TRANSCRIPTION (100% OFFLINE)
+// =========================================================
+const PL_TR_EXC = {
+  "weekend": "уІкент", "weekendu": "уікЕнду", "weekendzie": "уікЕнджє", "weekendy": "уікЕнди",
+  "mail": "мейль", "maila": "мЕйля", "mailem": "мЕйлєм", "maile": "мЕйлє", "maili": "мЕйлі",
+  "menu": "менІ", "pizza": "пІцца", "pizzę": "пІцце", "pizzy": "пІцци",
+  "klient": "клІєнт", "klienta": "кліЄнта", "klientem": "кліЄнтем", "klienci": "кліЄньчі",
+  "klientów": "кліЄнтуф", "klientom": "кліЄнтом", "klientce": "кліЄнтце",
+  "router": "рУтер", "routera": "рутЕра", "online": "онлЯйн", "wifi": "вайфАй", "wi-fi": "вай-фАй",
+  "hobby": "хОббі", "jazz": "джез", "euro": "Еуро", "sms": "ес-ем-Ес", "smsa": "ес-ем-Еса",
+  "jabłko": "Япўко", "jabłka": "Япўка", "jabłek": "Ябўек", "jabłkiem": "Япўкєм",
+  "dżinsy": "джІнси", "dżinsów": "джІнсуф", "dżinsach": "джІнсах",
+  "zmarznąć": "змАрзноньчь", "marznąć": "мАрзноньчь", "zmarzłem": "змАрзўем", "zmarzłam": "змАрзўам"
+};
+const PL_PREPS = {
+  "w": ["ф", "в"], "z": ["с", "з"], "od": ["от", "од"], "nad": ["нат", "над"],
+  "pod": ["пот", "под"], "przed": ["пшет", "пшед"], "bez": ["бес", "без"], "przez": ["пшес", "пшез"]
+};
+const PL_ANTEPENULT = /^(muzyk|fizyk|gramatyk|matematyk|polityk|logik|technik|klinik|botanik|mechanik|kosmetyk|statystyk|gimnastyk|ekonomik|informatyk|turystyk|republik|ameryk|afryk|optyk|etyk|taktyk|praktyk|krytyk|rytmik)[aęiąouy]$|^(uniwersytet|czterysta|siedemset|osiemset|dziewięćset|okolica|szczegół)$/;
+
+function isPlVowel(ch) { return "aąeęioóuy".includes(ch); }
+
+function plNasalTail(ph, idx, nasal) {
+  const nxt = idx + 1 < ph.length ? ph[idx + 1] : null;
+  if (!nxt) return nasal === "ą" ? "н" : "";
+  if (nxt.k === "C") {
+    if (nxt.v === "b" || nxt.v === "p") return "м";
+    if (nxt.v === "l" || nxt.v === "ł") return "";
+    if (nxt.v === "ć" || nxt.v === "dź") return "нь";
+    return "н";
+  }
+  return nasal === "ą" ? "н" : "";
+}
+
+function startsVoicelessPl(nextWord) {
+  if (!nextWord) return false;
+  const w = nextWord.toLowerCase();
+  if (/^(p|t|k|f|s|ś|c|ć|h)/.test(w)) return true;
+  if (/^(w|z|b|d|g)(p|t|k|f|s|ś|c|ć|h|sz|cz)/.test(w)) return true;
+  return false;
+}
+
+function transcribeWordPL(rawWord, nextWord) {
+  const w = rawWord.toLowerCase();
+  if (!w) return "";
+  if (PL_PREPS[w]) return PL_PREPS[w][startsVoicelessPl(nextWord) ? 0 : 1];
+  if (PL_TR_EXC[w]) return PL_TR_EXC[w];
+  if (w.includes("-")) return w.split("-").map((p, idx, arr) => transcribeWordPL(p, arr[idx + 1])).join("-");
+
+  const VOICELESS = new Set(["p", "t", "k", "f", "s", "sz", "ś", "c", "cz", "ć", "ch"]);
+  const VOICED = new Set(["b", "d", "g", "w", "z", "ż", "ź", "dz", "dż", "dź"]);
+  const DEVOICE = { b: "p", d: "t", g: "k", w: "f", z: "s", ż: "sz", ź: "ś", dz: "c", dż: "cz", dź: "ć" };
+  const VOICE = { p: "b", t: "d", k: "g", f: "w", s: "z", sz: "ż", ś: "ź", c: "dz", cz: "dż", ć: "dź" };
+  const normV = ch => (ch === "ó" ? "u" : ch);
+
+  const ph = [];
+  let i = 0;
+  const n = w.length;
+  while (i < n) {
+    if (w.startsWith("dzi", i)) {
+      if (i + 3 < n && isPlVowel(w[i + 3])) {
+        ph.push({ k: "C", v: "dź", beforeSoftV: true });
+        ph.push({ k: "V", v: normV(w[i + 3]), soft: true });
+        i += 4; continue;
+      }
+      ph.push({ k: "C", v: "dź" });
+      ph.push({ k: "V", v: "i", soft: false });
+      i += 3; continue;
+    }
+    if (w.startsWith("dż", i)) { ph.push({ k: "C", v: "dż" }); i += 2; continue; }
+    if (w.startsWith("dź", i)) { ph.push({ k: "C", v: "dź" }); i += 2; continue; }
+    if (w.startsWith("dz", i)) { ph.push({ k: "C", v: "dz" }); i += 2; continue; }
+    if (w.startsWith("sz", i)) { ph.push({ k: "C", v: "sz" }); i += 2; continue; }
+    if (w.startsWith("cz", i)) { ph.push({ k: "C", v: "cz" }); i += 2; continue; }
+    if (w.startsWith("rz", i)) { ph.push({ k: "C", v: "ż", isRz: true }); i += 2; continue; }
+    if (w.startsWith("ch", i)) { ph.push({ k: "C", v: "ch" }); i += 2; continue; }
+
+    const ch = w[i];
+    if ((ch === "c" || ch === "s" || ch === "z" || ch === "n") && w[i + 1] === "i") {
+      const softC = { c: "ć", s: "ś", z: "ź", n: "ń" }[ch];
+      if (i + 2 < n && isPlVowel(w[i + 2])) {
+        ph.push({ k: "C", v: softC, beforeSoftV: true });
+        ph.push({ k: "V", v: normV(w[i + 2]), soft: true });
+        i += 3; continue;
+      }
+      ph.push({ k: "C", v: softC });
+      ph.push({ k: "V", v: "i", soft: false });
+      i += 2; continue;
+    }
+    if (ch === "i" && i + 1 < n && isPlVowel(w[i + 1])) {
+      const prev = ph[ph.length - 1];
+      if (prev && prev.k === "C") {
+        ph.push({ k: "V", v: normV(w[i + 1]), soft: true });
+        i += 2; continue;
+      }
+    }
+    if (isPlVowel(ch)) {
+      ph.push({ k: "V", v: normV(ch), soft: false });
+      i += 1; continue;
+    }
+    if (ch === "h") { ph.push({ k: "C", v: "ch" }); i += 1; continue; }
+    ph.push({ k: "C", v: ch });
+    i += 1;
+  }
+
+  for (let k = 1; k < ph.length; k++) {
+    if (ph[k].k === "C" && (ph[k].v === "w" || ph[k].isRz)) {
+      const prev = ph[k - 1];
+      if (prev.k === "C" && VOICELESS.has(prev.v)) ph[k].v = DEVOICE[ph[k].v];
+    }
+  }
+  for (let k = ph.length - 1; k >= 0; k--) {
+    if (ph[k].k === "C" && VOICED.has(ph[k].v)) ph[k].v = DEVOICE[ph[k].v];
+    else if (ph[k].k === "C" && VOICELESS.has(ph[k].v)) continue;
+    else break;
+  }
+  for (let k = ph.length - 2; k >= 0; k--) {
+    const cur = ph[k], nxt = ph[k + 1];
+    if (cur.k === "C" && nxt.k === "C") {
+      if (VOICED.has(cur.v) && VOICELESS.has(nxt.v)) cur.v = DEVOICE[cur.v];
+      else if (VOICELESS.has(cur.v) && VOICED.has(nxt.v) && nxt.v !== "w" && !nxt.isRz && VOICE[cur.v]) cur.v = VOICE[cur.v];
+    }
+  }
+
+  const vowelIdxs = [];
+  for (let k = 0; k < ph.length; k++) {
+    if (ph[k].k === "V") {
+      if (ph[k].v === "u" && k > 0 && ph[k - 1].k === "V" && ph[k - 1].v === "a" && !w.startsWith("zau") && !w.startsWith("nau")) continue;
+      vowelIdxs.push(k);
+    }
+  }
+
+  let stressIdx = -1;
+  if (vowelIdxs.length >= 2) {
+    let fromEnd = 2;
+    if (vowelIdxs.length >= 4 && /(li|ły)by(śmy|ście)$/.test(w)) fromEnd = 4;
+    else if (vowelIdxs.length >= 3 && (/(li|ły)(śmy|ście)$/.test(w) || w === "jesteśmy" || w === "jesteście")) fromEnd = 3;
+    else if (vowelIdxs.length >= 3 && /(ł|ła|ło|li|ły)(bym|byś|by)$/.test(w)) fromEnd = 3;
+    else if (vowelIdxs.length >= 3 && PL_ANTEPENULT.test(w)) fromEnd = 3;
+    stressIdx = vowelIdxs[vowelIdxs.length - fromEnd];
+  }
+
+  const capV = (s, st) => (st ? s.toUpperCase() : s);
+  const cmap = {
+    b: "б", c: "ц", cz: "ч", d: "д", dz: "дз", dż: "дж", f: "ф", g: "ґ",
+    ch: "х", j: "й", k: "к", ł: "ў", m: "м", n: "н", p: "п", r: "р",
+    s: "с", sz: "ш", t: "т", w: "в", z: "з", ż: "ж"
+  };
+
+  let out = "";
+  for (let k = 0; k < ph.length; k++) {
+    const cur = ph[k];
+    const prev = k > 0 ? ph[k - 1] : null;
+    const nxt = k + 1 < ph.length ? ph[k + 1] : null;
+    const st = (k === stressIdx);
+
+    if (cur.k === "C") {
+      if (cur.v === "j" && nxt && nxt.k === "V") {
+        const nst = (k + 1 === stressIdx);
+        const nv = nxt.v;
+        const afterC = prev && prev.k === "C";
+        if (nv === "a") { out += capV("я", nst); k++; continue; }
+        if (nv === "e") { out += capV("є", nst); k++; continue; }
+        if (nv === "u") { out += capV("ю", nst); k++; continue; }
+        if (nv === "i") { out += capV("ї", nst); k++; continue; }
+        if (nv === "o") { out += (afterC ? "ь" : "й") + capV("о", nst); k++; continue; }
+        if (nv === "ą" || nv === "ę") {
+          const tail = plNasalTail(ph, k + 1, nv);
+          out += (nv === "ą" ? ((afterC ? "ь" : "й") + capV("о", nst)) : capV("є", nst)) + tail;
+          k++; continue;
+        }
+      }
+      if (cur.v === "l") {
+        if (nxt && nxt.k === "V") {
+          if (nxt.soft) { out += "л"; continue; }
+          const nst = (k + 1 === stressIdx);
+          if (nxt.v === "a") { out += "л" + capV("я", nst); k++; continue; }
+          if (nxt.v === "e") { out += "л" + capV("є", nst); k++; continue; }
+          if (nxt.v === "o") { out += "ль" + capV("о", nst); k++; continue; }
+          if (nxt.v === "u") { out += "л" + capV("ю", nst); k++; continue; }
+          if (nxt.v === "i") { out += "л" + capV("і", nst); k++; continue; }
+          if (nxt.v === "ą") { out += "ль" + capV("о", nst) + plNasalTail(ph, k + 1, "ą"); k++; continue; }
+          if (nxt.v === "ę") { out += "л" + capV("є", nst) + plNasalTail(ph, k + 1, "ę"); k++; continue; }
+        }
+        out += "ль";
+        continue;
+      }
+      if (cur.v === "ć") { out += (cur.beforeSoftV || (nxt && nxt.k === "V" && nxt.v === "i")) ? "ч" : "чь"; continue; }
+      if (cur.v === "ś") { out += (cur.beforeSoftV || (nxt && nxt.k === "V" && nxt.v === "i") || (nxt && nxt.k === "C" && nxt.v === "l")) ? "ш" : "шь"; continue; }
+      if (cur.v === "ź") { out += (cur.beforeSoftV || (nxt && nxt.k === "V" && nxt.v === "i") || (nxt && nxt.k === "C" && nxt.v === "l")) ? "ж" : "жь"; continue; }
+      if (cur.v === "dź") { out += (cur.beforeSoftV || (nxt && nxt.k === "V" && nxt.v === "i")) ? "дж" : "джь"; continue; }
+      if (cur.v === "ń") { out += (cur.beforeSoftV || (nxt && nxt.k === "V" && nxt.v === "i")) ? "н" : "нь"; continue; }
+      out += cmap[cur.v] || cur.v;
+      continue;
+    }
+
+    if (cur.k === "V") {
+      if (cur.soft) {
+        if (cur.v === "a") { out += capV("я", st); continue; }
+        if (cur.v === "e") { out += capV("є", st); continue; }
+        if (cur.v === "u") { out += capV("ю", st); continue; }
+        if (cur.v === "o") { out += "ь" + capV("о", st); continue; }
+        if (cur.v === "ą") { out += "ь" + capV("о", st) + plNasalTail(ph, k, "ą"); continue; }
+        if (cur.v === "ę") { out += capV("є", st) + plNasalTail(ph, k, "ę"); continue; }
+      }
+      if (cur.v === "a") { out += capV("а", st); continue; }
+      if (cur.v === "e") { out += capV("е", st); continue; }
+      if (cur.v === "o") { out += capV("о", st); continue; }
+      if (cur.v === "u") { out += capV("у", st); continue; }
+      if (cur.v === "y") { out += capV("и", st); continue; }
+      if (cur.v === "i") { out += capV(prev && prev.k === "V" ? "ї" : "і", st); continue; }
+      if (cur.v === "ą") { out += capV("о", st) + plNasalTail(ph, k, "ą"); continue; }
+      if (cur.v === "ę") { out += capV("е", st) + plNasalTail(ph, k, "ę"); continue; }
+    }
+  }
+  return out;
+}
+
+function transcribePL(text) {
+  if (!text) return "";
+  const cleaned = text.replace(/[.,!?;:"""„”()—–]/g, " ").replace(/\s+/g, " ").trim();
+  if (!cleaned) return "";
+  const toks = cleaned.split(" ");
+  return "[" + toks.map((tok, idx) => transcribeWordPL(tok, toks[idx + 1])).join(" ") + "]";
+}
+
 const BLOCK_IDS = Object.keys(BLOCK_NAMES).map(Number).filter(n => n > 0).sort((a, b) => a - b);
 const WORD_MAP = new Map();
 const WORDS_BY_BLOCK = {};
 WORDS.forEach(w => {
+  w.exTr = w.exTr || transcribePL(w.exPl);
   WORD_MAP.set(w.id, w);
   if (!WORDS_BY_BLOCK[w.block]) WORDS_BY_BLOCK[w.block] = [];
   WORDS_BY_BLOCK[w.block].push(w);
@@ -1535,11 +1766,12 @@ function renderCards() {
             <button class="mini-btn" onclick="event.stopPropagation();speakWord(${w.id},false)">🔊</button>
           </div>
           <div style="text-align:center;">
-            <div style="font-size:38px;margin-bottom:4px;">${w.emoji}</div>
-            <div class="word-big" style="font-size:28px;color:var(--primary);">${esc(w.ua)}</div>
+            <div style="font-size:32px;margin-bottom:2px;">${w.emoji}</div>
+            <div class="word-big" style="font-size:26px;color:var(--primary);">${esc(w.ua)}</div>
           </div>
           <div class="example-box" onclick="event.stopPropagation();speakExample(${w.id})">
             <div class="example-pl">🔊 ${esc(w.exPl)}</div>
+            <div class="example-tr">${esc(w.exTr)}</div>
             <div class="example-ua">${esc(w.exUa)}</div>
           </div>
           <div class="note-box">💡 ${esc(w.note)}</div>
@@ -1691,6 +1923,7 @@ function showQuizManualSticky(w, ok) {
   setStickyBar(`
     <div class="sticky-ex ${ok ? 'ok' : 'err'}" onclick="speakExample(${w.id})">
       <div class="sticky-ex-pl">🔊 ${esc(w.exPl)}</div>
+      <div class="sticky-ex-tr">${esc(w.exTr)}</div>
       <div class="sticky-ex-ua">${esc(w.exUa)}</div>
     </div>
     <button class="btn-main btn-blue" style="width:100%;" onclick="nextQuiz()">
@@ -1732,6 +1965,7 @@ function answerQuiz(btn, pickedId, correctId) {
     setStickyBar(`
       <div class="sticky-ex ok" onclick="pauseQuizAutoAndSpeak(${w.id})">
         <div class="sticky-ex-pl">🔊 ${esc(w.exPl)}</div>
+        <div class="sticky-ex-tr">${esc(w.exTr)}</div>
         <div class="sticky-ex-ua">${esc(w.exUa)}</div>
       </div>
       <div class="auto-row">
@@ -1978,7 +2212,9 @@ function showSpellOkManualSticky(w, nextLabel) {
   setStickyBar(`
     <div class="sticky-ex ok" onclick="speakExample(${w.id})">
       <div class="sticky-ex-pl">✅ ${esc(w.pl)} ${esc(w.tr)}</div>
-      <div class="sticky-ex-ua">🔊 ${esc(w.exPl)} — ${esc(w.exUa)}</div>
+      <div class="sticky-ex-ua" style="color:#E2E8F0;font-weight:700;">🔊 ${esc(w.exPl)}</div>
+      <div class="sticky-ex-tr">${esc(w.exTr)}</div>
+      <div class="sticky-ex-ua">${esc(w.exUa)}</div>
     </div>
     <button class="btn-main btn-blue" style="width:100%;" onclick="nextSpell()">${nextLabel}</button>
   `);
@@ -2016,7 +2252,9 @@ function checkSpell() {
       setStickyBar(`
         <div class="sticky-ex ok" onclick="pauseSpellAutoAndSpeak(${w.id})">
           <div class="sticky-ex-pl">✅ ${esc(w.pl)} ${esc(w.tr)}</div>
-          <div class="sticky-ex-ua">🔊 ${esc(w.exPl)} — ${esc(w.exUa)}</div>
+          <div class="sticky-ex-ua" style="color:#E2E8F0;font-weight:700;">🔊 ${esc(w.exPl)}</div>
+          <div class="sticky-ex-tr">${esc(w.exTr)}</div>
+          <div class="sticky-ex-ua">${esc(w.exUa)}</div>
         </div>
         <div class="auto-row">
           <span>Ідеально! Далі...</span>
@@ -2109,7 +2347,7 @@ function buildDictHtml(items) {
         <div class="dict-info">
           <div><span class="dict-pl">${esc(w.pl)}</span><span class="dict-tr">${esc(w.tr)}</span></div>
           <div class="dict-ua">${esc(w.ua)}</div>
-          <div class="dict-ex">${esc(w.exPl)} — ${esc(w.exUa)}</div>
+          <div class="dict-ex" onclick="speakExample(${w.id})">${esc(w.exPl)} — ${esc(w.exUa)}<div class="dict-ex-tr">${esc(w.exTr)}</div></div>
         </div>
         <div class="dict-btns">
           <button class="mini-btn" onclick="speakWord(${w.id},false)">🔊</button>
