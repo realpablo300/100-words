@@ -19,6 +19,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
 
     private WebView webView;
     private TextToSpeech tts;
+    private DictDatabase dictDb;
     private volatile boolean ttsReady = false;
     private volatile boolean polishAvailable = false;
     private long lastBackPressMs = 0L;
@@ -42,17 +43,26 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         settings.setUseWideViewPort(true);
         settings.setLoadWithOverviewMode(true);
 
+        dictDb = new DictDatabase(this);
         webView.addJavascriptInterface(new TtsBridge(), "AndroidTTS");
+        webView.addJavascriptInterface(new DictBridge(), "AndroidDict");
         webView.setWebChromeClient(new WebChromeClient());
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
                 notifyWebViewTtsStatus();
+                if (dictDb != null && dictDb.isReady()) {
+                    notifyWebViewDictReady(true);
+                }
             }
         });
 
         tts = new TextToSpeech(this, this);
+        new Thread(() -> {
+            boolean ok = dictDb.initBlocking();
+            notifyWebViewDictReady(ok);
+        }, "DictDbInit").start();
         webView.loadUrl("file:///android_asset/index.html");
     }
 
@@ -86,6 +96,12 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         webView.post(() -> webView.evaluateJavascript(js, null));
     }
 
+    private void notifyWebViewDictReady(final boolean ready) {
+        if (webView == null) return;
+        final String js = "if(window.onAndroidDictReady){window.onAndroidDictReady(" + ready + ");}";
+        webView.post(() -> webView.evaluateJavascript(js, null));
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
@@ -113,6 +129,10 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
             tts.stop();
             tts.shutdown();
             tts = null;
+        }
+        if (dictDb != null) {
+            dictDb.close();
+            dictDb = null;
         }
         if (webView != null) {
             webView.destroy();
@@ -177,6 +197,54 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                     }
                 }
             });
+        }
+    }
+
+    public class DictBridge {
+
+        @JavascriptInterface
+        public boolean isReady() {
+            return dictDb != null && dictDb.isReady();
+        }
+
+        @JavascriptInterface
+        public String getStats() {
+            return dictDb != null ? dictDb.getStats() : "{}";
+        }
+
+        @JavascriptInterface
+        public String getPosCounts() {
+            return dictDb != null ? dictDb.getPosCounts() : "{}";
+        }
+
+        @JavascriptInterface
+        public String search(String query, String dir, String posFilter, int limit, int offset) {
+            return dictDb != null ? dictDb.search(query, dir, posFilter, limit, offset) : "{\"items\":[],\"formMatches\":[]}";
+        }
+
+        @JavascriptInterface
+        public String getWord(int id) {
+            return dictDb != null ? dictDb.getWord(id) : "{}";
+        }
+
+        @JavascriptInterface
+        public String getWordsByIds(String idsCsv) {
+            return dictDb != null ? dictDb.getWordsByIds(idsCsv) : "[]";
+        }
+
+        @JavascriptInterface
+        public String getTrainerPool(String scope, int blockNum, int limit, String learnedIdsCsv) {
+            return dictDb != null ? dictDb.getTrainerPool(scope, blockNum, limit, learnedIdsCsv) : "[]";
+        }
+
+        @JavascriptInterface
+        public String getDistractors(int entryId, String pos, int tier, int count) {
+            return dictDb != null ? dictDb.getDistractors(entryId, pos, tier, count) : "[]";
+        }
+
+        @JavascriptInterface
+        public String getProgressSummary(String learnedIdsCsv) {
+            return dictDb != null ? dictDb.getProgressSummary(learnedIdsCsv) : "{\"totalLearned\":0,\"byTier\":{},\"byPos\":{},\"byTierBlock\":{}}";
         }
     }
 }

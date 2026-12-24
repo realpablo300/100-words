@@ -1001,6 +1001,170 @@
   .dlg-pl { font-size: 15.5px; font-weight: 800; color: #FFF; line-height: 1.35; }
   .dlg-ua { font-size: 12.5px; color: #94A3B8; margin-top: 3px; line-height: 1.3; }
   .dlg-ua.masked { display: none; }
+
+  /* Big Dictionary & Frequency Tiers */
+  .gram-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #93C5FD;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 6px;
+    padding: 1px 6px;
+    margin-left: 5px;
+    vertical-align: middle;
+  }
+  .modal-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin-bottom: 10px;
+    background: var(--bg);
+    padding: 3px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+  }
+  .modal-tab {
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 7px 4px;
+    border-radius: 8px;
+  }
+  .modal-tab.active {
+    background: var(--primary);
+    color: #0F172A;
+  }
+  .tier-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .tier-card.active {
+    border-color: var(--primary);
+    background: rgba(56, 189, 248, 0.12);
+  }
+  .tier-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .tier-title { font-size: 13.5px; font-weight: 800; color: #FFF; }
+  .tier-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .tier-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tier-mini {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .tier-mini.primary {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: var(--primary);
+    color: #BAE6FD;
+  }
+  .block-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+    padding-top: 4px;
+  }
+  .block-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 2px;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-align: center;
+  }
+  .block-chip.active { background: var(--primary); color: #0F172A; border-color: var(--primary); }
+  .block-chip.done { border-color: var(--green); color: #86EFAC; background: rgba(34, 197, 94, 0.16); }
+  .block-chip.started { border-color: rgba(56, 189, 248, 0.55); color: #BAE6FD; }
+  .dict-filters {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .dict-filters::-webkit-scrollbar { display: none; }
+  .df-chip {
+    flex-shrink: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 99px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+  .df-chip.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #0F172A;
+  }
+  .df-chip.my-chip.active {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: #0F172A;
+  }
+  .form-banner {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(56, 189, 248, 0.14));
+    border: 1px solid rgba(168, 85, 247, 0.45);
+    border-radius: 14px;
+    padding: 9px 11px;
+    margin-bottom: 8px;
+  }
+  .form-banner-head {
+    font-size: 12px;
+    font-weight: 800;
+    color: #E9D5FF;
+    margin-bottom: 6px;
+  }
+  .mini-btn.my-on {
+    background: rgba(245, 158, 11, 0.22);
+    border-color: var(--amber);
+    color: #FDE68A;
+  }
+  .dict-note {
+    font-size: 11px;
+    color: #94A3B8;
+    margin-top: 2px;
+  }
+  .wd-word { font-size: 26px; font-weight: 900; color: #FFF; line-height: 1.2; }
+  .wd-tr { font-size: 14px; font-weight: 700; color: var(--primary); margin-top: 2px; }
+  .wd-ua { font-size: 18px; font-weight: 800; color: #E2E8F0; margin: 10px 0 6px; line-height: 1.35; }
+  .wd-all { font-size: 13px; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
+  .wd-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin-top: 12px;
+  }
+  .wd-act {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 11px;
+    padding: 9px 6px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .wd-act.on-my { background: rgba(245, 158, 11, 0.2); border-color: var(--amber); color: #FDE68A; }
+  .wd-act.on-learned { background: rgba(34, 197, 94, 0.2); border-color: var(--green); color: #86EFAC; }
+  .wd-act.on-hard { background: rgba(244, 63, 94, 0.2); border-color: var(--accent); color: #FDA4AF; }
 </style>
 </head>
 <body>
@@ -1012,13 +1176,13 @@
       <h1>Польська PL</h1>
     </div>
     <div class="top-actions">
-      <button id="topicsTopBtn" class="icon-btn" onclick="openTopicsModal()">📚 Теми</button>
+      <button id="topicsTopBtn" class="icon-btn" onclick="openTopicsModal()">📚 Рівні</button>
       <button id="rateBtn" class="icon-btn" onclick="toggleRate()">🔊 1.0x</button>
       <button class="icon-btn" onclick="openResetModal()" title="Скинути прогрес">↺</button>
     </div>
   </div>
   <div class="mode-switch">
-    <button class="mode-btn active" data-appmode="dict" onclick="switchAppMode('dict')">📖 Словник · 1100</button>
+    <button id="dictModeBtn" class="mode-btn active" data-appmode="dict" onclick="switchAppMode('dict')">📖 Словник · 1100</button>
     <button class="mode-btn" data-appmode="course" onclick="switchAppMode('course')">🎓 Курс · A0–B2</button>
   </div>
   <div class="prog-wrap">
@@ -1056,10 +1220,25 @@
 <div id="topicsModal" class="modal-bg" onclick="if(event.target===this)closeTopicsModal()">
   <div class="modal-box topics-box">
     <div class="topics-head">
-      <h3 style="margin:0;font-size:16px;">📚 Усі теми (25 блоків)</h3>
+      <h3 style="margin:0;font-size:16px;">📚 Рівні, теми та блоки</h3>
       <button class="icon-btn" onclick="closeTopicsModal()">✕</button>
     </div>
+    <div id="topicsTabs" class="modal-tabs">
+      <button class="modal-tab active" data-mtab="base" onclick="switchTopicsTab('base')">База 1100</button>
+      <button class="modal-tab" data-mtab="tiers" onclick="switchTopicsTab('tiers')">Рівні A1–C2</button>
+      <button class="modal-tab" data-mtab="pos" onclick="switchTopicsTab('pos')">Частини мови</button>
+    </div>
     <div id="topicsList" class="topics-list"></div>
+  </div>
+</div>
+
+<div id="wordModal" class="modal-bg" onclick="if(event.target===this)closeWordModal()">
+  <div class="modal-box topics-box">
+    <div class="topics-head">
+      <h3 id="wordModalTitle" style="margin:0;font-size:15px;color:var(--muted);">📖 Картка слова</h3>
+      <button class="icon-btn" onclick="closeWordModal()">✕</button>
+    </div>
+    <div id="wordModalBody" class="topics-list"></div>
   </div>
 </div>
 
@@ -1356,12 +1535,126 @@ WORDS.forEach(w => {
 });
 
 const STORAGE_KEY = "polski_100_android_v1";
+const POS_UI = {
+  noun:   { label: "Іменники",     short: "Ім.",     emoji: "📦", color: "#3B82F6" },
+  verb:   { label: "Дієслова",     short: "Дієсл.",  emoji: "⚡", color: "#10B981" },
+  adj:    { label: "Прикметники",  short: "Прикм.",  emoji: "🎨", color: "#8B5CF6" },
+  adv:    { label: "Прислівники",  short: "Присл.",  emoji: "🧭", color: "#F59E0B" },
+  pron:   { label: "Займенники",   short: "Займ.",   emoji: "👤", color: "#0EA5E9" },
+  prep:   { label: "Прийменники",  short: "Прийм.",  emoji: "🔗", color: "#06B6D4" },
+  conj:   { label: "Сполучники",   short: "Спол.",   emoji: "🔀", color: "#14B8A6" },
+  num:    { label: "Числівники",   short: "Числ.",   emoji: "🔢", color: "#6366F1" },
+  intj:   { label: "Вигуки",       short: "Вигук",   emoji: "💬", color: "#EC4899" },
+  part:   { label: "Частки",       short: "Част.",   emoji: "✨", color: "#A855F7" },
+  phrase: { label: "Вирази",       short: "Вираз",   emoji: "💭", color: "#F43F5E" },
+  other:  { label: "Інше",         short: "Інше",    emoji: "📘", color: "#475569" }
+};
+
+const WORD_CACHE = new Map(WORD_MAP);
+let dictReady = false;
+let dictStats = null;
+let dictPosCounts = {};
+let dictProgress = { totalLearned: 0, byTier: {}, byPos: {}, byTierBlock: {} };
+let dictProgressDirty = true;
+let topicsModalTab = "base";
+let expandedTierInModal = null;
+
+function hasNativeDict() {
+  return !!(window.AndroidDict && typeof window.AndroidDict.isReady === "function" && window.AndroidDict.isReady());
+}
+
+function hydrateWord(w) {
+  if (!w || !w.id) return w;
+  if (WORD_MAP.has(w.id)) {
+    const base = WORD_MAP.get(w.id);
+    if (!base.gram && w.gram) base.gram = w.gram;
+    if (!base.pos && w.pos) base.pos = w.pos;
+    if (!base.allUa && w.allUa) base.allUa = w.allUa;
+    WORD_CACHE.set(base.id, base);
+    return base;
+  }
+  const p = POS_UI[w.pos] || POS_UI.other;
+  if (!w.emoji) w.emoji = p.emoji;
+  if (!w.color) w.color = p.color;
+  if (!w.tr) w.tr = transcribePL(w.pl);
+  if (w.exPl && !w.exTr) w.exTr = transcribePL(w.exPl);
+  if (!w.exPl) { w.exPl = ""; w.exUa = ""; w.exTr = ""; }
+  if (!w.note) w.note = "";
+  if (!w.gram) w.gram = p.short;
+  WORD_CACHE.set(w.id, w);
+  return w;
+}
+
+function getWordById(id) {
+  if (WORD_CACHE.has(id)) return WORD_CACHE.get(id);
+  if (hasNativeDict()) {
+    try {
+      const raw = window.AndroidDict.getWord(id);
+      const parsed = JSON.parse(raw || "{}");
+      if (parsed && parsed.id) return hydrateWord(parsed);
+    } catch (e) {}
+  }
+  return null;
+}
+
+function syncNativeDictMeta() {
+  if (!hasNativeDict()) return;
+  dictReady = true;
+  try {
+    dictStats = JSON.parse(window.AndroidDict.getStats() || "{}");
+    dictPosCounts = JSON.parse(window.AndroidDict.getPosCounts() || "{}");
+  } catch (e) {
+    dictStats = null;
+  }
+  dictProgressDirty = true;
+  const btn = document.getElementById("dictModeBtn");
+  if (btn && dictStats && dictStats.totalEntries) {
+    const k = Math.floor(dictStats.totalEntries / 1000);
+    btn.textContent = `📖 Словник · ${k} тис.`;
+  }
+}
+
+function ensureDictProgress() {
+  if (!dictProgressDirty) return dictProgress;
+  dictProgressDirty = false;
+  if (hasNativeDict()) {
+    try {
+      const csv = state.learned.join(",");
+      dictProgress = JSON.parse(window.AndroidDict.getProgressSummary(csv) || "{}");
+      if (!dictProgress.byTier) dictProgress.byTier = {};
+      if (!dictProgress.byPos) dictProgress.byPos = {};
+      if (!dictProgress.byTierBlock) dictProgress.byTierBlock = {};
+      return dictProgress;
+    } catch (e) {}
+  }
+  const baseDone = state.learned.filter(id => WORD_MAP.has(id)).length;
+  const tb = {};
+  for (const b of BLOCK_IDS) {
+    tb["0:" + b] = (WORDS_BY_BLOCK[b] || []).filter(w => learnedSet.has(w.id)).length;
+  }
+  dictProgress = { totalLearned: state.learned.length, byTier: { "0": baseDone }, byPos: {}, byTierBlock: tb };
+  return dictProgress;
+}
+
+window.onAndroidDictReady = function(ready) {
+  if (!ready) return;
+  syncNativeDictMeta();
+  updateHeader();
+  if (appMode !== "course") {
+    renderBlockPills();
+    if (state.tab === "dict" || state.filter.startsWith("tier:") || state.filter.startsWith("pos:") || state.filter === "all" || state.filter === "my") {
+      initCurrentMode();
+    }
+  }
+};
+
 let state = {
   learned: [],
   hard: [],
+  myWords: [],
   rate: 0.95,
   tab: "cards",
-  filter: "block:1", // "block:0".."block:25" | "unlearned" | "hard"
+  filter: "block:1", // "block:0".."block:25" | "tier:1..5:0..N" | "pos:<p>:0" | "unlearned" | "hard" | "my" | "all"
   roundLen: 20,      // 20 | 10 | 0 (all)
   quizDir: "pl2ua",  // pl2ua | ua2pl
   autoSpeak: true,
@@ -1369,10 +1662,13 @@ let state = {
 };
 let learnedSet = new Set();
 let hardSet = new Set();
+let myWordsSet = new Set();
 
 function syncSets() {
   learnedSet = new Set(state.learned);
   hardSet = new Set(state.hard);
+  myWordsSet = new Set(state.myWords);
+  dictProgressDirty = true;
 }
 
 function loadState() {
@@ -1380,11 +1676,13 @@ function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed.learned)) state.learned = parsed.learned.filter(id => WORD_MAP.has(id));
-      if (Array.isArray(parsed.hard)) state.hard = parsed.hard.filter(id => WORD_MAP.has(id));
+      if (Array.isArray(parsed.learned)) state.learned = parsed.learned.filter(id => typeof id === "number" && id > 0);
+      if (Array.isArray(parsed.hard)) state.hard = parsed.hard.filter(id => typeof id === "number" && id > 0);
+      if (Array.isArray(parsed.myWords)) state.myWords = parsed.myWords.filter(id => typeof id === "number" && id > 0);
       if (typeof parsed.rate === "number") state.rate = parsed.rate;
       if (typeof parsed.autoSpeak === "boolean") state.autoSpeak = parsed.autoSpeak;
       if (typeof parsed.autoNext === "boolean") state.autoNext = parsed.autoNext;
+      if (typeof parsed.filter === "string" && parsed.filter) state.filter = parsed.filter;
     }
   } catch (e) {}
   syncSets();
@@ -1394,9 +1692,11 @@ function saveState() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
       learned: state.learned,
       hard: state.hard,
+      myWords: state.myWords,
       rate: state.rate,
       autoSpeak: state.autoSpeak,
-      autoNext: state.autoNext
+      autoNext: state.autoNext,
+      filter: state.filter
     }));
   } catch (e) {}
 }
@@ -1438,13 +1738,13 @@ function speakPL(text, slow) {
 }
 
 function speakWord(id, slow) {
-  const w = WORD_MAP.get(id);
+  const w = getWordById(id);
   if (w) speakPL(w.pl, !!slow);
 }
 
 function speakExample(id) {
-  const w = WORD_MAP.get(id);
-  if (w) speakPL(w.exPl, false);
+  const w = getWordById(id);
+  if (w) speakPL(w.exPl || w.pl, false);
 }
 
 function toggleRate() {
@@ -1456,6 +1756,7 @@ function toggleRate() {
 // ---------- Helpers ----------
 function isLearned(id) { return learnedSet.has(id); }
 function isHard(id) { return hardSet.has(id); }
+function isMyWord(id) { return myWordsSet.has(id); }
 
 function markLearned(id, val) {
   if (val) {
@@ -1471,6 +1772,7 @@ function markLearned(id, val) {
     state.learned = state.learned.filter(x => x !== id);
     learnedSet.delete(id);
   }
+  dictProgressDirty = true;
   saveState();
   updateHeader();
   renderBlockPills();
@@ -1488,6 +1790,19 @@ function toggleHard(id) {
   renderBlockPills();
 }
 
+function toggleMyWord(id) {
+  if (myWordsSet.has(id)) {
+    state.myWords = state.myWords.filter(x => x !== id);
+    myWordsSet.delete(id);
+  } else {
+    state.myWords.unshift(id);
+    myWordsSet.add(id);
+  }
+  saveState();
+  updateHeader();
+  renderBlockPills();
+}
+
 function shuffle(arr) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
@@ -1497,16 +1812,67 @@ function shuffle(arr) {
   return a;
 }
 
-function getFilteredPool() {
-  if (state.filter === "unlearned") {
+function fetchWordsByIds(ids) {
+  if (!ids || ids.length === 0) return [];
+  const missing = ids.filter(id => !WORD_CACHE.has(id));
+  if (missing.length > 0 && hasNativeDict()) {
+    try {
+      const arr = JSON.parse(window.AndroidDict.getWordsByIds(missing.join(",")) || "[]");
+      arr.forEach(hydrateWord);
+    } catch (e) {}
+  }
+  return ids.map(id => WORD_CACHE.get(id)).filter(Boolean);
+}
+
+function getTierInfo(tierNum) {
+  if (dictStats && Array.isArray(dictStats.tiers)) {
+    return dictStats.tiers.find(t => t.tier === tierNum) || null;
+  }
+  return null;
+}
+
+function getFilteredPool(desiredLimit) {
+  const f = state.filter || "block:1";
+  const lim = desiredLimit > 0 ? desiredLimit : 50;
+
+  if (f === "unlearned") {
     return WORDS.filter(w => !isLearned(w.id));
   }
-  if (state.filter === "hard") {
-    return WORDS.filter(w => isHard(w.id));
+  if (f === "hard") {
+    return fetchWordsByIds(state.hard);
   }
-  const blk = parseInt(state.filter.split(":")[1] || "0", 10);
-  if (blk === 0) return WORDS.slice();
-  return (WORDS_BY_BLOCK[blk] || []).slice();
+  if (f === "my") {
+    return fetchWordsByIds(state.myWords);
+  }
+  if (f.startsWith("block:")) {
+    const blk = parseInt(f.split(":")[1] || "0", 10);
+    if (blk === 0) return WORDS.slice();
+    return (WORDS_BY_BLOCK[blk] || []).slice();
+  }
+  if (hasNativeDict()) {
+    try {
+      const learnedCsv = state.learned.join(",");
+      if (f.startsWith("tier:")) {
+        const parts = f.split(":");
+        const t = parseInt(parts[1] || "1", 10);
+        const b = parseInt(parts[2] || "0", 10);
+        const raw = window.AndroidDict.getTrainerPool("tier:" + t, b, b > 0 ? 50 : lim, learnedCsv);
+        return JSON.parse(raw || "[]").map(hydrateWord);
+      }
+      if (f.startsWith("pos:")) {
+        const parts = f.split(":");
+        const p = parts[1] || "noun";
+        const b = parseInt(parts[2] || "0", 10);
+        const raw = window.AndroidDict.getTrainerPool("pos:" + p, b, b > 0 ? 50 : lim, learnedCsv);
+        return JSON.parse(raw || "[]").map(hydrateWord);
+      }
+      if (f === "all") {
+        const raw = window.AndroidDict.getTrainerPool("all", 0, lim, learnedCsv);
+        return JSON.parse(raw || "[]").map(hydrateWord);
+      }
+    } catch (e) {}
+  }
+  return WORDS.slice();
 }
 
 function pickSmartRound(pool, limit) {
@@ -1526,7 +1892,49 @@ function stripPolishDiacritics(s) {
   return s.toLowerCase().replace(/[ąćęłńóśźż]/g, ch => map[ch] || ch);
 }
 
+function fmtNum(n) {
+  return String(n || 0).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+}
+
 // ---------- Header & Filter Pills ----------
+function getActiveScopeProgress() {
+  const prog = ensureDictProgress();
+  const totalAllLearned = state.learned.length;
+  const f = state.filter || "block:1";
+
+  if (f === "my") {
+    const tot = state.myWords.length;
+    const done = state.myWords.filter(id => learnedSet.has(id)).length;
+    return { label: "⭐ Мої слова", done, total: tot, totalAllLearned };
+  }
+  if (f === "hard") {
+    return { label: "★ Складні", done: 0, total: state.hard.length, totalAllLearned, customRight: `${state.hard.length} сл.` };
+  }
+  if (f.startsWith("tier:")) {
+    const t = parseInt(f.split(":")[1] || "1", 10);
+    const info = getTierInfo(t);
+    const shortNames = { 1: "Топ 3000", 2: "Топ 6000", 3: "Топ 10000", 4: "Топ 20000", 5: "C2+" };
+    const tot = info ? info.count : 0;
+    const done = (prog.byTier && prog.byTier[String(t)]) || 0;
+    return { label: shortNames[t] || ("Рівень " + t), done, total: tot, totalAllLearned };
+  }
+  if (f.startsWith("pos:")) {
+    const p = f.split(":")[1] || "noun";
+    const info = POS_UI[p] || POS_UI.other;
+    const tot = dictPosCounts[p] || 0;
+    const done = (prog.byPos && prog.byPos[p]) || 0;
+    return { label: info.label, done, total: tot, totalAllLearned };
+  }
+  if (f === "all" && dictStats && dictStats.totalTrainer) {
+    return { label: "Усі леми", done: totalAllLearned, total: dictStats.totalTrainer, totalAllLearned };
+  }
+  // Base 1100
+  const baseDone = (prog.byTier && prog.byTier["0"] != null)
+    ? prog.byTier["0"]
+    : state.learned.filter(id => WORD_MAP.has(id)).length;
+  return { label: "База 1100", done: baseDone, total: WORDS.length, totalAllLearned };
+}
+
 function updateHeader() {
   const progLabel = document.getElementById("progLabel");
   const pctEl = document.getElementById("learnedPct");
@@ -1542,11 +1950,15 @@ function updateHeader() {
     if (fillEl) fillEl.style.width = pct + "%";
     if (topicsBtn) topicsBtn.classList.add("hidden");
   } else {
-    const total = WORDS.length;
-    const cnt = state.learned.length;
-    const pct = Math.round((cnt / Math.max(1, total)) * 100);
-    if (progLabel) progLabel.innerHTML = `Вивчено слів: <strong id="learnedCount">${cnt} / ${total}</strong>`;
-    if (pctEl) pctEl.textContent = pct + "%";
+    const sp = getActiveScopeProgress();
+    const pct = sp.total > 0 ? Math.round((sp.done / sp.total) * 100) : 0;
+    if (progLabel) {
+      progLabel.innerHTML = `${esc(sp.label)}: <strong id="learnedCount">${fmtNum(sp.done)} / ${fmtNum(sp.total)}</strong>`;
+    }
+    if (pctEl) {
+      const extra = sp.totalAllLearned > sp.done ? ` · Усього: ${fmtNum(sp.totalAllLearned)}` : "";
+      pctEl.textContent = (sp.customRight || (pct + "%")) + extra;
+    }
     if (fillEl) fillEl.style.width = pct + "%";
     if (topicsBtn) topicsBtn.classList.remove("hidden");
   }
@@ -1557,79 +1969,247 @@ function updateHeader() {
 }
 
 function renderBlockPills() {
-  const total = WORDS.length;
-  const unlCount = total - state.learned.length;
+  const f = state.filter || "block:1";
+  const prog = ensureDictProgress();
   let html = "";
 
-  // Unlearned filter pill
-  html += `<button class="pill unlearned-pill ${state.filter==='unlearned'?'active':''}" data-filter="unlearned" onclick="setFilter('unlearned')">
-    🎯 Невивчені <span class="badge">${unlCount}</span>
+  // Shortcut to Levels/Topics modal
+  html += `<button class="pill" onclick="openTopicsModal()">📚 Рівні</button>`;
+
+  // My Words pill
+  html += `<button class="pill ${f==='my'?'active':''}" data-filter="my" onclick="setFilter('my')">
+    ⭐ Мої <span class="badge">${state.myWords.length}</span>
   </button>`;
 
-  // All blocks
-  for (const b of BLOCK_IDS) {
-    const blkWords = WORDS_BY_BLOCK[b] || [];
-    const blkTotal = blkWords.length;
-    const doneCnt = blkWords.filter(w => isLearned(w.id)).length;
-    const isDone = blkTotal > 0 && doneCnt === blkTotal;
-    const active = state.filter === "block:" + b;
-    html += `<button class="pill ${active?'active':''} ${isDone?'done':''}" data-filter="block:${b}" onclick="setFilter('block:${b}')">
-      ${esc(BLOCK_NAMES[b])} <span class="badge">${isDone ? '✓ ' + blkTotal + '/' + blkTotal : doneCnt + '/' + blkTotal}</span>
+  if (f.startsWith("tier:") && dictStats && dictStats.tiers) {
+    const parts = f.split(":");
+    const t = parseInt(parts[1] || "1", 10);
+    const curBlk = parseInt(parts[2] || "0", 10);
+    const info = getTierInfo(t);
+    const totalBlks = info ? info.blocks : 1;
+    const shortNames = { 1: "Топ 3000", 2: "Топ 6000", 3: "Топ 10000", 4: "Топ 20000", 5: "C2+" };
+
+    html += `<button class="pill ${curBlk===0?'active':''}" data-filter="tier:${t}:0" onclick="setFilter('tier:${t}:0')">
+      🔀 ${shortNames[t] || ('Рівень ' + t)} · Мікс
+    </button>`;
+
+    // Show clean window of up to 35 blocks around current block
+    const winStart = Math.max(1, curBlk > 15 ? curBlk - 12 : 1);
+    const winEnd = Math.min(totalBlks, winStart + 34);
+    for (let b = winStart; b <= winEnd; b++) {
+      const done = (prog.byTierBlock && prog.byTierBlock[t + ":" + b]) || 0;
+      const blkSize = (b === totalBlks && info) ? ((info.count - 1) % 50) + 1 : 50;
+      const isDone = done >= blkSize;
+      html += `<button class="pill ${curBlk===b?'active':''} ${isDone?'done':''}" data-filter="tier:${t}:${b}" onclick="setFilter('tier:${t}:${b}')">
+        Блок ${b} <span class="badge">${isDone ? '✓' : done + '/' + blkSize}</span>
+      </button>`;
+    }
+    if (winEnd < totalBlks) {
+      html += `<button class="pill" onclick="openTopicsModal('tiers', ${t})">Усі ${totalBlks} блоків…</button>`;
+    }
+  } else if (f.startsWith("pos:")) {
+    const curPos = f.split(":")[1] || "noun";
+    for (const p of ["noun", "verb", "adj", "adv"]) {
+      const info = POS_UI[p];
+      html += `<button class="pill ${curPos===p?'active':''}" data-filter="pos:${p}:0" onclick="setFilter('pos:${p}:0')">
+        ${info.emoji} ${info.label} <span class="badge">${fmtNum(dictPosCounts[p] || 0)}</span>
+      </button>`;
+    }
+    html += `<button class="pill ${f==='all'?'active':''}" onclick="setFilter('all')">🌍 Усі леми</button>`;
+  } else {
+    // Base 1100 pills + quick jump to Top 3000 & All
+    const baseDone = (prog.byTier && prog.byTier["0"] != null)
+      ? prog.byTier["0"]
+      : state.learned.filter(id => WORD_MAP.has(id)).length;
+    const unlCount = Math.max(0, WORDS.length - baseDone);
+
+    html += `<button class="pill unlearned-pill ${f==='unlearned'?'active':''}" data-filter="unlearned" onclick="setFilter('unlearned')">
+      🎯 Невивчені <span class="badge">${unlCount}</span>
+    </button>`;
+
+    if (dictStats && dictStats.tiers && dictStats.tiers.length > 1) {
+      html += `<button class="pill ${f==='all'?'active':''}" data-filter="all" onclick="setFilter('all')">
+        🌍 Усі ${fmtNum(dictStats.totalTrainer)}
+      </button>`;
+      html += `<button class="pill" onclick="setFilter('tier:1:1')">
+        📈 Топ 3000
+      </button>`;
+    }
+
+    for (const b of BLOCK_IDS) {
+      const blkWords = WORDS_BY_BLOCK[b] || [];
+      const blkTotal = blkWords.length;
+      const doneCnt = blkWords.filter(w => isLearned(w.id)).length;
+      const isDone = blkTotal > 0 && doneCnt === blkTotal;
+      const active = f === "block:" + b;
+      html += `<button class="pill ${active?'active':''} ${isDone?'done':''}" data-filter="block:${b}" onclick="setFilter('block:${b}')">
+        ${esc(BLOCK_NAMES[b])} <span class="badge">${isDone ? '✓ ' + blkTotal + '/' + blkTotal : doneCnt + '/' + blkTotal}</span>
+      </button>`;
+    }
+
+    html += `<button class="pill ${f==='block:0'?'active':''}" data-filter="block:0" onclick="setFilter('block:0')">
+      Уся База <span class="badge">${baseDone}/${WORDS.length}</span>
     </button>`;
   }
 
-  // All words
-  html += `<button class="pill ${state.filter==='block:0'?'active':''}" data-filter="block:0" onclick="setFilter('block:0')">
-    Усі <span class="badge">${state.learned.length}/${total}</span>
-  </button>`;
-
-  // Hard words
   if (state.hard.length > 0) {
-    html += `<button class="pill ${state.filter==='hard'?'active':''}" data-filter="hard" onclick="setFilter('hard')">
+    html += `<button class="pill ${f==='hard'?'active':''}" data-filter="hard" onclick="setFilter('hard')">
       ★ Складні <span class="badge">${state.hard.length}</span>
     </button>`;
   }
 
   const row = document.getElementById("blockPills");
-  row.innerHTML = html;
+  if (row) row.innerHTML = html;
 }
 
-function openTopicsModal() {
-  const total = WORDS.length;
-  const unlCount = total - state.learned.length;
-  let html = `
-    <button class="topic-row ${state.filter==='unlearned'?'active':''}" onclick="pickTopic('unlearned')">
-      <span class="topic-name">🎯 Невивчені слова</span>
-      <span class="topic-stat">${unlCount}</span>
-    </button>
-    <button class="topic-row ${state.filter==='block:0'?'active':''}" onclick="pickTopic('block:0')">
-      <span class="topic-name">🌍 Усі слова разом</span>
-      <span class="topic-stat">${state.learned.length} / ${total}</span>
-    </button>
-  `;
-  if (state.hard.length > 0) {
+// ---------- Levels / Topics / POS Modal ----------
+function openTopicsModal(initialTab, expandTier) {
+  if (initialTab) {
+    topicsModalTab = initialTab;
+  } else if (state.filter.startsWith("tier:") || state.filter === "all") {
+    topicsModalTab = "tiers";
+  } else if (state.filter.startsWith("pos:")) {
+    topicsModalTab = "pos";
+  } else {
+    topicsModalTab = "base";
+  }
+  if (typeof expandTier === "number") {
+    expandedTierInModal = expandTier;
+  } else if (state.filter.startsWith("tier:")) {
+    expandedTierInModal = parseInt(state.filter.split(":")[1] || "1", 10);
+  }
+  renderTopicsModalContent();
+  document.getElementById("topicsModal").classList.add("open");
+}
+
+function switchTopicsTab(tab) {
+  topicsModalTab = tab;
+  renderTopicsModalContent();
+}
+
+function toggleTierBlocks(tierNum) {
+  expandedTierInModal = (expandedTierInModal === tierNum) ? null : tierNum;
+  renderTopicsModalContent();
+}
+
+function renderTopicsModalContent() {
+  document.querySelectorAll("#topicsTabs .modal-tab").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.mtab === topicsModalTab);
+  });
+  const listEl = document.getElementById("topicsList");
+  const prog = ensureDictProgress();
+  const f = state.filter || "block:1";
+  let html = "";
+
+  if (topicsModalTab === "base") {
+    const baseDone = state.learned.filter(id => WORD_MAP.has(id)).length;
+    const unlCount = Math.max(0, WORDS.length - baseDone);
     html += `
-      <button class="topic-row ${state.filter==='hard'?'active':''}" onclick="pickTopic('hard')">
+      <button class="topic-row ${f==='my'?'active':''}" onclick="pickTopic('my')">
+        <span class="topic-name">⭐ Мої слова (зі словника)</span>
+        <span class="topic-stat">${state.myWords.length}</span>
+      </button>
+      <button class="topic-row ${f==='unlearned'?'active':''}" onclick="pickTopic('unlearned')">
+        <span class="topic-name">🎯 Невивчені з Бази 1100</span>
+        <span class="topic-stat">${unlCount}</span>
+      </button>
+      <button class="topic-row ${f==='block:0'?'active':''}" onclick="pickTopic('block:0')">
+        <span class="topic-name">📚 Уся База 1100 разом</span>
+        <span class="topic-stat">${baseDone} / ${WORDS.length}</span>
+      </button>
+    `;
+    if (state.hard.length > 0) {
+      html += `
+        <button class="topic-row ${f==='hard'?'active':''}" onclick="pickTopic('hard')">
+          <span class="topic-name">★ Складні слова</span>
+          <span class="topic-stat">${state.hard.length}</span>
+        </button>
+      `;
+    }
+    for (const b of BLOCK_IDS) {
+      const blkWords = WORDS_BY_BLOCK[b] || [];
+      const blkTotal = blkWords.length;
+      const doneCnt = blkWords.filter(w => isLearned(w.id)).length;
+      const isDone = blkTotal > 0 && doneCnt === blkTotal;
+      const active = f === "block:" + b;
+      html += `
+        <button class="topic-row ${active?'active':''} ${isDone?'done':''}" onclick="pickTopic('block:${b}')">
+          <span class="topic-name">${esc(BLOCK_NAMES[b])}</span>
+          <span class="topic-stat">${isDone ? '✓ ' : ''}${doneCnt} / ${blkTotal}</span>
+        </button>
+      `;
+    }
+  } else if (topicsModalTab === "tiers") {
+    if (!dictStats || !Array.isArray(dictStats.tiers)) {
+      html = `<div style="padding:18px;text-align:center;color:var(--muted);font-size:13.5px;">⏳ Завантаження великої бази словника (29 000+ слів)...<br>Спробуйте відкрити через секунду.</div>`;
+    } else {
+      html += `
+        <button class="topic-row ${f==='all'?'active':''}" onclick="pickTopic('all')">
+          <span class="topic-name">🌍 Усі чисті слова (мікс, без відмінків)</span>
+          <span class="topic-stat">${fmtNum(state.learned.length)} / ${fmtNum(dictStats.totalTrainer)}</span>
+        </button>
+      `;
+      for (const ti of dictStats.tiers) {
+        if (ti.tier === 0) continue; // Base 1100 has its own tab
+        const done = (prog.byTier && prog.byTier[String(ti.tier)]) || 0;
+        const pct = ti.count > 0 ? Math.round((done / ti.count) * 100) : 0;
+        const isActiveTier = f.startsWith("tier:" + ti.tier + ":");
+        const isOpen = expandedTierInModal === ti.tier;
+        let gridHtml = "";
+        if (isOpen) {
+          gridHtml = `<div class="block-grid">`;
+          for (let b = 1; b <= ti.blocks; b++) {
+            const bDone = (prog.byTierBlock && prog.byTierBlock[ti.tier + ":" + b]) || 0;
+            const bSize = (b === ti.blocks) ? ((ti.count - 1) % 50) + 1 : 50;
+            const cls = f === `tier:${ti.tier}:${b}` ? "active" : (bDone >= bSize ? "done" : (bDone > 0 ? "started" : ""));
+            gridHtml += `<button class="block-chip ${cls}" onclick="pickTopic('tier:${ti.tier}:${b}')">${b}${bDone >= bSize ? '✓' : (bDone > 0 ? '·' + bDone : '')}</button>`;
+          }
+          gridHtml += `</div>`;
+        }
+        html += `
+          <div class="tier-card ${isActiveTier?'active':''}">
+            <div class="tier-top">
+              <div>
+                <div class="tier-title">${esc(ti.name)}</div>
+                <div class="tier-sub">Вивчено: ${fmtNum(done)} / ${fmtNum(ti.count)} (${pct}%) · ${ti.blocks} блоків по 50</div>
+              </div>
+            </div>
+            <div class="tier-btns">
+              <button class="tier-mini primary" onclick="pickTopic('tier:${ti.tier}:0')">🔀 Мікс рівня</button>
+              <button class="tier-mini" onclick="pickTopic('tier:${ti.tier}:1')">▶ Блок 1</button>
+              <button class="tier-mini" onclick="toggleTierBlocks(${ti.tier})">${isOpen ? '▲ Сховати блоки' : '▾ Обрати блок (1–' + ti.blocks + ')'}</button>
+            </div>
+            ${gridHtml}
+          </div>
+        `;
+      }
+    }
+  } else if (topicsModalTab === "pos") {
+    html += `
+      <button class="topic-row ${f==='my'?'active':''}" onclick="pickTopic('my')">
+        <span class="topic-name">⭐ Мої слова</span>
+        <span class="topic-stat">${state.myWords.length}</span>
+      </button>
+      <button class="topic-row ${f==='hard'?'active':''}" onclick="pickTopic('hard')">
         <span class="topic-name">★ Складні слова</span>
         <span class="topic-stat">${state.hard.length}</span>
       </button>
     `;
+    for (const p of ["noun", "verb", "adj", "adv", "pron", "prep", "conj", "num", "intj"]) {
+      const info = POS_UI[p];
+      const cnt = dictPosCounts[p] || 0;
+      if (!cnt) continue;
+      const done = (prog.byPos && prog.byPos[p]) || 0;
+      html += `
+        <button class="topic-row ${f==='pos:'+p+':0'?'active':''}" onclick="pickTopic('pos:${p}:0')">
+          <span class="topic-name">${info.emoji} ${info.label}</span>
+          <span class="topic-stat">${fmtNum(done)} / ${fmtNum(cnt)}</span>
+        </button>
+      `;
+    }
   }
-  for (const b of BLOCK_IDS) {
-    const blkWords = WORDS_BY_BLOCK[b] || [];
-    const blkTotal = blkWords.length;
-    const doneCnt = blkWords.filter(w => isLearned(w.id)).length;
-    const isDone = blkTotal > 0 && doneCnt === blkTotal;
-    const active = state.filter === "block:" + b;
-    html += `
-      <button class="topic-row ${active?'active':''} ${isDone?'done':''}" onclick="pickTopic('block:${b}')">
-        <span class="topic-name">${esc(BLOCK_NAMES[b])}</span>
-        <span class="topic-stat">${isDone ? '✓ ' : ''}${doneCnt} / ${blkTotal}</span>
-      </button>
-    `;
-  }
-  document.getElementById("topicsList").innerHTML = html;
-  document.getElementById("topicsModal").classList.add("open");
+
+  listEl.innerHTML = html;
 }
 
 function closeTopicsModal() {
@@ -1645,9 +2225,57 @@ function pickTopic(f) {
   }
 }
 
+// ---------- Word Details Modal ----------
+function openWordModal(id) {
+  const w = getWordById(id);
+  if (!w) return;
+  const l = isLearned(w.id);
+  const h = isHard(w.id);
+  const m = isMyWord(w.id);
+  const titleEl = document.getElementById("wordModalTitle");
+  if (titleEl) {
+    const tierLbl = w.tier === 0 ? `База · Блок ${w.block}` : (w.tier > 0 ? `Частотний рівень ${w.tier} · Блок ${w.block}` : "Словник");
+    titleEl.textContent = `📖 ${tierLbl} · #${w.id}`;
+  }
+  const body = document.getElementById("wordModalBody");
+  body.innerHTML = `
+    <div style="text-align:center;padding:4px 0;">
+      <div class="wd-word">${esc(w.pl)} ${w.gram ? `<span class="gram-tag">${esc(w.gram)}</span>` : ''}</div>
+      <div class="wd-tr">${esc(w.tr)}</div>
+      <div class="audio-row" style="justify-content:center;margin-top:10px;">
+        <button class="speak-btn" onclick="speakWord(${w.id},false)">🔊 Слухати</button>
+        <button class="speak-btn slow" onclick="speakWord(${w.id},true)">🐢 Повільно</button>
+      </div>
+      <div class="wd-ua">${esc(w.ua)}</div>
+      ${w.allUa && w.allUa !== w.ua ? `<div class="wd-all">Усі значення: ${esc(w.allUa)}</div>` : ''}
+    </div>
+    ${w.exPl ? `
+      <div class="example-box" onclick="speakExample(${w.id})" style="cursor:pointer;">
+        <div class="example-pl">🔊 ${esc(w.exPl)}</div>
+        <div class="example-tr">${esc(w.exTr)}</div>
+        <div class="example-ua">${esc(w.exUa)}</div>
+      </div>
+    ` : ''}
+    ${w.note ? `<div class="note-box">💡 ${esc(w.note)}</div>` : ''}
+    <div class="wd-actions">
+      <button class="wd-act ${m?'on-my':''}" onclick="toggleMyWord(${w.id});openWordModal(${w.id});if(state.tab==='dict')renderDictListOnly();">${m ? '⭐ В моїх' : '➕ Вчити'}</button>
+      <button class="wd-act ${l?'on-learned':''}" onclick="markLearned(${w.id},${!l});openWordModal(${w.id});if(state.tab==='dict')renderDictListOnly();">${l ? '✓ Вивчено' : '○ Вивчив'}</button>
+      <button class="wd-act ${h?'on-hard':''}" onclick="toggleHard(${w.id});openWordModal(${w.id});if(state.tab==='dict')renderDictListOnly();">${h ? '★ Складне' : '☆ Складне'}</button>
+    </div>
+  `;
+  document.getElementById("wordModal").classList.add("open");
+}
+
+function closeWordModal() {
+  document.getElementById("wordModal").classList.remove("open");
+}
+
 function setFilter(f) {
   state.filter = f;
+  saveState();
+  dictOffset = 0;
   dictLimit = 80;
+  updateHeader();
   renderBlockPills();
   initCurrentMode();
 }
@@ -1714,7 +2342,7 @@ function initCurrentMode() {
 let fcList = [], fcIdx = 0, fcFlipped = false;
 
 function initCards() {
-  const pool = getFilteredPool();
+  const pool = getFilteredPool(50);
   fcList = pickSmartRound(pool, 0);
   fcIdx = 0;
   fcFlipped = false;
@@ -1731,13 +2359,16 @@ function renderCards() {
   const w = fcList[fcIdx];
   const learned = isLearned(w.id);
   const hard = isHard(w.id);
+  const my = isMyWord(w.id);
+  const badgeLoc = w.tier > 0 ? `Рівень ${w.tier} · Блок ${w.block}` : `Блок ${w.block || 1}`;
 
   app.innerHTML = `
     <div class="ctrl-bar">
       <span style="font-size:13px;font-weight:700;color:var(--muted);">Картка ${fcIdx + 1} з ${fcList.length}</span>
       <div class="seg">
-        <button class="seg-btn" onclick="fcList=shuffle(fcList);fcIdx=0;fcFlipped=false;renderCards()">🔀 Перемішати</button>
-        <button class="seg-btn ${hard?'active':''}" onclick="toggleHard(${w.id});renderCards()">${hard?'★ Складне':'☆ Складне'}</button>
+        <button class="seg-btn" onclick="fcList=shuffle(fcList);fcIdx=0;fcFlipped=false;renderCards()">🔀</button>
+        <button class="seg-btn ${my?'active':''}" onclick="toggleMyWord(${w.id});renderCards()">${my?'⭐ Мої':'➕ Вчити'}</button>
+        <button class="seg-btn ${hard?'active':''}" onclick="toggleHard(${w.id});renderCards()">${hard?'★ Скл.':'☆ Скл.'}</button>
       </div>
     </div>
 
@@ -1745,12 +2376,12 @@ function renderCards() {
       <div class="fc-card ${fcFlipped?'flipped':''}" onclick="flipCard()">
         <div class="fc-face">
           <div class="fc-top">
-            <span>Блок ${w.block} · #${w.id}</span>
+            <span>${badgeLoc} · #${w.id}</span>
             <span style="color:${learned?'var(--green)':'var(--muted)'};font-weight:800;">${learned?'✓ Вивчено':'Натисни, щоб перевернути'}</span>
           </div>
           <div style="display:flex;flex-direction:column;align-items:center;">
             <div class="art-badge" style="background:linear-gradient(135deg,${w.color},#1E293B);">${w.emoji}</div>
-            <div class="word-big">${esc(w.pl)}</div>
+            <div class="word-big">${esc(w.pl)}${w.gram ? `<span class="gram-tag">${esc(w.gram)}</span>` : ''}</div>
             <div class="word-tr">${esc(w.tr)}</div>
             <div class="audio-row">
               <button class="speak-btn" onclick="event.stopPropagation();speakWord(${w.id},false)">🔊 Слухати</button>
@@ -1766,15 +2397,24 @@ function renderCards() {
             <button class="mini-btn" onclick="event.stopPropagation();speakWord(${w.id},false)">🔊</button>
           </div>
           <div style="text-align:center;">
-            <div style="font-size:32px;margin-bottom:2px;">${w.emoji}</div>
-            <div class="word-big" style="font-size:26px;color:var(--primary);">${esc(w.ua)}</div>
+            <div style="font-size:30px;margin-bottom:2px;">${w.emoji}</div>
+            <div class="word-big" style="font-size:24px;color:var(--primary);">${esc(w.ua)}</div>
+            ${w.allUa && w.allUa !== w.ua ? `<div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${esc(w.allUa)}</div>` : ''}
           </div>
-          <div class="example-box" onclick="event.stopPropagation();speakExample(${w.id})">
-            <div class="example-pl">🔊 ${esc(w.exPl)}</div>
-            <div class="example-tr">${esc(w.exTr)}</div>
-            <div class="example-ua">${esc(w.exUa)}</div>
-          </div>
-          <div class="note-box">💡 ${esc(w.note)}</div>
+          ${w.exPl ? `
+            <div class="example-box" onclick="event.stopPropagation();speakExample(${w.id})">
+              <div class="example-pl">🔊 ${esc(w.exPl)}</div>
+              <div class="example-tr">${esc(w.exTr)}</div>
+              <div class="example-ua">${esc(w.exUa)}</div>
+            </div>
+          ` : `
+            <div class="example-box" onclick="event.stopPropagation();speakWord(${w.id},false)">
+              <div class="example-pl">🔊 ${esc(w.pl)} ${w.gram ? `<span class="gram-tag">${esc(w.gram)}</span>` : ''}</div>
+              <div class="example-tr">${esc(w.tr)}</div>
+              ${w.note ? `<div class="example-ua">${esc(w.note)}</div>` : ''}
+            </div>
+          `}
+          ${(w.exPl && w.note) ? `<div class="note-box">💡 ${esc(w.note)}</div>` : `<div style="font-size:11.5px;color:var(--muted);">${w.gram ? esc(w.gram) + ' · ' : ''}Торкнись, щоб перевернути</div>`}
         </div>
       </div>
     </div>
@@ -1826,14 +2466,14 @@ function fcRepeat() {
 }
 
 // =========================================================
-// MODE 2: QUIZ (20-word rounds default)
+// MODE 2: QUIZ (20-word rounds default, smart same-POS distractors)
 // =========================================================
 let qList = [], qIdx = 0, qScore = 0, qAnswered = false, qMistakes = [];
 
 function initQuiz(customList) {
   hideStickyBar();
-  const pool = customList || getFilteredPool();
   const limit = customList ? 0 : state.roundLen;
+  const pool = customList || getFilteredPool(limit || 50);
   qList = pickSmartRound(pool, limit);
   qIdx = 0; qScore = 0; qAnswered = false; qMistakes = [];
   renderQuiz();
@@ -1843,6 +2483,55 @@ function nextQuiz() {
   hideStickyBar();
   qIdx++;
   renderQuiz();
+}
+
+function buildQuizDistractors(w, isPl2Ua) {
+  const others = [];
+  const usedLabels = new Set([isPl2Ua ? w.ua.toLowerCase() : w.pl.toLowerCase()]);
+  const usedIds = new Set([w.id]);
+
+  if (hasNativeDict()) {
+    try {
+      const raw = window.AndroidDict.getDistractors(w.id, w.pos || "other", w.tier != null ? w.tier : 0, 5);
+      const arr = JSON.parse(raw || "[]").map(hydrateWord);
+      for (const cand of arr) {
+        if (usedIds.has(cand.id)) continue;
+        const lbl = isPl2Ua ? cand.ua.toLowerCase() : cand.pl.toLowerCase();
+        if (usedLabels.has(lbl)) continue;
+        usedIds.add(cand.id);
+        usedLabels.add(lbl);
+        others.push(cand);
+        if (others.length === 3) return others;
+      }
+    } catch (e) {}
+  }
+
+  for (const cand of shuffle(WORDS)) {
+    if (usedIds.has(cand.id)) continue;
+    const lbl = isPl2Ua ? cand.ua.toLowerCase() : cand.pl.toLowerCase();
+    if (usedLabels.has(lbl)) continue;
+    usedIds.add(cand.id);
+    usedLabels.add(lbl);
+    others.push(cand);
+    if (others.length === 3) break;
+  }
+  return others;
+}
+
+function buildStickyExampleInner(w) {
+  if (w.exPl) {
+    return `
+      <div class="sticky-ex-pl">🔊 ${esc(w.exPl)}</div>
+      <div class="sticky-ex-tr">${esc(w.exTr)}</div>
+      <div class="sticky-ex-ua">${esc(w.exUa)}</div>
+    `;
+  }
+  const sub = [w.gram, w.note || (w.allUa && w.allUa !== w.ua ? w.allUa : "")].filter(Boolean).join(" · ");
+  return `
+    <div class="sticky-ex-pl">🔊 ${esc(w.pl)} — ${esc(w.ua)}</div>
+    <div class="sticky-ex-tr">${esc(w.tr)}</div>
+    ${sub ? `<div class="sticky-ex-ua">${esc(sub)}</div>` : ''}
+  `;
 }
 
 function renderQuiz() {
@@ -1859,18 +2548,7 @@ function renderQuiz() {
 
   const w = qList[qIdx];
   const isPl2Ua = state.quizDir === "pl2ua";
-
-  // Build 4 distinct options
-  const others = [];
-  const usedLabels = new Set([isPl2Ua ? w.ua.toLowerCase() : w.pl.toLowerCase()]);
-  for (const cand of shuffle(WORDS)) {
-    if (cand.id === w.id) continue;
-    const lbl = isPl2Ua ? cand.ua.toLowerCase() : cand.pl.toLowerCase();
-    if (usedLabels.has(lbl)) continue;
-    usedLabels.add(lbl);
-    others.push(cand);
-    if (others.length === 3) break;
-  }
+  const others = buildQuizDistractors(w, isPl2Ua);
   const opts = shuffle([w].concat(others));
   qAnswered = false;
 
@@ -1890,7 +2568,7 @@ function renderQuiz() {
 
     <div class="quiz-card">
       <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px;">
-        <span>Питання ${qIdx + 1} / ${qList.length}</span>
+        <span>Питання ${qIdx + 1} / ${qList.length}${w.gram ? ' · ' + esc(w.gram) : ''}</span>
         <span style="color:var(--green);font-weight:800;">✓ ${qScore}</span>
       </div>
       <div class="quiz-word-row">
@@ -1922,9 +2600,7 @@ function showQuizManualSticky(w, ok) {
   clearAutoTimer();
   setStickyBar(`
     <div class="sticky-ex ${ok ? 'ok' : 'err'}" onclick="speakExample(${w.id})">
-      <div class="sticky-ex-pl">🔊 ${esc(w.exPl)}</div>
-      <div class="sticky-ex-tr">${esc(w.exTr)}</div>
-      <div class="sticky-ex-ua">${esc(w.exUa)}</div>
+      ${buildStickyExampleInner(w)}
     </div>
     <button class="btn-main btn-blue" style="width:100%;" onclick="nextQuiz()">
       ${qIdx + 1 < qList.length ? 'Наступне питання →' : 'Показати результат 🏁'}
@@ -1933,7 +2609,7 @@ function showQuizManualSticky(w, ok) {
 }
 
 function pauseQuizAutoAndSpeak(id) {
-  const w = WORD_MAP.get(id);
+  const w = getWordById(id);
   if (!w) return;
   speakExample(id);
   showQuizManualSticky(w, true);
@@ -1964,9 +2640,7 @@ function answerQuiz(btn, pickedId, correctId) {
   if (ok && state.autoNext) {
     setStickyBar(`
       <div class="sticky-ex ok" onclick="pauseQuizAutoAndSpeak(${w.id})">
-        <div class="sticky-ex-pl">🔊 ${esc(w.exPl)}</div>
-        <div class="sticky-ex-tr">${esc(w.exTr)}</div>
-        <div class="sticky-ex-ua">${esc(w.exUa)}</div>
+        ${buildStickyExampleInner(w)}
       </div>
       <div class="auto-row">
         <span>✅ Правильно! Далі...</span>
@@ -1994,7 +2668,7 @@ function clearMatchTimer() {
 
 function initMatch() {
   clearMatchTimer();
-  const pool = getFilteredPool();
+  const pool = getFilteredPool(20);
   const round = pickSmartRound(pool, 20);
   mStages = [];
   for (let i = 0; i < round.length; i += 5) {
@@ -2107,7 +2781,6 @@ function checkMatchPair() {
     const badL = mSelLeft, badR = mSelRight;
     mSelLeft = null; mSelRight = null;
     renderMatch();
-    // Brief visual shake highlight
     document.querySelectorAll(".m-tile").forEach(el => {
       if ((el.dataset.side === "L" && Number(el.dataset.id) === badL) || (el.dataset.side === "R" && Number(el.dataset.id) === badR)) {
         el.classList.add("shake");
@@ -2125,8 +2798,8 @@ const PL_CHARS = ["ą","ć","ę","ł","ń","ó","ś","ź","ż"];
 
 function initSpell(customList) {
   hideStickyBar();
-  const pool = customList || getFilteredPool();
   const limit = customList ? 0 : state.roundLen;
+  const pool = customList || getFilteredPool(limit || 50);
   sList = pickSmartRound(pool, limit);
   sIdx = 0; sScore = 0; sChecked = false; sMistakes = [];
   renderSpell();
@@ -2168,6 +2841,7 @@ function renderSpell() {
         <div class="quiz-badge" style="background:linear-gradient(135deg,${w.color},#1E293B);">${w.emoji}</div>
         <div class="quiz-word-info">
           <div class="quiz-word-main" style="font-size:21px;">${esc(w.ua)}</div>
+          ${w.gram ? `<div style="margin-top:3px;"><span class="gram-tag" style="margin-left:0;">${esc(w.gram)}</span></div>` : ''}
         </div>
         <div style="display:flex;gap:6px;flex-shrink:0;">
           <button class="speak-btn" style="padding:8px 10px;" onclick="speakWord(${w.id},false)" aria-label="Звук">🔊</button>
@@ -2207,21 +2881,34 @@ function showSpellHint() {
   }
 }
 
-function showSpellOkManualSticky(w, nextLabel) {
-  clearAutoTimer();
-  setStickyBar(`
-    <div class="sticky-ex ok" onclick="speakExample(${w.id})">
+function buildSpellOkInner(w) {
+  if (w.exPl) {
+    return `
       <div class="sticky-ex-pl">✅ ${esc(w.pl)} ${esc(w.tr)}</div>
       <div class="sticky-ex-ua" style="color:#E2E8F0;font-weight:700;">🔊 ${esc(w.exPl)}</div>
       <div class="sticky-ex-tr">${esc(w.exTr)}</div>
       <div class="sticky-ex-ua">${esc(w.exUa)}</div>
+    `;
+  }
+  const sub = [w.gram, w.note || w.allUa].filter(Boolean).join(" · ");
+  return `
+    <div class="sticky-ex-pl">✅ ${esc(w.pl)} ${esc(w.tr)}</div>
+    ${sub ? `<div class="sticky-ex-ua">${esc(sub)}</div>` : ''}
+  `;
+}
+
+function showSpellOkManualSticky(w, nextLabel) {
+  clearAutoTimer();
+  setStickyBar(`
+    <div class="sticky-ex ok" onclick="speakExample(${w.id})">
+      ${buildSpellOkInner(w)}
     </div>
     <button class="btn-main btn-blue" style="width:100%;" onclick="nextSpell()">${nextLabel}</button>
   `);
 }
 
 function pauseSpellAutoAndSpeak(id) {
-  const w = WORD_MAP.get(id);
+  const w = getWordById(id);
   if (!w) return;
   speakExample(id);
   const nextLabel = sIdx + 1 < sList.length ? "Далі →" : "Показати результат 🏁";
@@ -2251,10 +2938,7 @@ function checkSpell() {
     if (state.autoNext) {
       setStickyBar(`
         <div class="sticky-ex ok" onclick="pauseSpellAutoAndSpeak(${w.id})">
-          <div class="sticky-ex-pl">✅ ${esc(w.pl)} ${esc(w.tr)}</div>
-          <div class="sticky-ex-ua" style="color:#E2E8F0;font-weight:700;">🔊 ${esc(w.exPl)}</div>
-          <div class="sticky-ex-tr">${esc(w.exTr)}</div>
-          <div class="sticky-ex-ua">${esc(w.exUa)}</div>
+          ${buildSpellOkInner(w)}
         </div>
         <div class="auto-row">
           <span>Ідеально! Далі...</span>
@@ -2283,7 +2967,7 @@ function checkSpell() {
     setStickyBar(`
       <div class="sticky-ex err" onclick="speakWord(${w.id},false)">
         <div class="sticky-ex-pl">❌ Правильно: <strong>${esc(w.pl)}</strong> ${esc(w.tr)}</div>
-        <div class="sticky-ex-ua">💡 ${esc(w.note)}</div>
+        <div class="sticky-ex-ua">${w.note ? '💡 ' + esc(w.note) : esc(w.ua)}</div>
       </div>
       <button class="btn-main btn-blue" style="width:100%;" onclick="nextSpell()">${nextLabel}</button>
     `);
@@ -2291,83 +2975,211 @@ function checkSpell() {
 }
 
 // =========================================================
-// MODE 5: DICTIONARY
+// MODE 5: FULL BIG DICTIONARY (29,400+ words + 400,000+ forms)
 // =========================================================
 let dictQuery = "";
-let dictLimit = 80;
+let dictDir = "all";       // "all" | "pl2ua" | "ua2pl"
+let dictPos = "all";       // "all" | "noun" | "verb" | "adj" | "adv" | "my"
+let dictLimit = 40;
+let dictOffset = 0;
+let dictItemsCache = [];
+let dictFormMatchesCache = [];
+let dictHasMore = false;
+let dictSearchTimer = null;
 
-function getDictItems() {
-  const pool = getFilteredPool();
+function onDictSearchInput(val) {
+  dictQuery = val;
+  dictOffset = 0;
+  dictLimit = 40;
+  if (dictSearchTimer) clearTimeout(dictSearchTimer);
+  dictSearchTimer = setTimeout(() => {
+    runDictSearch(false);
+  }, 70);
+}
+
+function setDictDir(d) {
+  dictDir = d;
+  dictOffset = 0;
+  renderDict();
+}
+
+function setDictPos(p) {
+  dictPos = p;
+  dictOffset = 0;
+  renderDict();
+}
+
+function runDictSearch(append) {
+  const pageSize = 40;
+  if (dictPos === "my") {
+    const allMy = fetchWordsByIds(state.myWords);
+    const q = dictQuery.trim().toLowerCase();
+    const qNorm = stripPolishDiacritics(q);
+    const filtered = !q ? allMy : allMy.filter(w =>
+      w.pl.toLowerCase().includes(q) ||
+      stripPolishDiacritics(w.pl).includes(qNorm) ||
+      w.ua.toLowerCase().includes(q)
+    );
+    dictFormMatchesCache = [];
+    dictItemsCache = filtered.slice(0, dictLimit);
+    dictHasMore = filtered.length > dictItemsCache.length;
+    const el = document.getElementById("dictList");
+    if (el) el.innerHTML = buildDictHtml(dictItemsCache, dictFormMatchesCache, filtered.length);
+    return;
+  }
+
+  if (hasNativeDict()) {
+    try {
+      const raw = window.AndroidDict.search(dictQuery.trim(), dictDir, dictPos, pageSize, dictOffset);
+      const parsed = JSON.parse(raw || "{}");
+      const newItems = (parsed.items || []).map(hydrateWord);
+      const newForms = (parsed.formMatches || []).map(fm => ({
+        formPl: fm.formPl,
+        tag: fm.tag,
+        entry: hydrateWord(fm.entry)
+      }));
+      if (append) {
+        const have = new Set(dictItemsCache.map(x => x.id));
+        newItems.forEach(it => { if (!have.has(it.id)) dictItemsCache.push(it); });
+      } else {
+        dictItemsCache = newItems;
+        dictFormMatchesCache = newForms;
+      }
+      dictHasMore = newItems.length >= pageSize;
+      const el = document.getElementById("dictList");
+      if (el) el.innerHTML = buildDictHtml(dictItemsCache, dictFormMatchesCache, null);
+      return;
+    } catch (e) {}
+  }
+
+  // Fallback when running outside Android (desktop preview)
   const q = dictQuery.trim().toLowerCase();
-  if (!q) return pool;
   const qNorm = stripPolishDiacritics(q);
-  return pool.filter(w =>
+  const filtered = !q ? WORDS : WORDS.filter(w =>
     w.pl.toLowerCase().includes(q) ||
     stripPolishDiacritics(w.pl).includes(qNorm) ||
     w.ua.toLowerCase().includes(q) ||
     w.tr.toLowerCase().includes(q)
   );
+  dictFormMatchesCache = [];
+  dictItemsCache = filtered.slice(0, dictLimit);
+  dictHasMore = filtered.length > dictItemsCache.length;
+  const el = document.getElementById("dictList");
+  if (el) el.innerHTML = buildDictHtml(dictItemsCache, dictFormMatchesCache, filtered.length);
 }
 
 function renderDict() {
   const app = document.getElementById("app");
-  const items = getDictItems();
+  const totalTxt = (dictStats && dictStats.totalEntries)
+    ? `серед ${fmtNum(dictStats.totalEntries)} слів і відмінків`
+    : `польською (без діакритиків) або українською`;
 
   app.innerHTML = `
-    <input class="search-input" type="search" placeholder="🔍 Пошук польською (можна без діакритиків) або українською..."
-           value="${esc(dictQuery)}" oninput="dictQuery=this.value;dictLimit=80;renderDictListOnly()" />
-    <div id="dictList" class="dict-list">
-      ${buildDictHtml(items)}
+    <input class="search-input" type="search" placeholder="🔍 Пошук ${totalTxt}..."
+           value="${esc(dictQuery)}" oninput="onDictSearchInput(this.value)" />
+    <div class="dict-filters">
+      <button class="df-chip ${dictDir==='all'?'active':''}" onclick="setDictDir('all')">PL↔UA</button>
+      <button class="df-chip ${dictDir==='pl2ua'?'active':''}" onclick="setDictDir('pl2ua')">PL→UA</button>
+      <button class="df-chip ${dictDir==='ua2pl'?'active':''}" onclick="setDictDir('ua2pl')">UA→PL</button>
+      <button class="df-chip ${dictPos==='all'?'active':''}" onclick="setDictPos('all')">Усі</button>
+      <button class="df-chip my-chip ${dictPos==='my'?'active':''}" onclick="setDictPos('my')">⭐ Мої (${state.myWords.length})</button>
+      <button class="df-chip ${dictPos==='noun'?'active':''}" onclick="setDictPos('noun')">📦 Ім.</button>
+      <button class="df-chip ${dictPos==='verb'?'active':''}" onclick="setDictPos('verb')">⚡ Дієсл.</button>
+      <button class="df-chip ${dictPos==='adj'?'active':''}" onclick="setDictPos('adj')">🎨 Прикм.</button>
+      <button class="df-chip ${dictPos==='adv'?'active':''}" onclick="setDictPos('adv')">🧭 Присл.</button>
+    </div>
+    <div id="dictList" class="dict-list"></div>
+  `;
+  runDictSearch(false);
+}
+
+function renderDictListOnly() {
+  const el = document.getElementById("dictList");
+  if (el) el.innerHTML = buildDictHtml(dictItemsCache, dictFormMatchesCache, null);
+}
+
+function showMoreDict() {
+  if (hasNativeDict() && dictPos !== "my") {
+    dictOffset += 40;
+    runDictSearch(true);
+  } else {
+    dictLimit += 60;
+    runDictSearch(false);
+  }
+}
+
+function renderDictRowHtml(w) {
+  const l = isLearned(w.id);
+  const m = isMyWord(w.id);
+  return `
+    <div class="dict-item">
+      <div class="dict-ico" style="background:linear-gradient(135deg,${w.color},#1E293B);cursor:pointer;" onclick="openWordModal(${w.id})">${w.emoji}</div>
+      <div class="dict-info" style="cursor:pointer;" onclick="openWordModal(${w.id})">
+        <div>
+          <span class="dict-pl">${esc(w.pl)}</span>${w.gram ? `<span class="gram-tag">${esc(w.gram)}</span>` : ''}
+          <span class="dict-tr">${esc(w.tr)}</span>
+        </div>
+        <div class="dict-ua">${esc(w.ua)}</div>
+        ${w.exPl
+          ? `<div class="dict-ex" onclick="event.stopPropagation();speakExample(${w.id})">🔊 ${esc(w.exPl)} — ${esc(w.exUa)}<div class="dict-ex-tr">${esc(w.exTr)}</div></div>`
+          : (w.note ? `<div class="dict-note">📝 ${esc(w.note)}</div>` : '')}
+      </div>
+      <div class="dict-btns">
+        <button class="mini-btn" onclick="speakWord(${w.id},false)" title="Озвучити">🔊</button>
+        <button class="mini-btn ${m?'my-on':''}" onclick="toggleMyWord(${w.id});renderDictListOnly()" title="У мої слова">${m?'⭐':'➕'}</button>
+        <button class="mini-btn ${l?'learned':''}" onclick="markLearned(${w.id}, ${!l});renderDictListOnly()" title="Вивчено">${l?'✓':'○'}</button>
+      </div>
     </div>
   `;
 }
 
-function renderDictListOnly() {
-  const items = getDictItems();
-  const el = document.getElementById("dictList");
-  if (el) el.innerHTML = buildDictHtml(items);
-}
-
-function showMoreDict() {
-  dictLimit += 100;
-  renderDictListOnly();
-}
-
-function buildDictHtml(items) {
-  if (items.length === 0) return renderEmptyState();
-  const slice = items.slice(0, dictLimit);
-  const remaining = items.length - slice.length;
-  const meta = `<div class="dict-meta"><span>Знайдено слів: ${items.length}</span>${remaining > 0 ? `<span>Показано ${slice.length}</span>` : ''}</div>`;
-  const rows = slice.map(w => {
-    const l = isLearned(w.id);
-    const h = isHard(w.id);
-    return `
-      <div class="dict-item">
-        <div class="dict-ico" style="background:linear-gradient(135deg,${w.color},#1E293B);">${w.emoji}</div>
-        <div class="dict-info">
-          <div><span class="dict-pl">${esc(w.pl)}</span><span class="dict-tr">${esc(w.tr)}</span></div>
-          <div class="dict-ua">${esc(w.ua)}</div>
-          <div class="dict-ex" onclick="speakExample(${w.id})">${esc(w.exPl)} — ${esc(w.exUa)}<div class="dict-ex-tr">${esc(w.exTr)}</div></div>
-        </div>
-        <div class="dict-btns">
-          <button class="mini-btn" onclick="speakWord(${w.id},false)">🔊</button>
-          <button class="mini-btn ${l?'learned':''}" onclick="markLearned(${w.id}, ${!l});renderDictListOnly()">${l?'✓':'○'}</button>
-          <button class="mini-btn ${h?'star':''}" onclick="toggleHard(${w.id});renderDictListOnly()">${h?'★':'☆'}</button>
-        </div>
+function buildDictHtml(items, formMatches, exactCount) {
+  const fms = formMatches || [];
+  let formsHtml = "";
+  if (fms.length > 0) {
+    formsHtml = `
+      <div class="form-banner">
+        <div class="form-banner-head">🔄 Знайдено за формою слова:</div>
+        ${fms.map(fm => `
+          <div style="font-size:11.5px;color:#BAE6FD;font-weight:700;margin:4px 0 4px 2px;">
+            «${esc(fm.formPl)}»${fm.tag ? ' (' + esc(fm.tag) + ')' : ''} → базове слово:
+          </div>
+          ${renderDictRowHtml(fm.entry)}
+        `).join("")}
       </div>
     `;
-  }).join("");
-  const moreBtn = remaining > 0
-    ? `<button class="btn-main btn-ghost" style="width:100%;margin-top:4px;" onclick="showMoreDict()">Показати ще (залишилось ${remaining})</button>`
+  }
+
+  if (items.length === 0 && fms.length === 0) {
+    if (dictPos === "my" && state.myWords.length === 0) {
+      return `<div class="summary-card">
+        <div style="font-size:40px;margin-bottom:8px;">⭐</div>
+        <h3 style="margin:0 0 6px;">Список «Мої слова» порожній</h3>
+        <p style="color:var(--muted);font-size:13.5px;margin:0 0 14px;">Знайди будь-яке слово у словнику й натисни <strong>➕</strong>, щоб додати його для тренування в Картках і Тесті.</p>
+        <button class="btn-main btn-blue" style="width:100%;" onclick="setDictPos('all')">Відкрити весь словник</button>
+      </div>`;
+    }
+    return `<div class="summary-card">
+      <div style="font-size:38px;margin-bottom:8px;">🔍</div>
+      <p style="color:var(--muted);margin:0;">Нічого не знайдено за запитом «${esc(dictQuery)}».</p>
+    </div>`;
+  }
+
+  const totalBadge = (dictStats && dictStats.totalEntries && !dictQuery.trim() && dictPos === "all")
+    ? `У базі: ${fmtNum(dictStats.totalEntries)} слів · ${fmtNum(dictStats.totalForms)} словоформ`
+    : (exactCount != null ? `Знайдено: ${fmtNum(exactCount)}` : `Показано: ${items.length}${dictHasMore ? '+' : ''}`);
+  const meta = `<div class="dict-meta"><span>${totalBadge}</span><span>Натисни слово для деталей</span></div>`;
+  const rows = items.map(renderDictRowHtml).join("");
+  const moreBtn = dictHasMore
+    ? `<button class="btn-main btn-ghost" style="width:100%;margin-top:4px;" onclick="showMoreDict()">Показати ще…</button>`
     : "";
-  return meta + rows + moreBtn;
+  return meta + formsHtml + rows + moreBtn;
 }
 
 // ---------- Shared Summary & Empty ----------
 function renderRoundSummary(title, score, total, mistakes, onAgain, onMistakes) {
   const pct = Math.round((score / Math.max(1, total)) * 100);
   const ico = pct >= 90 ? "🏆" : (pct >= 70 ? "🔥" : "💪");
-  // dedupe mistakes
   const uniq = [];
   mistakes.forEach(m => { if (!uniq.find(u => u.id === m.id)) uniq.push(m); });
 
@@ -2397,13 +3209,20 @@ function renderRoundSummary(title, score, total, mistakes, onAgain, onMistakes) 
 }
 
 function renderEmptyState() {
-  const total = WORDS.length;
+  if (state.filter === "my") {
+    return `<div class="summary-card">
+      <div style="font-size:46px;margin-bottom:8px;">⭐</div>
+      <h2 style="margin:0 0 8px;">У «Моїх словах» ще порожньо</h2>
+      <p style="color:var(--muted);margin:0 0 16px;">Перейди у вкладку <strong>📖 Словник</strong>, знайди потрібні слова й натисни <strong>➕</strong>, щоб додати їх сюди для тренування.</p>
+      <button class="btn-main btn-blue" style="width:100%;" onclick="switchTab('dict')">🔍 Відкрити Великий словник</button>
+    </div>`;
+  }
   if (state.filter === "unlearned") {
     return `<div class="summary-card">
       <div style="font-size:52px;margin-bottom:8px;">🎉</div>
-      <h2 style="margin:0 0 8px;">Усі ${total} слів вивчено!</h2>
-      <p style="color:var(--muted);margin:0 0 16px;">Ти закрив увесь словник. Можеш обрати будь-який блок для повторення.</p>
-      <button class="btn-main btn-blue" style="width:100%;" onclick="setFilter('block:0')">Повторити всі ${total} слів</button>
+      <h2 style="margin:0 0 8px;">Усі ${WORDS.length} базових слів вивчено!</h2>
+      <p style="color:var(--muted);margin:0 0 16px;">Можеш перейти до частотних рівнів (Топ 3000 → C2+) у <strong>📚 Рівні</strong> або повторити Базу.</p>
+      <button class="btn-main btn-blue" style="width:100%;" onclick="openTopicsModal('tiers')">📈 Відкрити рівні A1–C2</button>
     </div>`;
   }
   return `<div class="summary-card">
@@ -3121,6 +3940,8 @@ function closeResetModal() { document.getElementById("resetModal").classList.rem
 function confirmReset() {
   state.learned = [];
   state.hard = [];
+  state.myWords = [];
+  state.filter = "block:1";
   syncSets();
   saveState();
   courseState.completed = {};
@@ -3144,6 +3965,7 @@ function confirmReset() {
 indexCourseData();
 loadState();
 loadCourseState();
+syncNativeDictMeta();
 syncModeChrome();
 updateHeader();
 if (appMode === "course") {
