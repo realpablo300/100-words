@@ -201,8 +201,9 @@
   .fc-scene {
     perspective: 1000px;
     width: 100%;
-    height: 365px;
-    margin-bottom: 14px;
+    height: min(340px, 46vh);
+    min-height: 275px;
+    margin-bottom: 12px;
   }
   .fc-card {
     width: 100%; height: 100%;
@@ -219,7 +220,7 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 22px;
-    padding: 18px;
+    padding: 16px;
     display: flex; flex-direction: column; align-items: center; justify-content: space-between;
     box-shadow: 0 12px 28px rgba(0,0,0,0.35);
   }
@@ -229,25 +230,25 @@
     font-size: 12px; color: var(--muted);
   }
   .art-badge {
-    width: 112px; height: 112px;
-    border-radius: 28px;
+    width: 96px; height: 96px;
+    border-radius: 24px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 58px;
+    font-size: 50px;
     box-shadow: 0 10px 24px rgba(0,0,0,0.3);
     position: relative;
   }
   .art-badge::after {
     content: "";
     position: absolute; inset: 4px;
-    border-radius: 24px;
+    border-radius: 20px;
     border: 2px solid rgba(255,255,255,0.22);
   }
   .word-big {
-    font-size: 32px; font-weight: 900; text-align: center; letter-spacing: -0.5px;
-    margin: 6px 0 2px;
+    font-size: 30px; font-weight: 900; text-align: center; letter-spacing: -0.5px;
+    margin: 5px 0 2px;
   }
   .word-tr {
-    font-size: 16px; color: var(--primary); font-weight: 700;
+    font-size: 15px; color: var(--primary); font-weight: 700;
   }
   .audio-row {
     display: flex; gap: 10px; margin-top: 8px;
@@ -257,8 +258,8 @@
     border: 1px solid rgba(56, 189, 248, 0.5);
     color: #BAE6FD;
     border-radius: 12px;
-    padding: 9px 15px;
-    font-size: 14px;
+    padding: 8px 14px;
+    font-size: 13.5px;
     font-weight: 800;
     display: inline-flex; align-items: center; gap: 6px;
   }
@@ -271,11 +272,11 @@
     width: 100%;
     background: var(--surface2);
     border-radius: 14px;
-    padding: 12px;
+    padding: 11px 12px;
     text-align: center;
   }
-  .example-pl { font-size: 17px; font-weight: 800; color: #FFF; margin-bottom: 4px; }
-  .example-ua { font-size: 14px; color: var(--muted); }
+  .example-pl { font-size: 16px; font-weight: 800; color: #FFF; margin-bottom: 3px; }
+  .example-ua { font-size: 13.5px; color: var(--muted); }
   .note-box {
     width: 100%;
     background: rgba(245, 158, 11, 0.12);
@@ -310,24 +311,43 @@
   .quiz-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 18px;
+    border-radius: 18px;
+    padding: 12px 14px;
     text-align: center;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
+  }
+  .quiz-word-row {
+    display: flex; align-items: center; gap: 12px; text-align: left;
+  }
+  .quiz-badge {
+    width: 58px; height: 58px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; flex-shrink: 0;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.28);
+  }
+  .quiz-word-info {
+    flex: 1; min-width: 0;
+  }
+  .quiz-word-main {
+    font-size: 23px; font-weight: 900; line-height: 1.15; letter-spacing: -0.3px;
+    word-break: break-word;
+  }
+  .quiz-word-tr {
+    font-size: 14px; color: var(--primary); font-weight: 700; margin-top: 2px;
   }
   .quiz-opts {
-    display: grid; grid-template-columns: 1fr; gap: 10px;
+    display: grid; grid-template-columns: 1fr; gap: 8px;
   }
   .opt-btn {
     background: var(--surface);
     border: 1.5px solid var(--border);
     color: var(--text);
-    border-radius: 14px;
-    padding: 14px 16px;
-    font-size: 16px;
+    border-radius: 13px;
+    padding: 12px 14px;
+    font-size: 15.5px;
     font-weight: 700;
     text-align: left;
-    display: flex; justify-content: space-between; align-items: center;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
   }
   .opt-btn.correct { background: rgba(34, 197, 94, 0.22); border-color: var(--green); color: #BBF7D0; }
   .opt-btn.wrong { background: rgba(239, 68, 68, 0.22); border-color: #EF4444; color: #FECACA; }
@@ -504,6 +524,93 @@
     font-size: 12px; color: var(--muted); font-weight: 700;
     margin: -2px 2px 8px; display: flex; justify-content: space-between;
   }
+
+  /* Sticky Bottom Action Bar & Auto-Advance */
+  .container.has-sticky {
+    padding-bottom: 168px;
+  }
+  .sticky-bar {
+    display: none;
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 60;
+    background: rgba(15, 23, 42, 0.98);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
+    padding: 10px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+  .sticky-bar.show { display: block; }
+  .sticky-inner {
+    max-width: 612px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sticky-ex {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 11px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .sticky-ex.ok { border-color: var(--green); background: rgba(34, 197, 94, 0.12); }
+  .sticky-ex.warn { border-color: var(--amber); background: rgba(245, 158, 11, 0.14); }
+  .sticky-ex.err { border-color: #EF4444; background: rgba(239, 68, 68, 0.14); }
+  .sticky-ex-pl { font-size: 14px; font-weight: 800; color: #FFF; line-height: 1.3; }
+  .sticky-ex-ua { font-size: 12.5px; color: #CBD5E1; margin-top: 2px; line-height: 1.3; }
+  .auto-btn {
+    background: var(--surface2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .auto-btn.on {
+    background: rgba(34, 197, 94, 0.2);
+    border-color: var(--green);
+    color: #86EFAC;
+  }
+  .auto-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #86EFAC;
+  }
+  .auto-skip {
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    color: #BAE6FD;
+    border-radius: 9px;
+    padding: 5px 11px;
+    font-size: 12.5px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .auto-bar {
+    height: 4px;
+    border-radius: 99px;
+    background: rgba(34, 197, 94, 0.22);
+    overflow: hidden;
+  }
+  .auto-fill {
+    height: 100%;
+    background: var(--green);
+    width: 100%;
+    transform-origin: left;
+    animation: autoShrink var(--auto-dur, 950ms) linear forwards;
+  }
+  @keyframes autoShrink {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+  }
 </style>
 </head>
 <body>
@@ -545,6 +652,7 @@
 </div>
 
 <div id="app" class="container"></div>
+<div id="stickyBar" class="sticky-bar"><div id="stickyInner" class="sticky-inner"></div></div>
 
 <div id="topicsModal" class="modal-bg" onclick="if(event.target===this)closeTopicsModal()">
   <div class="modal-box topics-box">
@@ -618,7 +726,8 @@ let state = {
   filter: "block:1", // "block:0".."block:25" | "unlearned" | "hard"
   roundLen: 20,      // 20 | 10 | 0 (all)
   quizDir: "pl2ua",  // pl2ua | ua2pl
-  autoSpeak: true
+  autoSpeak: true,
+  autoNext: false
 };
 let learnedSet = new Set();
 let hardSet = new Set();
@@ -637,6 +746,7 @@ function loadState() {
       if (Array.isArray(parsed.hard)) state.hard = parsed.hard.filter(id => WORD_MAP.has(id));
       if (typeof parsed.rate === "number") state.rate = parsed.rate;
       if (typeof parsed.autoSpeak === "boolean") state.autoSpeak = parsed.autoSpeak;
+      if (typeof parsed.autoNext === "boolean") state.autoNext = parsed.autoNext;
     }
   } catch (e) {}
   syncSets();
@@ -647,7 +757,8 @@ function saveState() {
       learned: state.learned,
       hard: state.hard,
       rate: state.rate,
-      autoSpeak: state.autoSpeak
+      autoSpeak: state.autoSpeak,
+      autoNext: state.autoNext
     }));
   } catch (e) {}
 }
@@ -894,8 +1005,47 @@ function switchTab(tab) {
   initCurrentMode();
 }
 
+let autoTimer = null;
+
+function clearAutoTimer() {
+  if (autoTimer) {
+    clearTimeout(autoTimer);
+    autoTimer = null;
+  }
+}
+
+function setStickyBar(html) {
+  const bar = document.getElementById("stickyBar");
+  const inner = document.getElementById("stickyInner");
+  const app = document.getElementById("app");
+  if (!bar || !inner) return;
+  inner.innerHTML = html;
+  bar.classList.add("show");
+  if (app) app.classList.add("has-sticky");
+}
+
+function hideStickyBar() {
+  clearAutoTimer();
+  const bar = document.getElementById("stickyBar");
+  const inner = document.getElementById("stickyInner");
+  const app = document.getElementById("app");
+  if (inner) inner.innerHTML = "";
+  if (bar) bar.classList.remove("show");
+  if (app) app.classList.remove("has-sticky");
+}
+
+function toggleAutoNext() {
+  state.autoNext = !state.autoNext;
+  saveState();
+  document.querySelectorAll(".auto-btn").forEach(btn => {
+    btn.classList.toggle("on", state.autoNext);
+    btn.textContent = state.autoNext ? "⚡ Авто: ВКЛ" : "⚡ Авто";
+  });
+}
+
 function initCurrentMode() {
   clearMatchTimer();
+  hideStickyBar();
   if (state.tab === "cards") initCards();
   else if (state.tab === "quiz") initQuiz();
   else if (state.tab === "match") initMatch();
@@ -1025,6 +1175,7 @@ function fcRepeat() {
 let qList = [], qIdx = 0, qScore = 0, qAnswered = false, qMistakes = [];
 
 function initQuiz(customList) {
+  hideStickyBar();
   const pool = customList || getFilteredPool();
   const limit = customList ? 0 : state.roundLen;
   qList = pickSmartRound(pool, limit);
@@ -1032,7 +1183,14 @@ function initQuiz(customList) {
   renderQuiz();
 }
 
+function nextQuiz() {
+  hideStickyBar();
+  qIdx++;
+  renderQuiz();
+}
+
 function renderQuiz() {
+  hideStickyBar();
   const app = document.getElementById("app");
   if (qList.length === 0) {
     app.innerHTML = renderEmptyState();
@@ -1063,25 +1221,30 @@ function renderQuiz() {
   app.innerHTML = `
     <div class="ctrl-bar">
       <div class="seg">
-        <button class="seg-btn ${state.roundLen===20?'active':''}" onclick="state.roundLen=20;initQuiz()">20 слів</button>
-        <button class="seg-btn ${state.roundLen===10?'active':''}" onclick="state.roundLen=10;initQuiz()">10 слів</button>
+        <button class="seg-btn ${state.roundLen===20?'active':''}" onclick="state.roundLen=20;initQuiz()">20</button>
+        <button class="seg-btn ${state.roundLen===10?'active':''}" onclick="state.roundLen=10;initQuiz()">10</button>
         <button class="seg-btn ${state.roundLen===0?'active':''}" onclick="state.roundLen=0;initQuiz()">Усі</button>
       </div>
       <div class="seg">
+        <button class="auto-btn ${state.autoNext?'on':''}" onclick="toggleAutoNext()">${state.autoNext ? '⚡ Авто: ВКЛ' : '⚡ Авто'}</button>
         <button class="seg-btn ${isPl2Ua?'active':''}" onclick="state.quizDir='pl2ua';initQuiz()">PL→UA</button>
         <button class="seg-btn ${!isPl2Ua?'active':''}" onclick="state.quizDir='ua2pl';initQuiz()">UA→PL</button>
       </div>
     </div>
 
     <div class="quiz-card">
-      <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px;">
         <span>Питання ${qIdx + 1} / ${qList.length}</span>
         <span style="color:var(--green);font-weight:800;">✓ ${qScore}</span>
       </div>
-      <div class="art-badge" style="width:82px;height:82px;font-size:44px;margin:0 auto 10px;background:linear-gradient(135deg,${w.color},#1E293B);">${w.emoji}</div>
-      <div class="word-big" style="font-size:28px;">${esc(isPl2Ua ? w.pl : w.ua)}</div>
-      ${isPl2Ua ? `<div class="word-tr">${esc(w.tr)}</div>` : ''}
-      ${isPl2Ua ? `<div style="margin-top:10px;"><button class="speak-btn" onclick="speakWord(${w.id},false)">🔊 Озвучити</button></div>` : ''}
+      <div class="quiz-word-row">
+        <div class="quiz-badge" style="background:linear-gradient(135deg,${w.color},#1E293B);">${w.emoji}</div>
+        <div class="quiz-word-info">
+          <div class="quiz-word-main">${esc(isPl2Ua ? w.pl : w.ua)}</div>
+          ${isPl2Ua ? `<div class="quiz-word-tr">${esc(w.tr)}</div>` : ''}
+        </div>
+        ${isPl2Ua ? `<button class="speak-btn" style="padding:8px 11px;" onclick="speakWord(${w.id},false)" aria-label="Озвучити">🔊</button>` : ''}
+      </div>
     </div>
 
     <div class="quiz-opts" id="quizOpts">
@@ -1092,7 +1255,6 @@ function renderQuiz() {
         </button>
       `).join("")}
     </div>
-    <div id="quizNextWrap" style="margin-top:14px;"></div>
   `;
 
   if (isPl2Ua && state.autoSpeak) {
@@ -1100,16 +1262,37 @@ function renderQuiz() {
   }
 }
 
+function showQuizManualSticky(w, ok) {
+  clearAutoTimer();
+  setStickyBar(`
+    <div class="sticky-ex ${ok ? 'ok' : 'err'}" onclick="speakExample(${w.id})">
+      <div class="sticky-ex-pl">🔊 ${esc(w.exPl)}</div>
+      <div class="sticky-ex-ua">${esc(w.exUa)}</div>
+    </div>
+    <button class="btn-main btn-blue" style="width:100%;" onclick="nextQuiz()">
+      ${qIdx + 1 < qList.length ? 'Наступне питання →' : 'Показати результат 🏁'}
+    </button>
+  `);
+}
+
+function pauseQuizAutoAndSpeak(id) {
+  const w = WORD_MAP.get(id);
+  if (!w) return;
+  speakExample(id);
+  showQuizManualSticky(w, true);
+}
+
 function answerQuiz(btn, pickedId, correctId) {
   if (qAnswered) return;
   qAnswered = true;
   const w = qList[qIdx];
+  const ok = (pickedId === correctId);
   const allBtns = document.querySelectorAll("#quizOpts .opt-btn");
   allBtns.forEach(b => {
     const bid = parseInt(b.dataset.id, 10);
     if (bid === correctId) b.classList.add("correct");
   });
-  if (pickedId === correctId) {
+  if (ok) {
     qScore++;
     markLearned(w.id, true);
   } else {
@@ -1120,15 +1303,24 @@ function answerQuiz(btn, pickedId, correctId) {
   if (state.quizDir === "ua2pl") {
     speakPL(w.pl, false);
   }
-  document.getElementById("quizNextWrap").innerHTML = `
-    <div class="example-box" style="margin-bottom:10px;" onclick="speakExample(${w.id})">
-      <div class="example-pl">🔊 ${esc(w.exPl)}</div>
-      <div class="example-ua">${esc(w.exUa)}</div>
-    </div>
-    <button class="btn-main btn-blue" style="width:100%;" onclick="qIdx++;renderQuiz()">
-      ${qIdx + 1 < qList.length ? 'Наступне питання →' : 'Показати результат 🏁'}
-    </button>
-  `;
+
+  if (ok && state.autoNext) {
+    setStickyBar(`
+      <div class="sticky-ex ok" onclick="pauseQuizAutoAndSpeak(${w.id})">
+        <div class="sticky-ex-pl">🔊 ${esc(w.exPl)}</div>
+        <div class="sticky-ex-ua">${esc(w.exUa)}</div>
+      </div>
+      <div class="auto-row">
+        <span>✅ Правильно! Далі...</span>
+        <button class="auto-skip" onclick="nextQuiz()">Одразу →</button>
+      </div>
+      <div class="auto-bar" style="--auto-dur:950ms;"><div class="auto-fill"></div></div>
+    `);
+    clearAutoTimer();
+    autoTimer = setTimeout(() => nextQuiz(), 950);
+  } else {
+    showQuizManualSticky(w, ok);
+  }
 }
 
 // =========================================================
@@ -1274,6 +1466,7 @@ let sList = [], sIdx = 0, sScore = 0, sChecked = false, sMistakes = [];
 const PL_CHARS = ["ą","ć","ę","ł","ń","ó","ś","ź","ż"];
 
 function initSpell(customList) {
+  hideStickyBar();
   const pool = customList || getFilteredPool();
   const limit = customList ? 0 : state.roundLen;
   sList = pickSmartRound(pool, limit);
@@ -1281,7 +1474,14 @@ function initSpell(customList) {
   renderSpell();
 }
 
+function nextSpell() {
+  hideStickyBar();
+  sIdx++;
+  renderSpell();
+}
+
 function renderSpell() {
+  hideStickyBar();
   const app = document.getElementById("app");
   if (sList.length === 0) {
     app.innerHTML = renderEmptyState();
@@ -1296,8 +1496,9 @@ function renderSpell() {
 
   app.innerHTML = `
     <div class="ctrl-bar">
-      <span style="font-size:13px;font-weight:700;color:var(--muted);">Слово ${sIdx + 1} / ${sList.length} · ✓ ${sScore}</span>
+      <span style="font-size:12.5px;font-weight:700;color:var(--muted);">Слово ${sIdx + 1} / ${sList.length} · ✓ ${sScore}</span>
       <div class="seg">
+        <button class="auto-btn ${state.autoNext?'on':''}" onclick="toggleAutoNext()">${state.autoNext ? '⚡ Авто: ВКЛ' : '⚡ Авто'}</button>
         <button class="seg-btn ${state.roundLen===20?'active':''}" onclick="state.roundLen=20;initSpell()">20</button>
         <button class="seg-btn ${state.roundLen===10?'active':''}" onclick="state.roundLen=10;initSpell()">10</button>
         <button class="seg-btn ${state.roundLen===0?'active':''}" onclick="state.roundLen=0;initSpell()">Усі</button>
@@ -1305,11 +1506,15 @@ function renderSpell() {
     </div>
 
     <div class="quiz-card">
-      <div class="art-badge" style="width:76px;height:76px;font-size:40px;margin:0 auto 8px;background:linear-gradient(135deg,${w.color},#1E293B);">${w.emoji}</div>
-      <div class="word-big" style="font-size:26px;">${esc(w.ua)}</div>
-      <div style="margin-top:8px;display:flex;justify-content:center;gap:8px;">
-        <button class="speak-btn" onclick="speakWord(${w.id},false)">🔊 Підказка звуком</button>
-        <button class="speak-btn slow" onclick="showSpellHint()">💡 Літери</button>
+      <div class="quiz-word-row" style="margin-bottom:8px;">
+        <div class="quiz-badge" style="background:linear-gradient(135deg,${w.color},#1E293B);">${w.emoji}</div>
+        <div class="quiz-word-info">
+          <div class="quiz-word-main" style="font-size:21px;">${esc(w.ua)}</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-shrink:0;">
+          <button class="speak-btn" style="padding:8px 10px;" onclick="speakWord(${w.id},false)" aria-label="Звук">🔊</button>
+          <button class="speak-btn slow" style="padding:8px 10px;" onclick="showSpellHint()" aria-label="Підказка">💡</button>
+        </div>
       </div>
 
       <input id="spellInput" class="spell-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
@@ -1344,39 +1549,83 @@ function showSpellHint() {
   }
 }
 
+function showSpellOkManualSticky(w, nextLabel) {
+  clearAutoTimer();
+  setStickyBar(`
+    <div class="sticky-ex ok" onclick="speakExample(${w.id})">
+      <div class="sticky-ex-pl">✅ ${esc(w.pl)} ${esc(w.tr)}</div>
+      <div class="sticky-ex-ua">🔊 ${esc(w.exPl)} — ${esc(w.exUa)}</div>
+    </div>
+    <button class="btn-main btn-blue" style="width:100%;" onclick="nextSpell()">${nextLabel}</button>
+  `);
+}
+
+function pauseSpellAutoAndSpeak(id) {
+  const w = WORD_MAP.get(id);
+  if (!w) return;
+  speakExample(id);
+  const nextLabel = sIdx + 1 < sList.length ? "Далі →" : "Показати результат 🏁";
+  showSpellOkManualSticky(w, nextLabel);
+}
+
 function checkSpell() {
   const inp = document.getElementById("spellInput");
   if (!inp) return;
   if (sChecked) {
-    sIdx++;
-    renderSpell();
+    nextSpell();
     return;
   }
   const w = sList[sIdx];
   const userVal = inp.value.trim().toLowerCase().replace(/\s+/g, " ");
   const target = w.pl.toLowerCase();
-  const fb = document.getElementById("spellFeedback");
   const btn = document.getElementById("spellSubmitBtn");
+  const nextLabel = sIdx + 1 < sList.length ? "Далі →" : "Показати результат 🏁";
 
   sChecked = true;
+  if (btn) btn.style.display = "none";
   speakPL(w.pl, false);
 
   if (userVal === target) {
     sScore++;
     markLearned(w.id, true);
-    fb.innerHTML = `<div class="feedback-box ok">✅ Ідеально! <strong>${esc(w.pl)}</strong> ${esc(w.tr)}<br><span style="font-weight:500;">${esc(w.exPl)} — ${esc(w.exUa)}</span></div>`;
+    if (state.autoNext) {
+      setStickyBar(`
+        <div class="sticky-ex ok" onclick="pauseSpellAutoAndSpeak(${w.id})">
+          <div class="sticky-ex-pl">✅ ${esc(w.pl)} ${esc(w.tr)}</div>
+          <div class="sticky-ex-ua">🔊 ${esc(w.exPl)} — ${esc(w.exUa)}</div>
+        </div>
+        <div class="auto-row">
+          <span>Ідеально! Далі...</span>
+          <button class="auto-skip" onclick="nextSpell()">Одразу →</button>
+        </div>
+        <div class="auto-bar" style="--auto-dur:1100ms;"><div class="auto-fill"></div></div>
+      `);
+      clearAutoTimer();
+      autoTimer = setTimeout(() => nextSpell(), 1100);
+    } else {
+      showSpellOkManualSticky(w, nextLabel);
+    }
   } else if (stripPolishDiacritics(userVal) === stripPolishDiacritics(target)) {
     sMistakes.push(w);
     if (!isHard(w.id)) toggleHard(w.id);
-    fb.innerHTML = `<div class="feedback-box warn">⚠️ Майже! Помилка саме в польських діакритиках.<br>Правильно: <strong>${esc(w.pl)}</strong> (у тебе: <em>${esc(userVal || 'порожньо')}</em>)</div>`;
+    setStickyBar(`
+      <div class="sticky-ex warn" onclick="speakWord(${w.id},false)">
+        <div class="sticky-ex-pl">⚠️ Майже! Діакритики: <strong>${esc(w.pl)}</strong></div>
+        <div class="sticky-ex-ua">У тебе: ${esc(userVal || 'порожньо')} · ${esc(w.tr)}</div>
+      </div>
+      <button class="btn-main btn-blue" style="width:100%;" onclick="nextSpell()">${nextLabel}</button>
+    `);
   } else {
     sMistakes.push(w);
     if (!isHard(w.id)) toggleHard(w.id);
-    fb.innerHTML = `<div class="feedback-box err">❌ Правильно: <strong>${esc(w.pl)}</strong> ${esc(w.tr)}<br><span style="font-weight:500;">💡 ${esc(w.note)}</span></div>`;
+    setStickyBar(`
+      <div class="sticky-ex err" onclick="speakWord(${w.id},false)">
+        <div class="sticky-ex-pl">❌ Правильно: <strong>${esc(w.pl)}</strong> ${esc(w.tr)}</div>
+        <div class="sticky-ex-ua">💡 ${esc(w.note)}</div>
+      </div>
+      <button class="btn-main btn-blue" style="width:100%;" onclick="nextSpell()">${nextLabel}</button>
+    `);
   }
-
-  btn.textContent = sIdx + 1 < sList.length ? "Далі →" : "Показати результат 🏁";
-  btn.className = "btn-main btn-blue";
 }
 
 // =========================================================
