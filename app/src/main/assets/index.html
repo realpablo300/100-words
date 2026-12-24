@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>1100 слів PL</title>
+<title>Польська PL — Словник і Курс A0–B2</title>
 <style>
   :root {
     --bg: #0F172A;
@@ -611,6 +611,345 @@
     from { transform: scaleX(1); }
     to { transform: scaleX(0); }
   }
+
+  /* Top-Level Mode Switcher (Словник vs Курс) */
+  .hidden { display: none !important; }
+  .mode-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 3px;
+  }
+  .mode-btn {
+    background: transparent;
+    color: var(--muted);
+    border-radius: 9px;
+    padding: 7px 8px;
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .mode-btn.active {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(34, 197, 94, 0.22));
+    color: #FFF;
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.55);
+  }
+
+  /* Course Map (Duolingo-style A0–B2 Path) */
+  .course-banner {
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 16px;
+    color: #FFF;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+  }
+  .course-banner-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .course-banner h2 {
+    margin: 0 0 3px;
+    font-size: 18px;
+    font-weight: 900;
+  }
+  .course-banner p {
+    margin: 0;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.88);
+    line-height: 1.35;
+  }
+  .course-badge {
+    background: rgba(15, 23, 42, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 99px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .path-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 4px 0 16px;
+  }
+  .path-step {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .path-conn {
+    width: 4px;
+    height: 18px;
+    border-radius: 99px;
+    background: var(--border);
+  }
+  .path-conn.done { background: var(--green); }
+  .lesson-card {
+    width: 100%;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    color: var(--text);
+    position: relative;
+  }
+  .lesson-card.next {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22), 0 10px 22px rgba(0, 0, 0, 0.3);
+  }
+  .lesson-card.done {
+    border-color: rgba(34, 197, 94, 0.6);
+  }
+  .node-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+    border: 3px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+  }
+  .lesson-card.done .node-circle {
+    border-color: var(--green);
+  }
+  .lesson-meta { flex: 1; min-width: 0; }
+  .lesson-num {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .lesson-title {
+    font-size: 15px;
+    font-weight: 800;
+    margin: 2px 0;
+    line-height: 1.25;
+  }
+  .lesson-desc {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+  .lesson-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .stars-txt {
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+  .node-tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: rgba(56, 189, 248, 0.18);
+    color: var(--primary);
+  }
+  .node-tag.done {
+    background: rgba(34, 197, 94, 0.18);
+    color: #86EFAC;
+  }
+
+  /* Lesson Guide & Gameplay */
+  .guide-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 16px;
+  }
+  .guide-point {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 11px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .guide-trap {
+    background: rgba(245, 158, 11, 0.13);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-radius: 13px;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #FDE68A;
+    margin-top: 10px;
+  }
+  .lesson-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .lesson-prog {
+    flex: 1;
+    height: 10px;
+    background: var(--surface2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .lesson-prog-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #22C55E, #38BDF8);
+    transition: width 0.25s ease;
+  }
+  .hearts-badge {
+    font-size: 13px;
+    font-weight: 800;
+    color: #FDA4AF;
+    background: rgba(244, 63, 94, 0.14);
+    border: 1px solid rgba(244, 63, 94, 0.35);
+    border-radius: 10px;
+    padding: 5px 8px;
+    white-space: nowrap;
+  }
+  .ex-type-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--primary);
+    background: rgba(56, 189, 248, 0.14);
+    border-radius: 99px;
+    padding: 3px 9px;
+    margin-bottom: 8px;
+  }
+  .ex-q {
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.35;
+    margin: 0 0 10px;
+    text-align: left;
+  }
+  .fill-sentence {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.45;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .fill-blank {
+    display: inline-block;
+    min-width: 72px;
+    padding: 2px 10px;
+    border-radius: 9px;
+    background: rgba(56, 189, 248, 0.18);
+    border: 1.5px dashed var(--primary);
+    color: var(--primary);
+    margin: 0 2px;
+  }
+  .fill-blank.filled {
+    border-style: solid;
+    background: rgba(34, 197, 94, 0.2);
+    border-color: var(--green);
+    color: #BBF7D0;
+  }
+  .fill-blank.wrong {
+    border-style: solid;
+    background: rgba(239, 68, 68, 0.2);
+    border-color: #EF4444;
+    color: #FECACA;
+  }
+  .build-zone {
+    min-height: 62px;
+    background: var(--bg);
+    border: 2px dashed var(--border);
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .build-zone.has-items {
+    border-style: solid;
+    border-color: rgba(56, 189, 248, 0.55);
+  }
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  .word-chip {
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    color: #FFF;
+    border-radius: 12px;
+    padding: 9px 13px;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .word-chip.placed {
+    background: rgba(56, 189, 248, 0.2);
+    border-color: var(--primary);
+    color: #E0F2FE;
+  }
+  .word-chip.used {
+    opacity: 0.25;
+    pointer-events: none;
+  }
+  .listen-hero {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 6px 0 12px;
+  }
+  .listen-big {
+    background: linear-gradient(135deg, #0284C7, #38BDF8);
+    color: #0F172A;
+    border-radius: 16px;
+    padding: 13px 22px;
+    font-size: 16px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .listen-slow {
+    background: rgba(168, 85, 247, 0.18);
+    border: 1.5px solid rgba(168, 85, 247, 0.55);
+    color: #E9D5FF;
+    border-radius: 16px;
+    padding: 13px 16px;
+    font-size: 15px;
+    font-weight: 800;
+  }
 </style>
 </head>
 <body>
@@ -619,17 +958,21 @@
   <div class="top-row">
     <div class="brand">
       <div class="pl-flag"></div>
-      <h1>1100 слів PL</h1>
+      <h1>Польська PL</h1>
     </div>
     <div class="top-actions">
-      <button class="icon-btn" onclick="openTopicsModal()">📚 Теми</button>
+      <button id="topicsTopBtn" class="icon-btn" onclick="openTopicsModal()">📚 Теми</button>
       <button id="rateBtn" class="icon-btn" onclick="toggleRate()">🔊 1.0x</button>
       <button class="icon-btn" onclick="openResetModal()" title="Скинути прогрес">↺</button>
     </div>
   </div>
+  <div class="mode-switch">
+    <button class="mode-btn active" data-appmode="dict" onclick="switchAppMode('dict')">📖 Словник · 1100</button>
+    <button class="mode-btn" data-appmode="course" onclick="switchAppMode('course')">🎓 Курс · A0–B2</button>
+  </div>
   <div class="prog-wrap">
     <div class="prog-meta">
-      <span>Вивчено слів: <strong id="learnedCount">0 / 1100</strong></span>
+      <span id="progLabel">Вивчено слів: <strong id="learnedCount">0 / 1100</strong></span>
       <span id="learnedPct">0%</span>
     </div>
     <div class="prog-bar"><div id="progFill" class="prog-fill" style="width:0%"></div></div>
@@ -641,14 +984,19 @@
   <button onclick="openAndroidTtsSettings()">⚙️ Голос PL</button>
 </div>
 
-<div id="blockPills" class="scroll-row"></div>
+<div id="dictNavWrap">
+  <div id="blockPills" class="scroll-row"></div>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="cards" onclick="switchTab('cards')"><span class="ico">🃏</span>Картки</button>
+    <button class="tab-btn" data-tab="quiz" onclick="switchTab('quiz')"><span class="ico">📝</span>Тест</button>
+    <button class="tab-btn" data-tab="match" onclick="switchTab('match')"><span class="ico">🧩</span>Пари</button>
+    <button class="tab-btn" data-tab="spell" onclick="switchTab('spell')"><span class="ico">⌨️</span>Письмо</button>
+    <button class="tab-btn" data-tab="dict" onclick="switchTab('dict')"><span class="ico">📖</span>Словник</button>
+  </div>
+</div>
 
-<div class="tabs">
-  <button class="tab-btn active" data-tab="cards" onclick="switchTab('cards')"><span class="ico">🃏</span>Картки</button>
-  <button class="tab-btn" data-tab="quiz" onclick="switchTab('quiz')"><span class="ico">📝</span>Тест</button>
-  <button class="tab-btn" data-tab="match" onclick="switchTab('match')"><span class="ico">🧩</span>Пари</button>
-  <button class="tab-btn" data-tab="spell" onclick="switchTab('spell')"><span class="ico">⌨️</span>Письмо</button>
-  <button class="tab-btn" data-tab="dict" onclick="switchTab('dict')"><span class="ico">📖</span>Словник</button>
+<div id="courseNavWrap" class="hidden">
+  <div id="levelPills" class="scroll-row"></div>
 </div>
 
 <div id="app" class="container"></div>
@@ -664,11 +1012,21 @@
   </div>
 </div>
 
+<div id="guideModal" class="modal-bg" onclick="if(event.target===this)closeGuideModal()">
+  <div class="modal-box topics-box">
+    <div class="topics-head">
+      <h3 id="guideModalTitle" style="margin:0;font-size:16px;">📘 Правило уроку</h3>
+      <button class="icon-btn" onclick="closeGuideModal()">✕</button>
+    </div>
+    <div id="guideModalBody" class="topics-list"></div>
+  </div>
+</div>
+
 <div id="resetModal" class="modal-bg" onclick="if(event.target===this)closeResetModal()">
   <div class="modal-box">
     <div style="font-size:34px;margin-bottom:8px;">🔄</div>
     <h3 style="margin:0 0 8px;">Скинути весь прогрес?</h3>
-    <p style="margin:0 0 18px;font-size:13.5px;color:var(--muted);">Усі позначки вивчених і складних слів буде очищено.</p>
+    <p style="margin:0 0 18px;font-size:13.5px;color:var(--muted);">Усі позначки слів та прогрес курсу A0–B2 буде очищено.</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
       <button class="btn-main btn-ghost" onclick="closeResetModal()">Скасувати</button>
       <button class="btn-main" style="background:#EF4444;" onclick="confirmReset()">Скинути</button>
@@ -890,12 +1248,29 @@ function stripPolishDiacritics(s) {
 
 // ---------- Header & Filter Pills ----------
 function updateHeader() {
-  const total = WORDS.length;
-  const cnt = state.learned.length;
-  const pct = Math.round((cnt / Math.max(1, total)) * 100);
-  document.getElementById("learnedCount").textContent = cnt + " / " + total;
-  document.getElementById("learnedPct").textContent = pct + "%";
-  document.getElementById("progFill").style.width = pct + "%";
+  const progLabel = document.getElementById("progLabel");
+  const pctEl = document.getElementById("learnedPct");
+  const fillEl = document.getElementById("progFill");
+  const topicsBtn = document.getElementById("topicsTopBtn");
+
+  if (appMode === "course") {
+    const totalLessons = ALL_LESSONS.length;
+    const doneLessons = Object.keys(courseState.completed || {}).filter(id => LESSON_MAP.has(id)).length;
+    const pct = Math.round((doneLessons / Math.max(1, totalLessons)) * 100);
+    if (progLabel) progLabel.innerHTML = `Курс A0–B2: <strong id="learnedCount">${doneLessons} / ${totalLessons} уроків</strong>`;
+    if (pctEl) pctEl.textContent = `🔥 ${courseState.streak || 0} · ⭐ ${courseState.xp || 0} XP`;
+    if (fillEl) fillEl.style.width = pct + "%";
+    if (topicsBtn) topicsBtn.classList.add("hidden");
+  } else {
+    const total = WORDS.length;
+    const cnt = state.learned.length;
+    const pct = Math.round((cnt / Math.max(1, total)) * 100);
+    if (progLabel) progLabel.innerHTML = `Вивчено слів: <strong id="learnedCount">${cnt} / ${total}</strong>`;
+    if (pctEl) pctEl.textContent = pct + "%";
+    if (fillEl) fillEl.style.width = pct + "%";
+    if (topicsBtn) topicsBtn.classList.remove("hidden");
+  }
+
   const rBtn = document.getElementById("rateBtn");
   rBtn.textContent = state.rate > 0.8 ? "🔊 1.0x" : "🐢 0.7x";
   rBtn.classList.toggle("active", state.rate <= 0.8);
@@ -1751,6 +2126,639 @@ function renderEmptyState() {
   </div>`;
 }
 
+// =========================================================
+// DUOLINGO-STYLE COURSE ENGINE (A0 → B2)
+// =========================================================
+const COURSE = [{"level": "A0", "title": "A0 · Старт і вимова", "subtitle": "Алфавіт, шиплячі, носові, ввічливість і перші фрази", "color": "#10B981", "lessons": [{"id": "a0_1", "num": 1, "title": "Алфавіт і шиплячі", "desc": "Тверді cz/sz/rz/dż vs м'які ć/ś/ź/ń, ł і l", "icon": "🔤", "guide": {"summary": "Польська мова чітко розрізняє завжди тверді шиплячі (cz, sz, ż/rz, dż) і дуже м'які (ć/ci, ś/si, ź/zi, dź/dzi). Важливо також не плутати «ł» [ў] з «l» [ль], а літери «ó/u» та «rz/ż» у сучасній польській звучать однаково.", "points": [{"pl": "cz, sz, ż/rz, dż → завжди тверді", "ua": "szkoła (школа), czas (час), rzeka (річка) — вимовляємо твердо"}, {"pl": "ć/ci, ś/si, ź/zi, dź/dzi → дуже м'які", "ua": "cześć (привіт), dzień (день), cieszę się (я радію)"}, {"pl": "ł [ў] vs l [ль]", "ua": "szkoła [шкоўа], mały [маўи], але las [ляс], lekki [лєккі]"}, {"pl": "ó = u [у] та rz = ż [ж]", "ua": "król [круль], góra [ґура]; morze (море) і może (може) звучать однаково [може]"}, {"pl": "cieszę się vs czeszę się", "ua": "«я радію» (м'які ci/si) vs «я розчісуюся» (тверді cz/sz)"}], "trap": "Українці часто вимовляють «ł» як тверде українське «л» або пом'якшують «cz/sz». Запам'ятай: у «szkoła» звучить [ўа], а тверді й м'які шиплячі змінюють зміст слова («cieszę się» — радію, «czeszę się» — розчісуюся)!"}, "exercises": [{"type": "choice", "q": "Як правильно вимовляється літера «ł» у слові «szkoła»?", "audio": "szkoła", "opts": ["Як м'яке «ль» (школя)", "Як коротке «ў» / англійське «w» (шкоўа)", "Як тверде «л» (школа)", "Літера «ł» у цьому слові не читається"], "ans": 1, "exp": "Польське «ł» вимовляється як нескладове «ў» (схоже на англійське «w» у слові «water»): szkoła [шкоўа]."}, {"type": "listen", "q": "Послухай і обери правильне значення фрази:", "audio": "Cieszę się!", "opts": ["Я розчісуюся!", "Я поспішаю!", "Я радію!", "Я чекаю!"], "ans": 2, "exp": "М'які «ci» та «si» утворюють «cieszę się» — «я радію». Тверді «cz» і «sz» у «czeszę się» означають «я розчісуюся»."}, {"type": "choice", "q": "Яка пара літер у сучасній польській мові звучить абсолютно однаково?", "audio": "góra, ulica, morze, żaba", "opts": ["l та ł", "sz та ś", "ó та u", "cz та ć"], "ans": 2, "exp": "У сучасній польській «ó» та «u» читаються однаково — як українське [у] (góra [ґура], ulica [уліца]). Так само однаково звучать «rz» і «ż» — як тверде [ж]."}, {"type": "fill", "q": "Встав правильне слово, щоб сказати «Гарний день»:", "sentence": "To jest ładny ___.", "hint": "день (з м'яким «dzi» та «ń»)", "opts": ["dzień", "dżeń", "dzen", "dzien"], "ans": 0, "audio": "To jest ładny dzień.", "exp": "«День» польською — «dzień»: сполучення «dzi» дає дуже м'який звук, а «ń» наприкінці завжди м'яке."}, {"type": "build", "q": "Збери речення польською:", "ua": "Це велика школа.", "tokens": ["To", "jest", "duża", "szkoła"], "extra": ["duży", "mały", "dzień"], "audio": "To jest duża szkoła.", "exp": "«Szkoła» — жіночого роду, тому «велика» — «duża» (з твердим «ż»). У слові «szkoła» поєднуються тверде «sz» і нескладове «ł» [ў]."}, {"type": "listen", "q": "Послухай і обери значення почутого слова:", "audio": "Cześć!", "opts": ["Добрий вечір!", "Будь ласка!", "Вибачте!", "Привіт!"], "ans": 3, "exp": "«Cześć!» поєднує тверде «cz» на початку і м'які «ś, ć» наприкінці — це неформальне «Привіт!» (а також «Бувай!»)."}, {"type": "type", "q": "Напиши польською:", "ua": "школа", "hint": "s • • • ł a", "answer": "szkoła", "accept": ["szkoła", "Szkoła"], "audio": "szkoła", "exp": "«Школа» польською пишеться через диграф «sz» та літеру «ł»: szkoła [шкоўа]."}]}, {"id": "a0_2", "num": 2, "title": "Носові ą, ę та наголос", "desc": "Читання ą/ę, -ę у кінці слів, наголос", "icon": "🎵", "guide": {"summary": "Носові голосні «ą» (звучить як носове «о», а не «а»!) та «ę» змінюють вимову залежно від позиції у слові. Наголос у польській мові майже завжди сталий — на передостанньому складі.", "points": [{"pl": "ą ≈ [он / ом / оў], НЕ [а]!", "ua": "pociąg [почьонк] (поїзд), piątek [пьонтек] (п'ятниця)"}, {"pl": "-ę у кінці слова → чисте [е]", "ua": "dziękuję [дженькує] (дякую), proszę [проше] (будь ласка) — без «у»!"}, {"pl": "ę перед t/d/c/dz → [ен], перед p/b → [ем]", "ua": "pieniądze [пєньондзе] (гроші), zęby [земби] (зуби)"}, {"pl": "Передостанній наголос", "ua": "dYwan (килим), bIlet (квиток), telEfon (телефон), mIasto (місто)"}], "trap": "Типова помилка українців — читати «dziękuję» як «дзенькую», а «proszę» як «прошу». Кінцеве «-ę» у польській вимовляється як звичайне [е]: [дженькує], [проше]! Також стеж за передостаннім наголосом у «bIlet» і «telEfon»."}, "exercises": [{"type": "choice", "q": "Як правильно вимовляється закінчення «-ę» у слові «dziękuję» (дякую)?", "audio": "Dziękuję bardzo!", "opts": ["Як чисте [е]: дженькує", "Як українське [у]: дженькую", "Як носове [ен]: дженькуєн", "Як [а]: дженькуя"], "ans": 0, "exp": "Наприкінці слова «-ę» втрачає носовість і звучить як звичайне [е]. Тому кажемо [дженькує], а не «дженькую»."}, {"type": "listen", "q": "Послухай і обери значення слова:", "audio": "pociąg", "opts": ["автобус", "квиток", "поїзд", "вокзал"], "ans": 2, "exp": "«Pociąg» означає «поїзд». Зверни увагу: «ą» перед «g» звучить як носове [он], а кінцеве «g» оглушується — [почьонк]."}, {"type": "fill", "q": "Обери правильне написання слова «будь ласка / прошу»:", "sentence": "___ bardzo, oto bilet.", "hint": "прошу / будь ласка (наприкінці «ę»)", "opts": ["Prosze", "Proszę", "Proszu", "Proszą"], "ans": 1, "audio": "Proszę bardzo, oto bilet.", "exp": "«Proszę» (1-ша особа однини) завжди пишеться з «ę» наприкінці, хоча у природному мовленні звучить як [проше]."}, {"type": "choice", "q": "На який склад падає наголос у польських словах «dywan», «bilet» і «telefon»?", "audio": "dywan, bilet, telefon", "opts": ["Завжди на перший склад", "Завжди на останній склад", "У кожному слові по-різному, як в українській", "На передостанній склад: dYwan, bIlet, telEfon"], "ans": 3, "exp": "У польській мові майже завжди діє сталий наголос на передостанній склад: dYwan, bIlet, telEfon, mIasto."}, {"type": "build", "q": "Збери речення польською:", "ua": "У мене є гроші на квиток.", "tokens": ["Mam", "pieniądze", "na", "bilet"], "extra": ["pociąg", "proszę", "dziękuję"], "audio": "Mam pieniądze na bilet.", "exp": "«Mam pieniądze na bilet» — «У мене є гроші на квиток». У «pieniądze» літера «ą» перед «dz» звучить як [он], а в «bilet» наголос падає на «i»."}, {"type": "listen", "q": "Послухай і обери, що ти почув(-ла):", "audio": "Proszę, oto pieniądze.", "opts": ["Дякую, ось квиток.", "Будь ласка, ось гроші.", "Вибачте, де поїзд?", "Будь ласка, ось телефон."], "ans": 1, "exp": "«Proszę, oto pieniądze» — «Будь ласка, ось гроші». Зверни увагу на вимову «proszę» [проше] і «pieniądze» [пєньондзе]."}, {"type": "type", "q": "Напиши польською:", "ua": "дякую", "hint": "d • • • • • • ę", "answer": "dziękuję", "accept": ["dziękuję", "Dziękuję", "dziękuję!", "Dziękuję!"], "audio": "dziękuję", "exp": "«Дякую» пишеться «dziękuję» (з «ę» у середині та наприкінці слова), а вимовляється [дженькує]."}]}, {"id": "a0_3", "num": 3, "title": "Привітання і Pan / Pani", "desc": "Ввічливі звертання та 3-тя особа дієслова", "icon": "👋", "guide": {"summary": "У польській мові при ввічливому звертанні замість «Ви» вживають «Pan» (до чоловіка), «Pani» (до жінки) або «Państwo» (до групи). Найголовніше правило: після «Pan» і «Pani» дієслово стоїть у 3-й особі однини (як для «він/вона»).", "points": [{"pl": "Dzień dobry / Dobry wieczór", "ua": "Добрий день (і зранку, і вдень) / Добрий вечір"}, {"pl": "Cześć / Do widzenia / Dobranoc", "ua": "Привіт (неформально) / До побачення / На добраніч"}, {"pl": "Czy Pan mówi po polsku?", "ua": "Ви (пане) говорите польською? — «mówi» (3-тя ос.), НЕ «mówisz»!"}, {"pl": "Czy Pani ma czas?", "ua": "Чи маєте Ви (пані) час? — «ma» (як «вона має»)"}, {"pl": "Czy Państwo mówią po polsku?", "ua": "Ви (група) говорите польською? — 3-тя особа множини («вони»)"}], "trap": "Українці часто кажуть «Czy Pan mówisz?» або перекладають ввічливе «Ви» як «Wy». У Польщі «Wy» — це лише неформальне звертання до друзів, а з «Pan/Pani» дієслово ЗАВЖДИ стоїть у 3-й особі однини: «Czy Pan mówi?», «Czy Pani rozumie?»."}, "exercises": [{"type": "choice", "q": "Як правильно ввічливо запитати незнайомого чоловіка, чи говорить він польською?", "audio": "Czy Pan mówi po polsku?", "opts": ["Czy Pan mówisz po polsku?", "Czy Wy mówicie po polsku?", "Czy Pan mówi po polsku?", "Czy Pan mówię po polsku?"], "ans": 2, "exp": "Зі словом «Pan» дієслово завжди ставиться у 3-й особі однини (як для «on»): «Czy Pan mówi po polsku?»."}, {"type": "fill", "q": "Встав правильну форму дієслова у ввічливому питанні до жінки:", "sentence": "Przepraszam, czy Pani ___ po ukraińsku?", "hint": "говорить (3-тя особа однини від mówić)", "opts": ["mówi", "mówisz", "mówicie", "mówię"], "ans": 0, "audio": "Przepraszam, czy Pani mówi po ukraińsku?", "exp": "Після «Pani» вживаємо 3-тю особу однини — «mówi» (буквально «чи пані говорить»)."}, {"type": "listen", "q": "Послухай і обери, кому й коли доречно сказати цю фразу:", "audio": "Dobry wieczór! Jak się Pani ma?", "opts": ["Зранку близькій подрузі", "Ввечері незнайомій жінці", "Перед сном другу", "Вдень на прощання"], "ans": 1, "exp": "«Dobry wieczór!» — це «Добрий вечір!», а «Jak się Pani ma?» — ввічливе «Як у Вас справи?» у звертанні до жінки."}, {"type": "build", "q": "Збери ввічливе речення польською:", "ua": "Добрий день, чи Ви (пане) говорите польською?", "tokens": ["Dzień", "dobry,", "czy", "Pan", "mówi", "po", "polsku?"], "extra": ["mówisz", "Pani", "dobranoc"], "audio": "Dzień dobry, czy Pan mówi po polsku?", "exp": "«Dzień dobry» вживається і зранку, і вдень. Ввічливе питання до чоловіка будуємо через «czy Pan mówi...» (3-тя особа однини)."}, {"type": "fill", "q": "Обери правильне ввічливе прощання у магазині чи офісі:", "sentence": "Dziękuję bardzo i ___!", "hint": "до побачення (ввічливо)", "opts": ["cześć", "dobry wieczór", "dzień dobry", "do widzenia"], "ans": 3, "audio": "Dziękuję bardzo i do widzenia!", "exp": "«Do widzenia» — стандартне ввічливе «До побачення». «Cześć» підходить лише для друзів і близьких."}, {"type": "choice", "q": "Ти звертаєшся ввічливо до подружньої пари (чоловіка і жінки). Який варіант правильний?", "audio": "Czy Państwo mówią po polsku?", "opts": ["Czy Państwo mówicie po polsku?", "Czy Państwo mówią po polsku?", "Czy Państwo mówi po polsku?", "Czy Panowie mówisz po polsku?"], "ans": 1, "exp": "Для групи людей («Państwo») у сучасній ввічливій польській вживається 3-тя особа множини («вони»): «Czy Państwo mówią po polsku?»."}, {"type": "type", "q": "Напиши польською ввічливе вітання (зранку або вдень):", "ua": "Добрий день", "hint": "D • • • ń   d • • • y", "answer": "Dzień dobry", "accept": ["Dzień dobry", "dzień dobry", "Dzień dobry!", "dzień dobry!"], "audio": "Dzień dobry!", "exp": "У польській немає окремого «Доброго ранку» — і зранку, і вдень кажуть «Dzień dobry»."}]}, {"id": "a0_4", "num": 4, "title": "Знайомство і дієслово być", "desc": "Jestem / jesteś / jest, опускання займенників", "icon": "🙋", "guide": {"summary": "Дієслово «być» (бути) у польській мові обов'язкове в теперішньому часі — його не можна пропускати, як в українській («Я з України» → «Jestem z Ukrainy»). Натомість займенники «ja, ty, my, wy» зазвичай опускають, бо особу видно із закінчення дієслова.", "points": [{"pl": "ja jestem / ty jesteś / on, ona, ono jest", "ua": "я є / ти є / він, вона, воно є"}, {"pl": "my jesteśmy / wy jesteście / oni, one są", "ua": "ми є / ви є / вони є"}, {"pl": "Jestem z Ukrainy. (без зайвого «ja»)", "ua": "Я з України — займенник «ja» опускаємо в нейтральному реченні"}, {"pl": "Skąd jesteś? / Jak masz na imię?", "ua": "Звідки ти? / Як тебе звати?"}], "trap": "Українці часто або забувають дієслово «być» («Ja z Ukrainy» — помилка!), або щоразу додають «Ja» («Ja jestem z Ukrainy» звучить занадто підкреслено). Найприродніше казати просто: «Jestem z Ukrainy»!"}, "exercises": [{"type": "choice", "q": "Як найприродніше сказати польською «Я з України»?", "audio": "Jestem z Ukrainy.", "opts": ["Ja z Ukrainy.", "Jest z Ukrainy.", "Jestem z Ukrainy.", "Jesteś z Ukrainy."], "ans": 2, "exp": "У польській не можна пропустити дієслово «być» («jestem»), а от займенник «ja» у нейтральному мовленні опускають: «Jestem z Ukrainy»."}, {"type": "fill", "q": "Заповни пропуск правильною формою дієслова «być»:", "sentence": "Skąd ___?", "hint": "ти є (2-га особа однини)", "opts": ["jestem", "jesteście", "jest", "jesteś"], "ans": 3, "audio": "Skąd jesteś?", "exp": "«Skąd jesteś?» означає «Звідки ти?». Для 2-ї особи однини (ty) форма дієслова «być» — «jesteś»."}, {"type": "listen", "q": "Послухай і обери точний переклад:", "audio": "Cześć! Jak masz na imię?", "opts": ["Привіт! Як тебе звати?", "Привіт! Звідки ти?", "Привіт! Як справи?", "Привіт! Де ти живеш?"], "ans": 0, "exp": "«Jak masz na imię?» буквально означає «Як маєш на ім'я?» — це стандартне неформальне «Як тебе звати?»."}, {"type": "build", "q": "Збери речення польською (без зайвого «my»):", "ua": "Ми з Києва.", "tokens": ["Jesteśmy", "z", "Kijowa"], "extra": ["Jesteście", "Jestem", "w"], "audio": "Jesteśmy z Kijowa.", "exp": "Для «ми» форма дієслова «być» — «jesteśmy», а займенник «my» опускаємо. «З Києва» польською — «z Kijowa»."}, {"type": "fill", "q": "Обери правильну форму «być» для «вони» (Олена і Тарас):", "sentence": "Olena i Taras ___ ze Lwowa.", "hint": "вони є (3-тя особа множини)", "opts": ["jest", "są", "jesteśmy", "jesteście"], "ans": 1, "audio": "Olena i Taras są ze Lwowa.", "exp": "У 3-й особі множини (oni/one) дієслово «być» має форму «są»: «Olena i Taras są ze Lwowa»."}, {"type": "build", "q": "Збери фразу знайомства польською:", "ua": "Мене звати Анна, мені приємно.", "tokens": ["Mam", "na", "imię", "Anna,", "miło", "mi"], "extra": ["masz", "jestem", "skąd"], "audio": "Mam na imię Anna, miło mi!", "exp": "«Mam na imię...» — «Мене звати...», а «Miło mi» — «Мені приємно» при знайомстві."}, {"type": "type", "q": "Напиши польською (без займенника «ty»):", "ua": "Звідки ти?", "hint": "S • • d   j • • • • ś?", "answer": "Skąd jesteś?", "accept": ["Skąd jesteś?", "skąd jesteś?", "Skąd jesteś", "skąd jesteś"], "audio": "Skąd jesteś?", "exp": "«Звідки ти?» — «Skąd jesteś?». Зверни увагу на носове «ą» у «skąd» та м'яке «ś» у «jesteś»."}]}, {"id": "a0_5", "num": 5, "title": "Числа, час і перші фрази", "desc": "Базові числа, ціни, прохання говорити повільніше", "icon": "🔢", "guide": {"summary": "Ці фрази виручать тебе з першого дня в Польщі: запитати ціну, котра година, дорогу або попросити говорити повільніше. Польські числа 1–20 схожі на українські, але мають важливі відмінності у вимові й написанні.", "points": [{"pl": "Ile to kosztuje? / Która jest godzina?", "ua": "Скільки це коштує? / Котра година?"}, {"pl": "Nie rozumiem. Proszę mówić wolniej.", "ua": "Я не розумію. Будь ласка, говоріть повільніше."}, {"pl": "Proszę powtórzyć. / Gdzie jest...?", "ua": "Будь ласка, повторіть. / Де знаходиться...?"}, {"pl": "1–10: jeden, dwa, trzy, cztery, pięć, sześć, siedem, osiem, dziewięć, dziesięć", "ua": "Зверни увагу на «cztery» (чотири) і «siedem» (сім)"}, {"pl": "11–20: jedenaście, dwanaście, ..., piętnaście, ..., dwadzieścia", "ua": "Суфікс «-naście» відповідає українському «-надцять»"}], "trap": "Не плутай українське «скільки» з польським «ile», а «повільніше» — це «wolniej» (від «wolny» — повільний/вільний). І не забувай дієслово «jest» у питаннях «Która jest godzina?» та «Gdzie jest dworzec?»!"}, "exercises": [{"type": "choice", "q": "Співрозмовник говорить польською занадто швидко. Що варто сказати?", "audio": "Przepraszam, proszę mówić wolniej.", "opts": ["Proszę mówić szybciej.", "Proszę mówić wolniej.", "Ile to kosztuje?", "Która jest godzina?"], "ans": 1, "exp": "«Proszę mówić wolniej» означає «Будь ласка, говоріть повільніше». А «szybciej» — навпаки «швидше»!"}, {"type": "listen", "q": "Послухай і обери, яку ціну ти почув(-ла):", "audio": "To kosztuje piętnaście złotych.", "opts": ["5 злотих", "14 злотих", "15 злотих", "20 злотих"], "ans": 2, "exp": "«Piętnaście» — це 15 («pięć» = 5, а суфікс «-naście» утворює числа 11–19). «To kosztuje piętnaście złotych» — «Це коштує 15 злотих»."}, {"type": "fill", "q": "Запитай, котра зараз година:", "sentence": "Przepraszam, ___ jest godzina?", "hint": "котра", "opts": ["ile", "gdzie", "skąd", "która"], "ans": 3, "audio": "Przepraszam, która jest godzina?", "exp": "«Która jest godzina?» — «Котра година?». Зверни увагу на «ó» у слові «która» [ктура] та обов'язкове «jest»."}, {"type": "build", "q": "Збери запитання польською:", "ua": "Вибачте, скільки це коштує?", "tokens": ["Przepraszam,", "ile", "to", "kosztuje?"], "extra": ["która", "gdzie", "jest"], "audio": "Przepraszam, ile to kosztuje?", "exp": "«Ile to kosztuje?» — «Скільки це коштує?». Слово «Przepraszam» ввічливо привертає увагу (вибачте / перепрошую)."}, {"type": "choice", "q": "Як правильно запитати «Де знаходиться вокзал?»?", "audio": "Gdzie jest dworzec?", "opts": ["Gdzie jest dworzec?", "Gdzie dworzec?", "Skąd jest dworzec?", "Ile jest dworzec?"], "ans": 0, "exp": "У питаннях про розташування обов'язково потрібне дієслово «jest»: «Gdzie jest dworzec?» («Де вокзал?»)."}, {"type": "type", "q": "Напиши польською:", "ua": "Я не розумію", "hint": "N • e   r • • • • • • m", "answer": "Nie rozumiem", "accept": ["Nie rozumiem", "nie rozumiem", "Nie rozumiem.", "nie rozumiem."], "audio": "Nie rozumiem.", "exp": "«Nie rozumiem» — одна з найкорисніших фраз для старту. Частка «nie» з дієсловами пишеться окремо, а займенник «ja» опускаємо."}, {"type": "type", "q": "Напиши польською прохання повторити (2 слова):", "ua": "Будь ласка, повторіть", "hint": "P • • • • ę   p • • • • • • • ć", "answer": "Proszę powtórzyć", "accept": ["Proszę powtórzyć", "proszę powtórzyć", "Proszę powtórzyć.", "proszę powtórzyć."], "audio": "Proszę powtórzyć.", "exp": "Конструкція «Proszę + інфінітив» (Proszę powtórzyć / Proszę mówić wolniej) — простий і ввічливий спосіб попросити про щось у Польщі."}]}]}, {"level": "A1", "title": "A1 · База повсякдення", "subtitle": "Орудний, дієвідміни, Знахідний, Родовий і фальшиві друзі", "color": "#0EA5E9", "lessons": [{"id": "a1_1", "num": 6, "title": "Хто ти? Орудний відмінок", "desc": "być + ким/чим: Jestem Ukraińcem, z mlekiem", "icon": "💼", "guide": {"summary": "У польській мові після дієслова «być» (бути) для професій, національностей, ролей і характеристик завжди вживається Орудний відмінок (Narzędnik — ким? чим?). Це головна відмінність від української, де ми кажемо «Я українець» у Називному. Виняток — конструкція «To jest...», після якої йде Називний відмінок.", "points": [{"pl": "Jestem Ukraińcem / Ukrainką", "ua": "Я українець / українка (чол. рід -em/-iem, жін. рід -ą)"}, {"pl": "Ona jest lekarką, on jest dobrym programistą", "ua": "Прикметник теж стоїть в Орудному: чол./сер. -ym/-im, жін. -ą"}, {"pl": "To jest lekarz ≠ On jest lekarzem", "ua": "Після «To jest» — Називний відмінок, після «jest» з підметом — Орудний"}, {"pl": "kawa z mlekiem, spotkanie z kolegą", "ua": "Прийменник «z» (разом із) вимагає Орудного: сер. -em/-iem, жін. і чол. на -a → -ą"}, {"pl": "kolega → z kolegą, programista → programistą", "ua": "Чоловічі іменники на -a мають закінчення -ą, але прикметник чоловічий: dobrym programistą"}], "trap": "Не кажіть «Jestem Ukrainiec» чи «Ona jest lekarka» — це класична калька з української! Як тільки є дієслово «być» (jestem, jesteś, jest, są) без «to», іменник обов'язково переходить в Орудний відмінок: «Jestem Ukraińcem», «Ona jest lekarką»."}, "exercises": [{"type": "choice", "q": "Як правильно сказати польською «Я українець» (про чоловіка)?", "audio": "Jestem Ukraińcem.", "opts": ["Jestem Ukrainiec", "Jestem Ukrainką", "Jestem Ukraińcem", "To jest Ukraińcem"], "ans": 2, "exp": "Після «jestem» потрібен Орудний відмінок: Ukrainiec → Ukraińcem (рухоме -e- випадає). «Ukrainką» — це форма жіночого роду."}, {"type": "fill", "q": "Обери правильну форму професії:", "sentence": "Moja siostra jest ___ w szpitalu.", "hint": "лікаркою (ж.р., Орудний)", "opts": ["lekarka", "lekarką", "lekarzem", "lekarki"], "ans": 1, "audio": "Moja siostra jest lekarką w szpitalu.", "exp": "Жіночий рід в Орудному відмінку завжди має закінчення -ą: lekarka → lekarką."}, {"type": "listen", "q": "Послухай і обери значення:", "audio": "Poproszę czarną kawę z mlekiem.", "opts": ["Прошу чорну каву без молока.", "Прошу зелений чай з лимоном.", "Прошу холодну воду з льодом.", "Прошу чорну каву з молоком."], "ans": 3, "exp": "Прийменник «z» вимагає Орудного відмінка: mleko → z mlekiem (середній рід бере -em, а після k/g — -iem)."}, {"type": "build", "q": "Збери речення польською:", "ua": "Він є хорошим програмістом.", "tokens": ["On", "jest", "dobrym", "programistą"], "extra": ["dobry", "programista", "dobrą"], "audio": "On jest dobrym programistą.", "exp": "«Programista» — іменник чоловічого роду на -a, тому він бере -ą (programistą), а прикметник залишається чоловічим в Орудному: dobrym."}, {"type": "fill", "q": "Порівняй «To jest» і «On jest»:", "sentence": "To jest mój nowy ___ z Warszawy.", "hint": "колега (після «To jest»!)", "opts": ["kolega", "kolegą", "kolegę", "kolegi"], "ans": 0, "audio": "To jest mój nowy kolega z Warszawy.", "exp": "Після конструкції «To jest...» (Це є...) завжди вживається Називний відмінок (Mianownik), тому «kolega», а не «kolegą»!"}, {"type": "choice", "q": "Обери правильний варіант для «Я йду на каву з колегою»:", "audio": "Idę na kawę z kolegą.", "opts": ["Idę na kawę z kolega", "Idę na kawę z kolegiem", "Idę na kawę z kolegi", "Idę na kawę z kolegą"], "ans": 3, "exp": "Чоловічі іменники на -a (kolega, kierowca, dentysta) в Орудному мають закінчення -ą: z kolegą."}, {"type": "type", "q": "Напиши польською:", "ua": "Я українка.", "hint": "J • • • • •   U • • • • • • ą", "answer": "Jestem Ukrainką", "accept": ["Jestem Ukrainką", "Jestem Ukrainką.", "Ja jestem Ukrainką", "Ja jestem Ukrainką."], "audio": "Jestem Ukrainką.", "exp": "«Ukrainka» в Орудному відмінку — «Ukrainką» (закінчення -ą). У польській назви національностей пишуться з великої літери."}]}, {"id": "a1_2", "num": 7, "title": "Дієслова в теперішньому часі", "desc": "Дієвідміни: mam, pracuję, mówię, robię", "icon": "⚡", "guide": {"summary": "Польські дієслова в теперішньому часі поділяються на три основні дієвідміни за закінченнями у формі «ja / ty». На відміну від української, у польській є група на -m/-sz (ja mam, ty masz), а дієслова на -ować втрачають -owa- і додають -uj- (pracować → pracuję). Після модальних дієслів chcieć, musieć, móc ставимо інфінітив.", "points": [{"pl": "-m / -sz: mieć (mam, masz), mieszkać (mieszkam), znać (znam), czytać (czytam)", "ua": "1-ша група (найпростіша): ja -m, ty -sz, on/ona -a/-e, my -my, wy -cie, oni -ją"}, {"pl": "-ę / -esz: pracować (pracuję, pracujesz), kupować (kupuję), pisać (piszę)", "ua": "Усі дієслова на -ować змінюють суфікс на -uj-: pracować → pracuję, pracujesz, pracuje"}, {"pl": "-ę / -isz (-ysz): mówić (mówię, mówisz), lubić (lubię), robić (robię)", "ua": "Схоже на українську: mówić → mówię/mówisz/mówi, robić → robię/robisz/robi"}, {"pl": "chcę / muszę / mogę + інфінітив", "ua": "Модальні дієслова: Chcę mówić po polsku. Muszę pracować. Mogę pomóc?"}], "trap": "Українці часто кажуть «pracowam» або «kupowam» за аналогією до «mieszkam». Запам'ятай залізне правило: усі дієслова на -ować у теперішньому часі змінюють -ować на -uję / -ujesz (pracuję, kupuję, studiuję, gotuję)!"}, "exercises": [{"type": "choice", "q": "Як правильно сказати «Я працюю в офісі»?", "audio": "Pracuję w biurze.", "opts": ["Pracowam w biurze", "Pracuję w biurze", "Pracujam w biurze", "Pracam w biurze"], "ans": 1, "exp": "Дієслово «pracować» має суфікс -ować, який у теперішньому часі завжди переходить у -uj-: ja pracuję, ty pracujesz, on pracuje."}, {"type": "fill", "q": "Встав правильну форму дієслова «mieszkać»:", "sentence": "Gdzie ty teraz ___?", "hint": "живеш (mieszkać, 2-га ос.)", "opts": ["mieszkam", "mieszka", "mieszkasz", "mieszkają"], "ans": 2, "audio": "Gdzie ty teraz mieszkasz?", "exp": "«Mieszkać» належить до групи -m/-sz: ja mieszkam, ty mieszkasz, on/ona mieszka."}, {"type": "build", "q": "Збери речення польською:", "ua": "Я хочу говорити польською.", "tokens": ["Chcę", "mówić", "po", "polsku"], "extra": ["mówię", "chcesz", "polski"], "audio": "Chcę mówić po polsku.", "exp": "Після модального дієслова «chcę» (хочу) ставимо інфінітив «mówić». «Польською» — стала фраза «po polsku»."}, {"type": "listen", "q": "Послухай і обери значення:", "audio": "Wieczorem często czytam książkę i piszę do mamy.", "opts": ["Увечері я часто читаю книгу й пишу мамі.", "Зранку я завжди купую книгу й дзвоню мамі.", "Увечері я дивлюся фільм і готую вечерю.", "Увечері ми рідко читаємо газети вдома."], "ans": 0, "exp": "«Czytam» (читаю, група -m/-sz) і «piszę» (пишу, від pisać — чергування s→sz). «Wieczorem» — увечері."}, {"type": "fill", "q": "Обери правильну форму модального дієслова «musieć» (мусити):", "sentence": "Przepraszam, ale ___ już iść do pracy.", "hint": "я мушу (musieć)", "opts": ["musię", "musisz", "musi", "muszę"], "ans": 3, "audio": "Przepraszam, ale muszę już iść do pracy.", "exp": "У дієслові «musieć» у 1-й особі відбувається чергування s→sz: ja muszę, але ty musisz, on musi."}, {"type": "choice", "q": "Яка пара «інфінітив → форма на on/ona» правильна?", "audio": "Ona lubi robić zdjęcia i kupuje nowy aparat.", "opts": ["kupować → kupuje, lubić → lubi", "kupować → kupowa, lubić → lubię", "móc → możę, robić → robisz", "znać → znaję, mieć → maje"], "ans": 0, "exp": "«Kupować» → on/ona kupuje (-ować → -uje), «lubić» → on/ona lubi. Для порівняння: móc → mogę/może, znać → znam/zna, mieć → mam/ma."}, {"type": "type", "q": "Напиши польською:", "ua": "Що ти робиш?", "hint": "C •   r • • • • • ?", "answer": "Co robisz?", "accept": ["Co robisz?", "Co robisz", "Co ty robisz?", "Co ty robisz"], "audio": "Co robisz?", "exp": "«Robić» належить до групи -ę/-isz: ja robię, ty robisz, on robi. Особовий займенник «ty» у польській зазвичай опускають."}]}, {"id": "a1_3", "num": 8, "title": "Магазин і кафе: Знахідний", "desc": "Kupuję kawę, Poproszę bilet, Płacę kartą", "icon": "🛒", "guide": {"summary": "Знахідний відмінок (Biernik — кого? що?) потрібен щодня в магазині, кафе й транспорті після дієслів kupuję, poproszę, jem, piję, mam, lubię. Система дуже логічна й близька до української: змінюються жіночі слова на -a (стають -ę) та чоловічі істоти (отримують -a).", "points": [{"pl": "Жіночий рід (-a → -ę): kawa → kawę, woda → wodę, zupa → zupę", "ua": "Прикметник теж бере -ą: czarną kawę, zimną wodę, gorącą zupę"}, {"pl": "Чоловічий неістоти (без змін): chleb, bilet, ser, telefon", "ua": "Kupuję chleb. Poproszę bilet. — форма збігається з Називним"}, {"pl": "Чоловічий істоти (+ -a): kot → kota, brat → brata, pies → psa", "ua": "Mam kota i brata. — так само, як в українській!"}, {"pl": "Середній рід (без змін): mleko, jabłko, piwo, ciasto", "ua": "Kupuję mleko i słodkie jabłko. — нічого не змінюється"}, {"pl": "Poproszę... / Ile to kosztuje? / Płacę kartą", "ua": "Топ-фрази на касі: Прошу... / Скільки це коштує? / Плачу карткою (Орудний!)"}], "trap": "Не плутай закінчення іменника і прикметника в жіночому Знахідному: іменник бере -ę (kawę, wodę), а прикметник — -ą (czarną, zimną). Правильно «czarną kawę», а не «czarnę kawę»! І пам'ятай: «Płacę kartą» (чим? — Орудний відмінок)."}, "exercises": [{"type": "choice", "q": "Як правильно замовити в кафе «Прошу гарячий суп»?", "audio": "Poproszę gorącą zupę.", "opts": ["Poproszę gorąca zupa", "Poproszę gorącę zupę", "Poproszę gorącą zupa", "Poproszę gorącą zupę"], "ans": 3, "exp": "У Знахідному жіночого роду прикметник має закінчення -ą (gorącą), а іменник — -ę (zupę)."}, {"type": "fill", "q": "Встав правильну форму іменника:", "sentence": "W sklepie kupuję świeży ___ i masło.", "hint": "хліб (чол. неістота)", "opts": ["chleb", "chleba", "chlebem", "chlebę"], "ans": 0, "audio": "W sklepie kupuję świeży chleb i masło.", "exp": "«Chleb» — чоловічий рід, неістота, тому в Знахідному він не змінюється (як і «bilet», «sok», «ser»)."}, {"type": "listen", "q": "Послухай і обери значення:", "audio": "Dzień dobry, poproszę bilet normalny. Płacę kartą.", "opts": ["Добрий день, прошу пільговий квиток. Плачу готівкою.", "Добрий день, де можна купити квиток на поїзд?", "Добрий день, прошу звичайний квиток. Плачу карткою.", "Добрий день, скільки коштує цей квиток?"], "ans": 2, "exp": "«Bilet normalny» — звичайний (повний) квиток, «płacę kartą» — плачу карткою (Орудний відмінок від «karta»)."}, {"type": "build", "q": "Збери речення польською:", "ua": "У мене є кіт і молодший брат.", "tokens": ["Mam", "kota", "i", "młodszego", "brata"], "extra": ["kot", "brat", "młodszy"], "audio": "Mam kota i młodszego brata.", "exp": "Чоловічі істоти в Знахідному отримують закінчення -a (kot → kota, brat → brata), а прикметник — -ego (młodszego)."}, {"type": "type", "q": "Напиши польською:", "ua": "Я купую воду.", "hint": "K • • • • ę   w • • ę", "answer": "Kupuję wodę", "accept": ["Kupuję wodę", "Kupuję wodę.", "Ja kupuję wodę", "Ja kupuję wodę."], "audio": "Kupuję wodę.", "exp": "«Kupować» → «kupuję» (-ować → -uję), а «woda» (жіночий рід) у Знахідному стає «wodę»."}, {"type": "fill", "q": "Доповни фразу в магазині:", "sentence": "Dziecko je czerwone ___ i pije mleko.", "hint": "яблуко (сер. рід)", "opts": ["jabłkę", "jabłko", "jabłka", "jabłkiem"], "ans": 1, "audio": "Dziecko je czerwone jabłko i pije mleko.", "exp": "Іменники середнього роду (jabłko, mleko, ciasto) у Знахідному відмінку залишаються без змін."}, {"type": "choice", "q": "Яке речення граматично правильне?", "audio": "Kupuję dobrą kawę i świeże mleko.", "opts": ["Kupuję dobrę kawę i świeżę mleko", "Kupuję dobra kawa i świeże mleko", "Kupuję dobrą kawę i świeże mleko", "Kupuję dobrą kawy i świeżego mleka"], "ans": 2, "exp": "«Kawa» (жін.) → «dobrą kawę» (-ą + -ę), «mleko» (сер.) → «świeże mleko» (без змін у Знахідному)."}]}, {"id": "a1_4", "num": 9, "title": "Заперечення і Родовий відмінок", "desc": "Nie mam czasu, bez cukru, do sklepu", "icon": "🚫", "guide": {"summary": "Найважливіше правило польської граматики для українців: заперечення (nie) завжди перетворює Знахідний відмінок на Родовий (Dopełniacz — кого? чого?). Якщо у ствердженні «Piję kawę», то із запереченням обов'язково «Nie piję kawy»! Також Родовий завжди стоїть після прийменників bez, do, od та z (зі значенням «звідки»).", "points": [{"pl": "Mam czas → Nie mam czasu", "ua": "Чоловічі неістоти в Родовому часто беруть -u (czasu, cukru, domu, sklepu) або -a (chleba, kota)"}, {"pl": "Piję kawę → Nie piję kawy; Mam pracę → Nie mam pracy", "ua": "Жіночий рід у Родовому бере -y або -i (після k, g та м'яких: kawa → kawy, książka → książki)"}, {"pl": "Jem jabłko → Nie jem jabłka; Piję mleko → Nie piję mleka", "ua": "Середній рід у Родовому завжди отримує закінчення -a"}, {"pl": "bez cukru, bez mleka, bez biletu", "ua": "Прийменник «bez» (без) завжди вимагає Родового відмінка"}, {"pl": "do sklepu, od kolegi, z Ukrainy, z pracy", "ua": "Напрямок «do» (до/у) та походження «od / z» (від / з) також вимагають Родового"}], "trap": "В українській ми часто кажемо «Я не п'ю каву» або «Я не читаю цю книгу» (Знахідний). У польській це груба помилка! З часткою «nie» додаток ЗАВЖДИ переходить у Родовий: «Nie piję kawy», «Nie czytam tej książki», «Nie mam czasu»."}, "exercises": [{"type": "choice", "q": "Як правильно перетворити «Mam pracę» на заперечення?", "audio": "Nie mam pracy.", "opts": ["Nie mam pracę", "Nie mam pracy", "Nie mam praca", "Nie mam pracą"], "ans": 1, "exp": "Заперечення переводить Знахідний (pracę) у Родовий (pracy). У жіночому роді після c пишеться -y."}, {"type": "fill", "q": "Доповни заперечне речення правильною формою:", "sentence": "Przepraszam, ale dzisiaj naprawdę nie mam ___.", "hint": "часу (czas → Родовий)", "opts": ["czas", "czasem", "czasę", "czasu"], "ans": 3, "audio": "Przepraszam, ale dzisiaj naprawdę nie mam czasu.", "exp": "Абстрактні поняття чоловічого роду в Родовому отримують -u: Mam czas → Nie mam czasu."}, {"type": "build", "q": "Збери речення польською:", "ua": "Я п'ю чорну каву без цукру.", "tokens": ["Piję", "czarną", "kawę", "bez", "cukru"], "extra": ["cukier", "kawy", "cukrem"], "audio": "Piję czarną kawę bez cukru.", "exp": "Ствердження «Piję czarną kawę» стоїть у Знахідному, а після прийменника «bez» іде Родовий: cukier → bez cukru (рухоме -ie- випадає)."}, {"type": "listen", "q": "Послухай і обери значення:", "audio": "Po pracy idę do sklepu, bo w domu nie ma mleka.", "opts": ["Перед роботою я йду до аптеки, бо вдома немає ліків.", "На роботі я п'ю каву з молоком і цукром.", "Після роботи я йду в магазин, бо вдома немає молока.", "Після роботи я їду додому, бо не маю часу."], "ans": 2, "exp": "«Do sklepu» (у магазин — «do» + Родовий) і «nie ma mleka» (немає молока — «nie ma» завжди вимагає Родового відмінка)."}, {"type": "fill", "q": "Обери правильну форму після прийменника «z» (звідки?):", "sentence": "Moja przyjaciółka przyjechała wczoraj z ___.", "hint": "з України (Родовий)", "opts": ["Ukrainy", "Ukrainą", "Ukrainę", "Ukrainie"], "ans": 0, "audio": "Moja przyjaciółka przyjechała wczoraj z Ukrainy.", "exp": "Прийменник «z» у значенні «звідки» вимагає Родового відмінка: Ukraina → z Ukrainy. (Орудний «z» означає «разом із кимось/чимось».)"}, {"type": "choice", "q": "Обери правильний переклад: «Я не п'ю каву і не їм м'ясо»", "audio": "Nie piję kawy i nie jem mięsa.", "opts": ["Nie piję kawę i nie jem mięso", "Nie piję kawa i nie jem mięso", "Nie piję kawy i nie jem mięsa", "Nie piję kawą i nie jem mięsem"], "ans": 2, "exp": "При запереченні обидва додатки переходять у Родовий: kawa → kawy, mięso → mięsa."}, {"type": "type", "q": "Напиши польською:", "ua": "без цукру", "hint": "b • •   c • • • u", "answer": "bez cukru", "accept": ["bez cukru", "Bez cukru", "bez cukru.", "Bez cukru."], "audio": "bez cukru", "exp": "Після «bez» ставимо Родовий відмінок: cukier → cukru (випадає -ie-)."}]}, {"id": "a1_5", "num": 10, "title": "Фальшиві друзі перекладача 1", "desc": "sklep, dywan, owoce, rano, drużyna, wystawa", "icon": "🎭", "guide": {"summary": "Польська та українська дуже схожі, але саме тут ховаються «фальшиві друзі перекладача» — слова, які звучать знайомо, проте означають зовсім інше. Знання цієї десятки вбереже тебе від кумедних непорозумінь у магазині, вдома й на стадіоні.", "points": [{"pl": "sklep = магазин (підвал — piwnica); dywan = килим (диван — kanapa)", "ua": "У «sklepie» купують продукти, а «dywan» лежить на підлозі!"}, {"pl": "owoce = фрукти ≠ warzywa = овочі", "ua": "Свіжі «owoce» — це яблука й банани, а помідори й огірки — «warzywa»"}, {"pl": "rano = ранок / вранці ≠ wcześnie = рано", "ua": "«Wstaję wcześnie rano» = Я встаю рано-вранці"}, {"pl": "drużyna = команда (дружина — żona); mecz = матч ≠ miecz = меч", "ua": "«Nasza drużyna gra mecz» = Наша команда грає матч (а не дружина грає мечем!)"}, {"pl": "wystawa = виставка ≠ spektakl = вистава; ubierać się = одягатися ≠ sprzątać = прибирати", "ua": "«Idę na wystawę» (на виставку), «ubieram się» (одягаюся), «sprzątam pokój» (прибираю кімнату)"}], "trap": "Не кажи полякам «moja drużyna», маючи на увазі дружину (це «moja żona»), і не проси в магазині «owoce», якщо хочеш купити картоплю й моркву (це «warzywa»)! Так само «ubieram się» — це «я одягаюся», а не «я прибираю» («sprzątam»)."}, "exercises": [{"type": "choice", "q": "Що означає польське слово «owoce»?", "audio": "Kupuję świeże owoce w sklepie.", "opts": ["Овочі", "Вівці", "Фрукти", "Горіхи"], "ans": 2, "exp": "«Owoce» польською — це фрукти! А українські «овочі» польською називаються «warzywa»."}, {"type": "listen", "q": "Послухай і обери правильний переклад:", "audio": "W sobotę kupiliśmy nowy dywan do salonu.", "opts": ["У суботу ми купили новий килим у вітальню.", "У суботу ми купили новий диван у вітальню.", "У неділю ми продали старий диван.", "У суботу ми прибирали килим у спальні."], "ans": 0, "exp": "«Dywan» — це килим на підлогу! А диван польською буде «kanapa» або «sofa»."}, {"type": "fill", "q": "Обери правильне слово для «рано» (не «ранок»):", "sentence": "Jutro muszę wstać bardzo ___ rano.", "hint": "рано (про ранню годину)", "opts": ["rano", "szybko", "późno", "wcześnie"], "ans": 3, "audio": "Jutro muszę wstać bardzo wcześnie rano.", "exp": "«Rano» означає «вранці / ранок», а «рано» (за часом) — це «wcześnie». Разом: «wcześnie rano» (рано-вранці)."}, {"type": "build", "q": "Збери речення польською:", "ua": "Наша команда грає важливий матч.", "tokens": ["Nasza", "drużyna", "gra", "ważny", "mecz"], "extra": ["żona", "miecz", "drużyną"], "audio": "Nasza drużyna gra ważny mecz.", "exp": "«Drużyna» — це команда (а дружина — «żona»), «mecz» — матч (а меч — «miecz»)."}, {"type": "choice", "q": "Твоя подруга каже: «Zaraz się ubieram i idę na wystawę». Що вона робить?", "audio": "Zaraz się ubieram i idę na wystawę.", "opts": ["Зараз прибирає і йде на театральну виставу.", "Зараз одягається і йде на виставку.", "Зараз збирає речі і йде на зупинку.", "Зараз снідає і йде в магазин."], "ans": 1, "exp": "«Ubierać się» = одягатися (прибирати — «sprzątać»), «wystawa» = виставка (театральна вистава — «spektakl» або «przedstawienie»)."}, {"type": "fill", "q": "Доповни речення правильним дієсловом («прибираю»):", "sentence": "W sobotę zawsze ___ mieszkanie, a potem idę do sklepu.", "hint": "прибираю (НЕ ubieram!)", "opts": ["sprzątam", "ubieram", "zbieram", "przebieram"], "ans": 0, "audio": "W sobotę zawsze sprzątam mieszkanie, a potem idę do sklepu.", "exp": "«Прибирати» польською — «sprzątać» (ja sprzątam). «Ubierać (się)» означає «одягати(ся)»! А «sklep» — це магазин."}, {"type": "type", "q": "Напиши польською (з прийменником):", "ua": "у магазин (напрямок)", "hint": "d •   s • • • • u", "answer": "do sklepu", "accept": ["do sklepu", "Do sklepu", "do sklepu.", "Do sklepu."], "audio": "do sklepu", "exp": "«Sklep» — це магазин (а не склеп!), і після прийменника «do» він стоїть у Родовому відмінку: «do sklepu»."}]}]}, {"level": "A2", "title": "A2 · Повсякденна свобода", "subtitle": "Місцевий, минулий і майбутній часи, Давальний і порівняння", "color": "#6366F1", "lessons": [{"id": "a2_1", "num": 11, "title": "Де? Місцевий відмінок", "desc": "w Polsce, w biurze, na dworcu, w sklepie", "icon": "📍", "guide": {"summary": "Місцевий відмінок (Miejscownik) завжди вживається з прийменниками (w, na, o, przy, po) і відповідає на питання «де?» або «про кого/що?». На відміну від української, у польській дуже активно чергуються приголосні перед закінченням -e.", "points": [{"pl": "k→c, r→rz, t→ci, d→dzi (+ -e)", "ua": "Polska → w Polsce, biuro → w biurze, uniwersytet → na uniwersytecie, samochód → w samochodzie"}, {"pl": "b/p/w/m + -ie (м’якшення)", "ua": "sklep → w sklepie, Kraków → w Krakowie (ó→o), firma → w firmie"}, {"pl": "Основи на k, g, ch та м’які → -u", "ua": "dom → w domu, syn → o synu, dworzec → na dworcu, park → w parku"}, {"pl": "w (всередині) vs na (відкритий простір, установи, події)", "ua": "w sklepie, w Polsce — але na dworcu, na poczcie, na uniwersytecie, na ulicy"}], "trap": "Українці часто кажуть «w Polske» чи «w dworcu». Запам’ятай: у польській k→c (w Polsce), а вокзал, пошта й університет вимагають прийменника «na» (na dworcu, na poczcie, na uniwersytecie). Також «вдома» — це «w domu», а НЕ «w domie»!"}, "exercises": [{"type": "choice", "q": "Як правильно сказати «у Польщі» (від Polska)?", "audio": "w Polsce", "opts": ["w Polske", "w Polsce", "w Polsku", "na Polsce"], "ans": 1, "exp": "У місцевому відмінку перед -e відбувається чергування k → c: Polska → w Polsce (порівняй з українським «у Польщі»)."}, {"type": "fill", "q": "Доповни речення правильною формою (biuro → ?):", "sentence": "Moja siostra pracuje w ___ w centrum.", "hint": "biuro (r → rz + -e)", "opts": ["biure", "biuru", "biurze", "biurę"], "ans": 2, "audio": "Moja siostra pracuje w biurze w centrum.", "exp": "У польській перед закінченням -e приголосний r переходить у rz: biuro → w biurze."}, {"type": "listen", "q": "Послухай і обери значення:", "audio": "Czekam na ciebie na dworcu głównym.", "opts": ["Я чекаю на тебе на головному вокзалі.", "Я йду з тобою до головного вокзалу.", "Ми зустрілися в центрі міста.", "Я чекаю на потяг біля магазину."], "ans": 0, "exp": "«Na dworcu głównym» — на головному вокзалі. Зі словом dworzec вживаємо прийменник «na» і закінчення -u (випадає голосне e: dworzec → na dworcu)."}, {"type": "fill", "q": "Обери правильну форму слова «samochód»:", "sentence": "Zostawiłem telefon w ___.", "hint": "samochód (ó → o, d → dzi + -e)", "opts": ["samochódu", "samochode", "samochódzie", "samochodzie"], "ans": 3, "audio": "Zostawiłem telefon w samochodzie.", "exp": "У слові samochód відбувається подвійна зміна: ó → o та d → dzi: w samochodzie."}, {"type": "build", "q": "Збери речення польською:", "ua": "Мій брат навчається в університеті в Кракові.", "tokens": ["Mój", "brat", "studiuje", "na", "uniwersytecie", "w", "Krakowie"], "extra": ["uniwersytece", "Krakówie", "do"], "audio": "Mój brat studiuje na uniwersytecie w Krakowie.", "exp": "З університетом вживаємо «na» + чергування t → ci (na uniwersytecie), а в слові Kraków ó змінюється на o (w Krakowie)."}, {"type": "choice", "q": "У якому реченні місцевий відмінок вжито ПРАВИЛЬНО?", "audio": "Jestem w domu i rozmawiam o synu.", "opts": ["Jestem w domu i rozmawiam o synu.", "Jestem w domie i mówię o synie.", "Jestem na domu i mówię o synu.", "Jestem w domu i rozmawiam o syne."], "ans": 0, "exp": "Слова «dom» і «syn» — важливі винятки з закінченням -u в місцевому відмінку: w domu, o synu."}, {"type": "type", "q": "Напиши польською:", "ua": "у магазині (від sklep)", "hint": "w s • • • • • e", "answer": "w sklepie", "accept": ["w sklepie", "W sklepie"], "audio": "w sklepie", "exp": "Після губного p додаємо м’яке закінчення -ie: sklep → w sklepie."}]}, {"id": "a2_2", "num": 12, "title": "Минулий час (Czas przeszły)", "desc": "byłem / byłam, zrobiliśmy, poszedłem / poszłam", "icon": "⏪", "guide": {"summary": "Польський минулий час показує не лише рід, а й особу через закінчення, приєднане прямо до дієслова. Тому займенники ja, ty, my, wy зазвичай опускають.", "points": [{"pl": "Чоловічий рід: -łem, -łeś, -ł", "ua": "byłem (я був), byłeś (ти був), był (він був)"}, {"pl": "Жіночий рід: -łam, -łaś, -ła", "ua": "byłam (я була), byłaś (ти була), była (вона була)"}, {"pl": "Множина: -liśmy (з чоловіками) vs -łyśmy (лише жінки/речі)", "ua": "zrobiliśmy (ми зробили — змішана або чол. група), zrobiłyśmy (лише жінки)"}, {"pl": "Неправильні основи: iść, jeść, mieć", "ua": "poszedłem / poszłam, jadłem / jadłam (jedliśmy), miałem / miałam (mieliśmy)"}], "trap": "В українській ми кажемо «я був» без особового закінчення, тому українці часто кажуть «ja był» або «my byli». Польською це помилка! Завжди додавай особове закінчення: byłem / byłam, byliśmy / byłyśmy."}, "exercises": [{"type": "choice", "q": "Жінка каже: «Вчора я була на роботі». Як це сказати польською?", "audio": "Wczoraj byłam w pracy.", "opts": ["Wczoraj ja była w pracy.", "Wczoraj byłem w pracy.", "Wczoraj byłam w pracy.", "Wczoraj byłaś w pracy."], "ans": 2, "exp": "Для 1-ї особи однини жіночого роду додаємо -łam: byłam. «Byłem» — чоловічий рід, а «byłaś» — «ти була»."}, {"type": "fill", "q": "Доповни запитання до друга-чоловіка:", "sentence": "Gdzie ___ wczoraj wieczorem?", "hint": "ти був (być)", "opts": ["byłeś", "byłaś", "byłem", "był"], "ans": 0, "audio": "Gdzie byłeś wczoraj wieczorem?", "exp": "Звертаючись на «ти» до чоловіка, додаємо закінчення -łeś: byłeś."}, {"type": "listen", "q": "Послухай і обери значення:", "audio": "Rano jadłam kanapkę i piłam gorącą herbatę.", "opts": ["Вранці він їв бутерброд і пив каву.", "Вранці я (жінка) їла бутерброд і пила гарячий чай.", "Вранці ми їли бутерброди й пили чай.", "Вранці я (чоловік) їв бутерброд і пив гарячий чай."], "ans": 1, "exp": "Закінчення -łam у «jadłam» і «piłam» однозначно вказує на жінку (1-ша особа однини)."}, {"type": "choice", "q": "Як чоловік скаже «Я пішов додому» (від pójść)?", "audio": "Poszedłem do domu.", "opts": ["Poszłem do domu.", "Pójdłem do domu.", "Poszłam do domu.", "Poszedłem do domu."], "ans": 3, "exp": "Дієслово pójść має неправильну форму в чоловічому роді: poszedłem (а НЕ «poszłem»!). У жіночому роді — poszłam."}, {"type": "fill", "q": "Обери правильну форму для змішаної компанії (чоловік і жінка):", "sentence": "W sobotę ___ razem wielkie zakupy.", "hint": "ми зробили (zrobić)", "opts": ["zrobiłyśmy", "zrobiliśmy", "zrobiliście", "zrobiłem"], "ans": 1, "audio": "W sobotę zrobiliśmy razem wielkie zakupy.", "exp": "Якщо в групі є хоча б один чоловік, вживаємо чоловічо-особову форму -liśmy: zrobiliśmy. Форма -łyśmy — тільки для жінок."}, {"type": "build", "q": "Збери речення польською (говорить жінка):", "ua": "Учора в мене не було часу, і я пішла спати.", "tokens": ["Wczoraj", "nie", "miałam", "czasu", "i", "poszłam", "spać"], "extra": ["miałem", "poszedłam", "czas"], "audio": "Wczoraj nie miałam czasu i poszłam spać.", "exp": "Жіночий рід: miałam (від mieć) і poszłam (від pójść). Після заперечення «nie» слово czas стоїть у родовому відмінку — czasu."}, {"type": "type", "q": "Напиши польською (говорить чоловік):", "ua": "Я мав час", "hint": "M • • • • m  c • • s", "answer": "Miałem czas", "accept": ["Miałem czas", "miałem czas", "Ja miałem czas", "ja miałem czas"], "audio": "Miałem czas.", "exp": "Від mieć у минулому часі для чоловіка (я): miałem. У множині основа змінюється: mieliśmy."}]}, {"id": "a2_3", "num": 13, "title": "Майбутній час і вид дієслова", "desc": "będę pracować vs zrobię, będę mógł", "icon": "⏩", "guide": {"summary": "Як і в українській, майбутній час у польській залежить від виду дієслова. Недоконаний вид (процес) утворюється за допомогою będę, а доконаний (результат) має просту форму, схожу на теперішній час.", "points": [{"pl": "Недоконаний вид (процес): będę + інфінітив або форма на -ł/-ła", "ua": "będę pracować / będę pracował(a) — я буду працювати (обидва варіанти правильні!)"}, {"pl": "Доконаний вид (результат): проста форма", "ua": "zrobię (зроблю), kupię (куплю), napiszę (напишу), pójdę (піду)"}, {"pl": "Видові пари (недоконаний → доконаний)", "ua": "robić → zrobić, kupować → kupić, pisać → napisać, brać → wziąć"}, {"pl": "będę mógł / będę mogła (могти в майбутньому)", "ua": "я зможу — польською ТІЛЬКИ складена форма (не існує «zmogę»!)"}], "trap": "Найчастіша помилка українців — перекладати «я зможу» як «zmogę» або «będę móc». Правильно польською ТІЛЬКИ «będę mógł» (чол.) або «będę mogła» (жін.)! І не кажи «będę zrobię» — після będę ставимо лише недоконаний вид (będę robić)."}, "exercises": [{"type": "choice", "q": "Як правильно сказати «Завтра я (жінка) зможу тобі допомогти»?", "audio": "Jutro będę mogła ci pomóc.", "opts": ["Jutro zmogę ci pomóc.", "Jutro będę móc ci pomóc.", "Jutro będę mogła ci pomóc.", "Jutro mogłam ci pomóc."], "ans": 2, "exp": "У польській немає слова «zmogę», і не кажуть «będę móc». Завжди використовуй «będę mógł» (чол.) або «będę mogła» (жін.)."}, {"type": "fill", "q": "Обери доконаний вид для завершеної дії («я куплю»):", "sentence": "Po pracy ___ świeży chleb i mleko.", "hint": "kupić (доконаний вид)", "opts": ["będę kupić", "kupię", "kupuję", "będę kupię"], "ans": 1, "audio": "Po pracy kupię świeży chleb i mleko.", "exp": "Дієслово kupować має доконану пару kupić. Проста майбутня форма: kupię (куплю). «Będę kupić» — граматична помилка!"}, {"type": "listen", "q": "Послухай і обери значення:", "audio": "W przyszłym tygodniu będziemy pracować z domu.", "opts": ["Минулого тижня ми працювали з дому.", "Сьогодні ми працюємо в офісі.", "Наступного тижня ми закінчимо роботу вдома.", "Наступного тижня ми будемо працювати з дому."], "ans": 3, "exp": "«W przyszłym tygodniu» — наступного тижня, «będziemy pracować» — будемо працювати (тривалий процес, недоконаний вид)."}, {"type": "choice", "q": "Обери правильну видову пару для «брати → взяти»:", "audio": "brać, wziąć", "opts": ["brać → wziąć", "brać → zabrać się", "brać → wezmęć", "bierać → wziąć"], "ans": 0, "exp": "Пара недоконаного і доконаного виду: brać → wziąć (зверни увагу на написання «wziąć», а в майбутньому: wezmę, weźmiesz)."}, {"type": "fill", "q": "Доповни речення правильною формою (доконаний вид від pisać → napisać):", "sentence": "Wieczorem ___ do ciebie wiadomość.", "hint": "напишу (napisać)", "opts": ["piszę", "będę napisać", "napisałem", "napiszę"], "ans": 3, "audio": "Wieczorem napiszę do ciebie wiadomość.", "exp": "«Napiszę» — майбутній час доконаного виду (напишу). «Piszę» означає «пишу зараз», а «będę napisać» неможливо."}, {"type": "build", "q": "Збери речення польською:", "ua": "Увечері я зроблю вечерю і піду на прогулянку.", "tokens": ["Wieczorem", "zrobię", "kolację", "i", "pójdę", "na", "spacer"], "extra": ["będę", "robię", "idę"], "audio": "Wieczorem zrobię kolację i pójdę na spacer.", "exp": "Обидві дії мають результат і чітку послідовність, тому вживаємо доконаний вид: zrobię (зроблю) і pójdę (піду)."}, {"type": "type", "q": "Напиши польською (говорить чоловік):", "ua": "Я зможу", "hint": "B • • ę  m • • ł", "answer": "Będę mógł", "accept": ["Będę mógł", "będę mógł", "Ja będę mógł", "ja będę mógł"], "audio": "Będę mógł.", "exp": "Для чоловіка «я зможу» — będę mógł (для жінки — będę mogła). Це ключова конструкція рівня A2!"}]}, {"id": "a2_4", "num": 14, "title": "Кому? Давальний відмінок", "desc": "dziękuję panu/pani, podoba mi się, brakuje mi", "icon": "🎁", "guide": {"summary": "Давальний відмінок (Celownik) відповідає на питання «кому? чому?» (komu? czemu?). Він незамінний у ввічливих звертаннях, вираженні симпатії, відчуттів та нестачі чогось.", "points": [{"pl": "Чоловічий рід: -owi, короткі слова — -u (panu, bratu, psu)", "ua": "szef → szefowi, student → studentowi, але pan → panu, brat → bratu, kolega → koledze (g→dz)"}, {"pl": "Жіночий рід: -e (як у місцевому) або -i/-y", "ua": "mama → mamie, koleżanka → koleżance (k→c), praca → pracy, pani → pani"}, {"pl": "Короткі займенники: mi, ci, mu, jej, nam, wam, im", "ua": "мені, тобі, йому, їй, нам, вам, їм (не ставляться на самому початку речення!)"}, {"pl": "Щоденні фрази з давальним", "ua": "podoba mi się (мені подобається), brakuje mi czasu (мені бракує часу), jest mi zimno (мені холодно)"}], "trap": "Увага на короткі займенники mi, ci, mu! Польською НЕ кажуть «Mi się podoba» на початку речення — правильно «Podoba mi się» або «Mnie się podoba». Також чоловічі іменники на -a відмінюються як жіночі: kolega → koledze (а НЕ «kolegowi»!)."}, "exercises": [{"type": "choice", "q": "Як ввічливо сказати чоловікові «Дуже дякую Вам за допомогу»?", "audio": "Bardzo panu dziękuję za pomoc.", "opts": ["Bardzo pana dziękuję za pomoc.", "Bardzo panowi dziękuję za pomoc.", "Bardzo panu dziękuję za pomoc.", "Bardzo panem dziękuję za pomoc."], "ans": 2, "exp": "Слово «pan» у давальному відмінку має коротке закінчення -u: dziękuję panu (жінці: dziękuję pani)."}, {"type": "fill", "q": "Доповни речення формою слова «kolega» (кому?):", "sentence": "Zawsze chętnie pomagam ___ w pracy.", "hint": "kolega (g → dz + -e)", "opts": ["koledze", "kolegowi", "kolegu", "kolegę"], "ans": 0, "audio": "Zawsze chętnie pomagam koledze w pracy.", "exp": "Іменники чоловічого роду на -a відмінюються в однині за жіночим зразком із чергуванням g → dz: kolega → koledze."}, {"type": "listen", "q": "Послухай і обери значення:", "audio": "Bardzo podoba mi się to nowe mieszkanie.", "opts": ["Я шукаю нову квартиру.", "Мені дуже подобається ця нова квартира.", "Йому дуже подобається цей новий будинок.", "Нам бракує місця в новій квартирі."], "ans": 1, "exp": "«Podoba mi się» — мені подобається. Займенник «mi» стоїть у середині фрази, а не на початку."}, {"type": "fill", "q": "Доповни речення правильною формою (szef → ?):", "sentence": "Muszę wysłać ten raport ___ jeszcze dzisiaj.", "hint": "шефові (szef)", "opts": ["szefu", "szefie", "szefa", "szefowi"], "ans": 3, "audio": "Muszę wysłać ten raport szefowi jeszcze dzisiaj.", "exp": "Більшість іменників чоловічого роду в давальному відмінку мають закінчення -owi: szef → szefowi."}, {"type": "choice", "q": "Як сказати «Мені сьогодні дуже холодно і бракує сну»?", "audio": "Jest mi dziś bardzo zimno i brakuje mi snu.", "opts": ["Jest mnie dziś zimno i brakuje mi sen.", "Mi jest dziś bardzo zimno i brakuje sen.", "Jest mi dziś bardzo zimno i brakuje mi snu.", "Jestem dziś zimno i nie mam snu."], "ans": 2, "exp": "«Jest mi zimno» (мені холодно) + «brakuje mi + родовий відмінок» (brakuje mi snu / czasu)."}, {"type": "build", "q": "Збери речення польською:", "ua": "У неділю я куплю квіти мамі та братові.", "tokens": ["W", "niedzielę", "kupię", "kwiaty", "mamie", "i", "bratu"], "extra": ["mamy", "bratowi", "kwiatów"], "audio": "W niedzielę kupię kwiaty mamie i bratu.", "exp": "Mama → mamie (жіночий рід на -ie), а brat належить до коротких слів чоловічого роду з закінченням -u: bratu (а НЕ «bratowi»)."}, {"type": "type", "q": "Напиши польською:", "ua": "Мені бракує часу", "hint": "B • • • • • e  m •  c • • • u", "answer": "Brakuje mi czasu", "accept": ["Brakuje mi czasu", "brakuje mi czasu"], "audio": "Brakuje mi czasu.", "exp": "Після «brakuje» особа стоїть у давальному (mi), а предмет нестачі — у родовому відмінку (czasu)."}]}, {"id": "a2_5", "num": 15, "title": "Порівняння і наказовий спосіб", "desc": "lepszy/najlepszy, droższy; otwórz, powiedz, zrób", "icon": "⚖️", "guide": {"summary": "Щоб порівнювати речі, у польській додають -szy/-iejszy та префікс naj- для найвищого ступеня (плюс кілька важливих винятків). Наказовий спосіб часто утворюється скороченням основи теперішнього часу, а для ввічливого прохання вживають proszę + інфінітив.", "points": [{"pl": "Винятки порівняння: dobry → lepszy → najlepszy", "ua": "zły → gorszy, duży → większy, mały → mniejszy, drogi → droższy (g→ż)"}, {"pl": "Прислівники: dobrze → lepiej, tanio → taniej", "ua": "szybko → szybciej, źle → gorzej, dużo → więcej"}, {"pl": "Порівняння «ніж»: niż + називний або od + родовий", "ua": "Ten telefon jest lepszy niż tamten / lepszy od tamtego."}, {"pl": "Наказовий спосіб (ти): otwórz, zamknij, zrób, powiedz, chodź", "ua": "Не хвилюйся — nie martw się! Ввічливе прохання: proszę poczekać (будь ласка, зачекайте)."}], "trap": "Не кажи «bardziej dobry» чи «bardziej duży» — тільки lepszy, większy! У наказовому способі часто з’являється ó (robić → zrób, otworzyć → otwórz), а ввічливе «прошу зачекати» — завжди «proszę poczekać» (інфінітив), а не «proszę poczekaj»."}, "exercises": [{"type": "choice", "q": "Як правильно сказати «Це найкраща кав’ярня в місті»?", "audio": "To jest najlepsza kawiarnia w mieście.", "opts": ["To jest najdobra kawiarnia w mieście.", "To jest najlepsza kawiarnia w mieście.", "To jest bardziej lepsza kawiarnia w mieście.", "To jest najlepiej kawiarnia w mieście."], "ans": 1, "exp": "Ступені порівняння від dobry: dobry → lepszy → najlepszy (у жін. роді — najlepsza). Форми «najdobra» не існує."}, {"type": "fill", "q": "Доповни речення вищим ступенем від «drogi» (дорогий):", "sentence": "Ten bilet na pociąg jest ___ niż wczoraj.", "hint": "дорожчий (drogi)", "opts": ["drogszy", "drogiejszy", "droższy", "najdroższy"], "ans": 2, "audio": "Ten bilet na pociąg jest droższy niż wczoraj.", "exp": "У слові drogi при утворенні вищого ступеня відбувається чергування g → ż: drogi → droższy (найвищий: najdroższy)."}, {"type": "listen", "q": "Послухай і обери значення:", "audio": "Nie martw się, jutro wszystko będzie lepiej.", "opts": ["Не хвилюйся, завтра все буде краще.", "Не забудь, завтра буде гірше.", "Зачекай хвилинку, я зараз прийду.", "Не поспішай, у нас є багато часу."], "ans": 0, "exp": "«Nie martw się» — не хвилюйся (наказовий спосіб від martwić się), а «lepiej» — вищий ступінь від dobrze (краще)."}, {"type": "choice", "q": "Як попросити друга на «ти»: «Відчини вікно і зачини двері»?", "audio": "Otwórz okno i zamknij drzwi.", "opts": ["Otworzyj okno i zamknij drzwi.", "Otwórz okno i zamknąć drzwi.", "Otwierać okno i zamykać drzwi.", "Otwórz okno i zamknij drzwi."], "ans": 3, "exp": "Наказовий спосіб доконаного виду: otworzyć → otwórz (o → ó!), zamknąć → zamknij."}, {"type": "fill", "q": "Обери правильний прислівник у вищому ступені (tanio → ?):", "sentence": "W tym sklepie można kupić owoce dużo ___.", "hint": "дешевше (tanio)", "opts": ["tanszej", "taniej", "tańszy", "najtaniej"], "ans": 1, "audio": "W tym sklepie można kupić owoce dużo taniej.", "exp": "Прислівник tanio утворює вищий ступінь із закінченням -ej: taniej (дешевше). «Tańszy» — це прикметник (дешевший)."}, {"type": "build", "q": "Збери речення польською:", "ua": "Зроби каву і скажи мені правду.", "tokens": ["Zrób", "kawę", "i", "powiedz", "mi", "prawdę"], "extra": ["zrob", "powiedź", "robić"], "audio": "Zrób kawę i powiedz mi prawdę.", "exp": "Наказовий спосіб: zrobić → zrób (o → ó), powiedzieć → powiedz. З «powiedz» вживаємо давальний відмінок — mi."}, {"type": "type", "q": "Напиши ввічливе прохання польською:", "ua": "Будь ласка, зачекайте", "hint": "P • • • • ę  p • • • • • • ć", "answer": "Proszę poczekać", "accept": ["Proszę poczekać", "proszę poczekać"], "audio": "Proszę poczekać.", "exp": "Для ввічливого прохання до незнайомця або на «Ви» використовуємо «proszę» + інфінітив: proszę poczekać."}]}]}, {"level": "B1", "title": "B1 · Впевнена польська", "subtitle": "Oni vs One, умовний спосіб, префікси руху, керування й пасив", "color": "#A855F7", "lessons": [{"id": "b1_1", "num": 16, "title": "Oni vs One (Чоловічоособовий рід)", "desc": "ci dobrzy studenci czytali vs te dobre studentki czytały", "icon": "👥", "guide": {"summary": "У польській мові множина має два роди: чоловічоособовий (rodzaj męskoosobowy — група, де є хоча б один чоловік) і нечоловічоособовий (rodzaj niemęskoosobowy — лише жінки, діти, тварини й предмети). Від роду залежать займенники (oni/one, ci/te), прикметники (dobrzy/dobre), дієслова в минулому часі (-li/-ły) та числівники.", "points": [{"pl": "oni · ci · dobrzy studenci · czytali", "ua": "чоловічоособовий: є хоча б 1 чоловік (навіть 1 чоловік і 9 жінок!)"}, {"pl": "one · te · dobre studentki / książki · czytały / leżały", "ua": "нечоловічоособовий: тільки жінки, діти, тварини або речі"}, {"pl": "dwaj bracia / dwóch braci · ilu studentów?", "ua": "числівники для чоловіків: dwaj/trzej/czterej або dwóch + Родовий відмінок + дієслово в одн. сер. роду"}, {"pl": "dwie siostry / dwa koty · ile książek?", "ua": "числівники для жінок, тварин і речей: dwie/dwa, ile"}], "trap": "В українській ми кажемо «вони читали» про всіх — і про хлопців, і про дівчат, і про дітей. У польській про жінок чи дітей обов'язково казати «one czytały» (те саме з дітьми: «te małe dzieci bawiły się», НЕ «bawili się»!), а якщо в компанії жінок є хоч один чоловік — уже «oni czytali»."}, "exercises": [{"type": "choice", "q": "У кімнаті 5 жінок і 1 чоловік. Який займенник і дієслово правильні?", "audio": "Oni rozmawiali bardzo głośno.", "opts": ["One rozmawiały", "Oni rozmawiały", "Oni rozmawiali", "One rozmawiali"], "ans": 2, "exp": "Якщо в групі є хоча б один чоловік, вживаємо чоловічоособовий рід: «oni» + закінчення «-li» (Oni rozmawiali)."}, {"type": "fill", "q": "Обери правильну форму для речення про дітей:", "sentence": "Małe dzieci ___ się w parku przez całe popołudnie.", "hint": "діти → нечоловічоособовий рід", "opts": ["bawili", "bawiły", "bawił", "bawiła"], "ans": 1, "audio": "Małe dzieci bawiły się w parku przez całe popołudnie.", "exp": "Слово «dzieci» (діти) у польській завжди належить до нечоловічоособового роду (one), тому дієслово має закінчення «-ły»: dzieci bawiły się."}, {"type": "listen", "q": "Послухай і обери значення:", "audio": "Ci nowi pracownicy przyszli dzisiaj wcześniej.", "opts": ["Ці нові працівниці прийшли сьогодні раніше.", "Ті старі працівники пішли сьогодні раніше.", "Ці нові працівники прийдуть завтра раніше.", "Ці нові працівники прийшли сьогодні раніше."], "ans": 3, "exp": "«Ci nowi pracownicy przyszli» — чоловічоособовий рід (ci, nowi, -li): «Ці нові працівники прийшли сьогодні раніше»."}, {"type": "build", "q": "Збери речення польською:", "ua": "Ці розумні студенти склали складний іспит.", "tokens": ["Ci", "mądrzy", "studenci", "zdali", "trudny", "egzamin"], "extra": ["Te", "mądre", "zdały"], "audio": "Ci mądrzy studenci zdali trudny egzamin.", "exp": "Чоловічоособовий рід узгоджує все речення: ci (не te), mądrzy (чергування r → rz), studenci (t → ci), zdali (не zdały)."}, {"type": "fill", "q": "Заповни пропуск правильним питальним словом:", "sentence": "___ lekarzy pracuje w tym szpitalu?", "hint": "скільки (про чоловіків / змішану групу)", "opts": ["Ilu", "Ile", "Którzy", "Jacy"], "ans": 0, "audio": "Ilu lekarzy pracuje w tym szpitalu?", "exp": "Для чоловічоособових іменників замість «ile» використовуємо «ilu» + Родовий відмінок множини (Ilu lekarzy pracuje...?). Дієслово стоїть у 3-й особі однини."}, {"type": "choice", "q": "Яке речення граматично правильне (ідеться лише про жінок)?", "audio": "Te młode lekarki napisały ważny artykuł.", "opts": ["Ci młodzi lekarki napisali ważny artykuł.", "Te młodzi lekarki napisały ważny artykuł.", "Te młode lekarki napisali ważny artykuł.", "Te młode lekarki napisały ważny artykuł."], "ans": 3, "exp": "Група лише з жінок — нечоловічоособовий рід: «te» + «młode» + «lekarki» + «napisały»."}, {"type": "type", "q": "Напиши польською:", "ua": "Ці добрі студенти", "hint": "c •  d • • • • y  s • • • • • • i", "answer": "ci dobrzy studenci", "accept": ["ci dobrzy studenci", "Ci dobrzy studenci"], "audio": "Ci dobrzy studenci", "exp": "У чоловічоособовому роді: ten → ci, dobry → dobrzy (r → rz), student → studenci (t → ci)."}]}, {"id": "b1_2", "num": 17, "title": "Умовний спосіб (Tryb przypuszczający)", "desc": "chciałbym, gdyby, czy mógłby Pan, żebyś", "icon": "💭", "guide": {"summary": "Умовний спосіб (tryb przypuszczający) виражає бажання, ввічливі прохання та гіпотетичні ситуації. Він утворюється від форми минулого часу 3-ї особи + рухомі частки -bym, -byś, -by, -byśmy, -byście, які в реченнях із «gdyby» та «żeby» переносяться прямо до сполучника.", "points": [{"pl": "chciałbym / chciałabym · moglibyśmy", "ua": "я хотів би / я хотіла б · ми могли б (пишеться РАЗОМ!)"}, {"pl": "Czy mógłby Pan / mogłaby Pani pomóc?", "ua": "Чи не могли б Ви допомогти? (ввічливе прохання рівня B1)"}, {"pl": "Gdybym miał czas, pojechałbym nad morze.", "ua": "Якби я мав час, я поїхав би на море (-m переходить до gdyby!)"}, {"pl": "Chcę, żebyś przyszedł na spotkanie.", "ua": "Я хочу, щоб ти прийшов на зустріч (-ś приєднується до żeby!)"}, {"pl": "Na twoim miejscu kupiłbym ten bilet.", "ua": "На твоєму місці я купив би цей квиток (порада)"}], "trap": "Українці часто пишуть «chciał bym» окремо (за аналогією з «хотів би») або кажуть «gdyby ja miał» замість «gdybym miał». У польській -bym/-byś/-byśmy з дієсловом і сполучниками «gdyby», «żeby» завжди пишуться разом, а особове закінчення переноситься на сполучник: «żebyś wiedział» (а не «żeby ty wiedział»!)."}, "exercises": [{"type": "choice", "q": "Як чоловік ввічливо скаже офіціанту «Я хотів би замовити каву»?", "audio": "Chciałbym zamówić kawę.", "opts": ["Chciał bym zamówić kawę.", "Chciałbym zamówić kawę.", "Chciałabym zamówić kawę.", "Chcę by zamówić kawę."], "ans": 1, "exp": "Частка «-bym» завжди пишеться разом із дієсловом минулого часу: «Chciałbym» (чоловік) / «Chciałabym» (жінка)."}, {"type": "fill", "q": "Доповни ввічливе прохання до жінки:", "sentence": "Przepraszam, czy ___ Pani powtórzyć to pytanie?", "hint": "чи не могли б Ви (до жінки)", "opts": ["mogłaby", "mógłby", "mogłabyś", "mogliby"], "ans": 0, "audio": "Przepraszam, czy mogłaby Pani powtórzyć to pytanie?", "exp": "Звертання на «Pan/Pani» вимагає 3-ї особи однини: «Czy mógłby Pan...» (до чоловіка) і «Czy mogłaby Pani...» (до жінки)."}, {"type": "fill", "q": "Перенеси особове закінчення на сполучник «gdyby»:", "sentence": "___ więcej pieniędzy, kupiłabym nowe mieszkanie.", "hint": "якби я мала", "opts": ["Gdyby miałam", "Gdybyś miała", "Gdybym miała", "Gdybyśmy miała"], "ans": 2, "audio": "Gdybym miała więcej pieniędzy, kupiłabym nowe mieszkanie.", "exp": "В умовному реченні закінчення 1-ї особи однини «-m» приєднується до «gdyby» → «Gdybym miała» (без зайвого «-m» на дієслові)."}, {"type": "listen", "q": "Послухай і обери значення:", "audio": "Chcemy, żebyście zostali z nami na kolację.", "opts": ["Ми хочемо, щоб ви залишилися з нами на вечерю.", "Вони хочуть, щоб ми залишилися з ними на вечерю.", "Ми хотіли, щоб ти залишився з нами на вечерю.", "Ми хочемо, щоб ви приготували з нами вечерю."], "ans": 0, "exp": "«Chcemy, żebyście zostali» — закінчення «-ście» приєднане до «żeby» вказує на 2-гу особу множини («щоб ви залишилися»)."}, {"type": "build", "q": "Збери речення польською:", "ua": "Якби ти мав час, ми пішли б у кіно.", "tokens": ["Gdybyś", "miał", "czas,", "poszlibyśmy", "do", "kina"], "extra": ["Gdyby", "poszliśmy", "miałeś"], "audio": "Gdybyś miał czas, poszlibyśmy do kina.", "exp": "«Gdybyś miał» (2-га ос. одн. -ś на gdyby) + «poszlibyśmy» (1-ша ос. мн. умовного способу від pójść)."}, {"type": "choice", "q": "Як правильно сказати «Я прошу, щоб ти мені зателефонував»?", "audio": "Proszę, żebyś do mnie zadzwonił.", "opts": ["Proszę, żeby ty do mnie zadzwonił.", "Proszę, żebym do mnie zadzwonił.", "Proszę, żeby do mnie zadzwoniłeś.", "Proszę, żebyś do mnie zadzwonił."], "ans": 3, "exp": "Сполучник «żeby» приймає особове закінчення «-ś» (2-га особа однини): «żebyś zadzwonił»."}, {"type": "type", "q": "Напиши польською:", "ua": "Я хотіла б (від жінки, 1 слово)", "hint": "c • • • • • • • • m", "answer": "chciałabym", "accept": ["chciałabym", "Chciałabym"], "audio": "Chciałabym", "exp": "Жіноча форма умовного способу від «chcieć» у 1-й особі однини: «chciała» + «-bym» = «chciałabym» (разом!)."}]}, {"id": "b1_3", "num": 18, "title": "Дієслова руху з префіксами", "desc": "wejść/wyjść, przyjść/odejść, przejść/dojść, podjechać", "icon": "🧭", "guide": {"summary": "Префікси радикально змінюють напрямок руху дієслів iść (пішки) та jechać (транспортом), утворюючи доконані форми на -jść (wejść, wyjść, przyjść, przejść, dojść) і -jechać (wjechać, wyjechać, przyjechać). Кожен префікс тісно пов'язаний зі своїм прийменником.", "points": [{"pl": "wejść do / wyjść z", "ua": "увійти в / вийти з (wejść do pokoju, wyjść z domu)"}, {"pl": "przyjść / przyjechać z ... do ...", "ua": "прийти / приїхати з ... до ... (прибуття до пункту)"}, {"pl": "przejść przez / dojść do", "ua": "перейти через (вулицю) / дійти до (станції, мети)"}, {"pl": "wyjechać za granicę / podjechać pod dom", "ua": "виїхати за кордон / під'їхати під будинок"}, {"pl": "zdążyć na pociąg ≠ spóźnić się na pociąg", "ua": "встигнути на потяг ≠ спізнитися на потяг"}], "trap": "Не плутай префікси «przy-» (прийти/приїхати) і «prze-» (перейти/переїхати)! «Przyszedł» = прийшов, а «Przeszedł» = перейшов (вулицю, міст). Також після «wyjść/wyjechać» зі значенням «звідки» завжди ставимо прийменник «z» + Родовий відмінок: «wyjść z domu»."}, "exercises": [{"type": "choice", "q": "Як сказати польською «перейти через вулицю»?", "audio": "Przejść przez ulicę.", "opts": ["przejść przez ulicę", "przyjść przez ulicę", "wejść przez ulicę", "dojść przez ulicę"], "ans": 0, "exp": "Префікс «prze-» означає рух «через / крізь» і поєднується з прийменником «przez»: «przejść przez ulicę»."}, {"type": "fill", "q": "Обери правильне дієслово руху:", "sentence": "Musimy ___ z domu o siódmej, żeby zdążyć na pociąg.", "hint": "вийти (пішки)", "opts": ["wejść", "dojść", "wyjść", "przejść"], "ans": 2, "audio": "Musimy wyjść z domu o siódmej, żeby zdążyć na pociąg.", "exp": "«Wyjść z domu» — вийти з дому (префікс «wy-» + прийменник «z»). «Zdążyć na pociąg» — встигнути на потяг."}, {"type": "listen", "q": "Послухай і обери значення:", "audio": "Taksówka podjechała prosto pod wejście do hotelu.", "opts": ["Таксі від'їхало прямо від входу в готель.", "Таксі під'їхало прямо під вхід у готель.", "Таксі проїхало повз вхід у готель.", "Таксі в'їхало всередину готелю."], "ans": 1, "exp": "«Podjechać pod...» означає «під'їхати під/до...» (префікс «pod-» передає наближення впритул)."}, {"type": "fill", "q": "Доповни речення правильним дієсловом:", "sentence": "Moi rodzice ___ z Ukrainy dwa lata temu.", "hint": "приїхали (транспортом)", "opts": ["przyszli", "przejechali", "wyjechali", "przyjechali"], "ans": 3, "audio": "Moi rodzice przyjechali z Ukrainy dwa lata temu.", "exp": "«Przyjechali» — приїхали (префікс «przy-» + транспортний рух «jechać»). «Przejechali» означало б «проїхали/переїхали»."}, {"type": "build", "q": "Збери речення польською:", "ua": "Як дійти до залізничного вокзалу?", "tokens": ["Jak", "dojść", "do", "dworca", "kolejowego?"], "extra": ["wejść", "przejść", "od"], "audio": "Jak dojść do dworca kolejowego?", "exp": "«Dojść do» означає «дійти до певної мети». Типова фраза для орієнтування в місті на іспиті B1!"}, {"type": "choice", "q": "Що означає речення «Przepraszam, że się spóźniłem, autobus odjechał bez mnie»?", "audio": "Przepraszam, że się spóźniłem, autobus odjechał bez mnie.", "opts": ["Вибач, що я встиг, автобус під'їхав до мене.", "Вибач, що я спізнився, автобус від'їхав без мене.", "Вибач, що я вийшов, автобус приїхав без мене.", "Вибач, що я спізнився, автобус заїхав за мною."], "ans": 1, "exp": "«Spóźnić się» — спізнитися, «odjechać» — від'їхати (префікс «od-» означає віддалення)."}, {"type": "type", "q": "Напиши польською:", "ua": "увійти до кімнати", "hint": "w • • • ć  d •  p • • • • u", "answer": "wejść do pokoju", "accept": ["wejść do pokoju", "Wejść do pokoju"], "audio": "Wejść do pokoju", "exp": "«Wejść» (з вставним «e» для зручності вимови) завжди поєднується з «do» + Родовий відмінок: «wejść do pokoju»."}]}, {"id": "b1_4", "num": 19, "title": "Керування дієслів (пастки B1)", "desc": "zapomnieć o czymś, szukać czegoś, czekać na, zależeć na", "icon": "🎯", "guide": {"summary": "Керування дієслів (rekcja czasowników) — головна причина помилок українців на іспиті B1, бо польські дієслова часто вимагають інших прийменників і відмінків, ніж українські. Їх найкраще запам'ятовувати одразу готовими зв'язками.", "points": [{"pl": "zapomnieć O kimś/czymś (Miejscownik)", "ua": "забути про щось / забути щось (НЕ «zapomnieć to»!)"}, {"pl": "szukać / używać / potrzebować + Dopełniacz", "ua": "шукати / використовувати / потребувати чогось (szukam mieszkania, używam słownika)"}, {"pl": "czekać NA · pytać O · dziękować ZA", "ua": "чекати на когось/щось · питати про щось · дякувати за щось"}, {"pl": "cieszyć się Z czegoś · zależeć NA czymś", "ua": "радіти чомусь (досл. «з чогось») · бути важливим для когось (zależy mi na pracy)"}, {"pl": "interesować się / zajmować się + Narzędnik", "ua": "цікавитися / займатися чимось (interesuję się historią)"}], "trap": "Найчастіші кальки з української: «zapomniałem klucze» (правильно: «zapomniałem O kluczach» або «zapomniałem kluczy»), «używam telefon» (правильно: «używam telefonu» — Родовий відмінок!), «czekam ciebie» (правильно: «czekam NA ciebie»), «cieszę się sukcesowi» (правильно: «cieszę się Z sukcesu»)."}, "exercises": [{"type": "fill", "q": "Обери правильний прийменник і форму:", "sentence": "Przepraszam, zupełnie zapomniałem ___.", "hint": "про нашу зустріч", "opts": ["nasze spotkanie", "za nasze spotkanie", "na nasze spotkanie", "o naszym spotkaniu"], "ans": 3, "audio": "Przepraszam, zupełnie zapomniałem o naszym spotkaniu.", "exp": "«Zapomnieć» у значенні «забути про щось» вимагає прийменника «o» + Місцевий відмінок: «zapomnieć o naszym spotkaniu»."}, {"type": "choice", "q": "Як правильно сказати «Я шукаю нову роботу і користуюся словником»?", "audio": "Szukam nowej pracy i używam słownika.", "opts": ["Szukam nową pracę i używam słownik.", "Szukam nowej pracy i używam słownik.", "Szukam nowej pracy i używam słownika.", "Szukam o nową pracę i używam słownikiem."], "ans": 2, "exp": "І «szukać», і «używać» у польській вимагають Родового відмінка (Dopełniacz): «szukam (czego?) nowej pracy», «używam (czego?) słownika»."}, {"type": "fill", "q": "Доповни фразу правильним прийменником:", "sentence": "Bardzo mi zależy ___ tej pracy.", "hint": "для мене дуже важлива ця робота", "opts": ["o", "na", "od", "z"], "ans": 1, "audio": "Bardzo mi zależy na tej pracy.", "exp": "«Zależeć (komuś) na czymś» — бути важливим для когось. Не плутай із «zależeć od czegoś» (залежати від чогось: To zależy od pogody)."}, {"type": "listen", "q": "Послухай і обери значення:", "audio": "Cieszę się z twojego sukcesu i dziękuję za zaproszenie.", "opts": ["Я радію твоєму успіху і дякую за запрошення.", "Я хвилююся через твій успіх і прошу про запрошення.", "Я пишаюся твоїм успіхом і чекаю на запрошення.", "Я радію твоєму успіху і питаю про запрошення."], "ans": 0, "exp": "«Cieszyć się z czegoś» = радіти чомусь (завжди з прийменником «z»!), а «dziękować za coś» = дякувати за щось."}, {"type": "build", "q": "Збери речення польською:", "ua": "Я чекаю на тебе перед входом.", "tokens": ["Czekam", "na", "ciebie", "przed", "wejściem"], "extra": ["za", "tobą", "o"], "audio": "Czekam na ciebie przed wejściem.", "exp": "У польській дієслово «czekać» завжди вимагає прийменника «na» + Знахідний відмінок: «czekać na ciebie», «czekać na autobus»."}, {"type": "choice", "q": "Обери правильне закінчення речення: «Od dawna interesuję się...»", "audio": "Od dawna interesuję się współczesną literaturą.", "opts": ["współczesnej literatury", "współczesną literaturą", "o współczesnej literaturze", "współczesną literaturę"], "ans": 1, "exp": "«Interesować się» (як і в українській «цікавитися ким/чим») керує Орудним відмінком (Narzędnik): «współczesną literaturą»."}, {"type": "type", "q": "Напиши польською:", "ua": "питаю про дорогу", "hint": "p • • • m  o  d • • • ę", "answer": "pytam o drogę", "accept": ["pytam o drogę", "Pytam o drogę"], "audio": "Pytam o drogę", "exp": "«Pytać o kogoś / o coś» (Знахідний відмінок): завжди з прийменником «o», наприклад «pytam o drogę», «pytam o cenę»."}]}, {"id": "b1_5", "num": 20, "title": "Складні речення і пасивний стан", "desc": "ponieważ, chociaż, mimo że, zanim; został podpisany", "icon": "🔗", "guide": {"summary": "На рівні B1 важливо будувати зв'язні складні речення за допомогою сполучників причини, допусту й часу, а також упевнено використовувати пасивний стан (strona bierna). Пасив утворюється з допоміжного дієслова być (стан або недоконана дія) чи zostać (завершена дія) + пасивного дієприкметника.", "points": [{"pl": "ponieważ / dlatego że (бо, оскільки)", "ua": "причина: Zostałem w domu, ponieważ byłem chory."}, {"pl": "chociaż / mimo że (хоча, попри те що)", "ua": "протиставлення: Poszliśmy na spacer, mimo że padał deszcz."}, {"pl": "zanim (перш ніж) · dopóki (поки) · podczas gdy (тоді як)", "ua": "часові зв'язки: Zanim wyjdziesz, zamknij okno."}, {"pl": "być + imiesłów (стан / процес)", "ua": "Sklep jest otwarty. Obiad jest gotowany."}, {"pl": "zostać + imiesłów (доконаний результат)", "ua": "Umowa została podpisana. Wniosek będzie rozpatrzony / zostanie rozpatrzony."}], "trap": "У пасивному стані українці часто плутають «był» і «został». Для одноразової завершеної дії в минулому чи майбутньому вживай «zostać» (Umowa została podpisana — Договір було підписано), а «być» — для опису стану (Sklep jest otwarty). І не забувай про кому перед «ponieważ», «chociaż», «mimo że»!"}, "exercises": [{"type": "fill", "q": "Обери правильний сполучник протиставлення:", "sentence": "Poszliśmy w góry, ___ prognoza pogody była słaba.", "hint": "хоча / попри те що", "opts": ["ponieważ", "zanim", "mimo że", "skoro"], "ans": 2, "audio": "Poszliśmy w góry, mimo że prognoza pogody była słaba.", "exp": "«Mimo że» (як і «chociaż») виражає допуст/протиставлення: «попри те що прогноз був поганий»."}, {"type": "choice", "q": "Як правильно сказати «Договір було підписано вчора» (завершена дія)?", "audio": "Umowa została podpisana wczoraj.", "opts": ["Umowa została podpisana wczoraj.", "Umowa jest podpisana wczoraj.", "Umowa został podpisany wczoraj.", "Umowa została podpisany wczoraj."], "ans": 0, "exp": "Слово «umowa» жіночого роду, а дія завершена в минулому → «została podpisana» (усе узгоджується в жіночому роді)."}, {"type": "fill", "q": "Обери правильний часовий сполучник:", "sentence": "___ podpiszesz dokument, przeczytaj go uważnie.", "hint": "перш ніж", "opts": ["Ponieważ", "Chociaż", "Skoro", "Zanim"], "ans": 3, "audio": "Zanim podpiszesz dokument, przeczytaj go uważnie.", "exp": "«Zanim» означає «перш ніж / до того як» і зазвичай поєднується з дієсловом доконаного виду («Zanim podpiszesz...»)."}, {"type": "listen", "q": "Послухай і обери значення:", "audio": "Twój wniosek będzie rozpatrzony w ciągu dwóch tygodni.", "opts": ["Твою заяву вже розглянули два тижні тому.", "Твою заяву розглянуть протягом двох тижнів.", "Твою заяву відхилили протягом двох тижнів.", "Твоя заява має бути написана за два тижні."], "ans": 1, "exp": "«Wniosek będzie rozpatrzony» (також «zostanie rozpatrzony») — майбутній пасивний стан: «заяву розглянуть». «W ciągu dwóch tygodni» = протягом двох тижнів."}, {"type": "build", "q": "Збери речення польською:", "ua": "Ми залишилися вдома, оскільки йшов сильний дощ.", "tokens": ["Zostaliśmy", "w", "domu,", "ponieważ", "padał", "silny", "deszcz"], "extra": ["chociaż", "zanim", "dopóki"], "audio": "Zostaliśmy w domu, ponieważ padał silny deszcz.", "exp": "«Ponieważ» (оскільки, тому що) вводить підрядне речення причини. Перед ним у польській завжди ставиться кома."}, {"type": "choice", "q": "Який сполучник найкраще підходить: «Poczekam tutaj, ___ nie wrócisz» (Почекаю тут, поки ти не повернешся)?", "audio": "Poczekam tutaj, dopóki nie wrócisz.", "opts": ["ponieważ", "chociaż", "podczas gdy", "dopóki"], "ans": 3, "exp": "«Dopóki... nie» означає «поки не...» (межа часу). А «podczas gdy» перекладається як «тоді як / у той час як»."}, {"type": "type", "q": "Напиши польською:", "ua": "Магазин відчинений", "hint": "s • • • p  j • • t  o • • • • • y", "answer": "sklep jest otwarty", "accept": ["sklep jest otwarty", "Sklep jest otwarty"], "audio": "Sklep jest otwarty.", "exp": "Для опису поточного стану в пасиві вживаємо дієслово «być» + пасивний дієприкметник: «Sklep jest otwarty» (а «Sklep został otwarty w maju» — одноразова подія в минулому)."}]}]}, {"level": "B2", "title": "B2 · Вільна польська", "subtitle": "Дієприкметники, офіційний стиль, безособові форми й ідіоми", "color": "#F59E0B", "lessons": [{"id": "b2_1", "num": 21, "title": "Дієприкметники і дієприслівники", "desc": "pracujący, podpisany, idąc, skończywszy", "icon": "📜", "guide": {"summary": "У польській мові дієприкметники (imiesłowy przymiotnikowe) і дієприслівники (imiesłowy przysłówkowe) роблять мовлення стислим і природним на рівні B2. Активні форми на -ący та -ąc творяться лише від недоконаних дієслів, а форма передування на -wszy/-łszy — лише від доконаних.", "points": [{"pl": "kobieta pracująca / student mieszkający (-ący)", "ua": "активний дієприкметник (та, що працює / той, що мешкає) — відмінюється як прикметник"}, {"pl": "dokument podpisany / okno otwarte (-ny, -ty)", "ua": "пасивний дієприкметник (підписаний, відчинене) — узгоджується в роді, числі й відмінку"}, {"pl": "Idąc do pracy, słucham muzyki. (-ąc)", "ua": "дієприслівник одночасності (йдучи на роботу) — обидві дії відбуваються одночасно"}, {"pl": "Skończywszy pracę, poszedłem do domu. (-wszy/-łszy)", "ua": "дієприслівник передування (закінчивши роботу) — перша дія завершилася раніше за другу"}], "trap": "Правило спільного підмета! У реченні з -ąc або -wszy/-łszy обидві дії мусить виконувати та сама особа. Не можна сказати «Idąc do pracy, spadł deszcz» (виходить, ніби дощ ішов на роботу) — правильно: «Gdy szedłem do pracy, spadł deszcz»."}, "exercises": [{"type": "choice", "q": "Що означає фраза «student pracujący zdalnie»?", "audio": "student pracujący zdalnie", "opts": ["студент, який раніше працював дистанційно", "студент, що шукає дистанційну роботу", "студент, який працює дистанційно", "студент, якому доручили дистанційну роботу"], "ans": 2, "exp": "Активний дієприкметник «pracujący» (від недоконаного «pracować») позначає дію, яку виконує сам підмет: «той, який працює». Українською найприродніше перекладати підрядним реченням із «який»."}, {"type": "fill", "q": "Доповни речення правильним пасивним дієприкметником:", "sentence": "Umowa ___ wczoraj przez dyrektora jest już ważna.", "hint": "підписана (ж.р.)", "opts": ["podpisujący", "podpisana", "podpisawszy", "podpisane"], "ans": 1, "audio": "Umowa podpisana wczoraj przez dyrektora jest już ważna.", "exp": "Слово «umowa» (угода) жіночого роду, тому пасивний дієприкметник має форму «podpisana» (підписана). «Podpisujący» — активний (той, хто підписує), а «podpisane» — середнього роду."}, {"type": "fill", "q": "Обери правильний дієприслівник одночасності:", "sentence": "___ ciekawą książkę, zupełnie zapomniałem o czasie.", "hint": "читаючи", "opts": ["Przeczytany", "Czytający", "Przeczytawszy", "Czytając"], "ans": 3, "audio": "Czytając ciekawą książkę, zupełnie zapomniałem o czasie.", "exp": "Дієприслівник «czytając» (читаючи) твориться від 3-ї особи множини теперішнього часу (czytają + c) і позначає дію, що відбувається одночасно з головною."}, {"type": "build", "q": "Збери речення польською:", "ua": "Закінчивши роботу, вона вийшла з офісу.", "tokens": ["Skończywszy", "pracę,", "wyszła", "z", "biura."], "extra": ["kończąc", "skończona", "do"], "audio": "Skończywszy pracę, wyszła z biura.", "exp": "«Skończywszy» — дієприслівник передування від доконаного дієслова «skończyć»: спочатку вона закінчила роботу, а потім вийшла з офісу. Обидві дії виконує один підмет."}, {"type": "listen", "q": "Послухай і обери значення:", "audio": "Idąc do pracy, zawsze kupuję gorącą kawę.", "opts": ["Йдучи на роботу, я завжди купую гарячу каву.", "Прийшовши на роботу, я завжди варю гарячу каву.", "Повертаючись із роботи, я завжди п'ю гарячу каву.", "Працюючи вдома, я завжди купую гарячу каву."], "ans": 0, "exp": "«Idąc do pracy» — «йдучи на роботу» (дієприслівник на -ąc від «iść»). Зверни увагу: тут підмет спільний («я» іду і «я» купую)."}, {"type": "choice", "q": "Яке речення побудоване ГРАМАТИЧНО ПРАВИЛЬНО (без порушення правила спільного підмета)?", "audio": "Wchodząc do pokoju, zauważyłem otwarte okno.", "opts": ["Wchodząc do pokoju, okno było otwarte.", "Wchodząc do pokoju, zauważyłem otwarte okno.", "Idąc do pracy, nagle zaczął padać deszcz.", "Skończywszy obiad, kawa była już gotowa."], "ans": 1, "exp": "Лише у варіанті «Wchodząc do pokoju, zauważyłem otwarte okno» обидві дії виконує один суб'єкт (я заходив і я помітив). В інших реченнях виходить, ніби вікно заходило, дощ ішов на роботу, а кава закінчила обід!"}, {"type": "type", "q": "Напиши польською:", "ua": "відчинене вікно", "hint": "o • • • • • e  o • • o", "answer": "otwarte okno", "accept": ["otwarte okno", "okno otwarte", "Otwarte okno"], "audio": "otwarte okno", "exp": "«Otwarty / otwarta / otwarte» — пасивний дієприкметник від «otworzyć». Із середнім родом «okno» вживаємо закінчення «-e»: «otwarte okno» (або «okno otwarte»)."}]}, {"id": "b2_2", "num": 22, "title": "Офіційний стиль і непряма мова", "desc": "Zwracam się z prośbą, W nawiązaniu do, Powiedział, że...", "icon": "✉️", "guide": {"summary": "У діловому листуванні та зверненнях до установ (urzędów) у Польщі дотримуються чіткого етикету: звертання в кличному відмінку та стандартні ввічливі формули. У непрямій мові важливо правильно обирати сполучники: «że» для тверджень, «czy» для питань і «żeby» для прохань.", "points": [{"pl": "Szanowny Panie Dyrektorze, / Szanowna Pani,", "ua": "офіційне звертання (у кличному відмінку — Wołacz; після коми новий рядок зазвичай починають із малої літери)"}, {"pl": "W nawiązaniu do naszej rozmowy / W załączniku przesyłam...", "ua": "у продовження нашої розмови / у вкладенні надсилаю..."}, {"pl": "Zwracam się z uprzejmą prośbą o... / Z poważaniem,", "ua": "звертаюся з ввічливим проханням про... / з повагою"}, {"pl": "Powiedział, że przyjdzie. / Zapytał, czy mam czas.", "ua": "непряма мова: твердження через «że», питання без питального слова — через «czy»"}, {"pl": "Poprosił, żebym wysłał dokumenty.", "ua": "прохання в непрямій мові: «żeby» + особове закінчення (-m, -ś, -śmy, -ście) + форма минулого часу"}], "trap": "У польській непрямій мові після «poprosić» не вживають інфінітив так, як в українській («попросив надіслати» ≠ «poprosił wysłać»). Правильно: «Poprosił, żebym wysłał» або іменникова конструкція «Poprosił o wysłanie»."}, "exercises": [{"type": "choice", "q": "Якою фразою найкраще розпочати офіційний лист із посиланням на попередню розмову?", "audio": "W nawiązaniu do naszej rozmowy telefonicznej", "opts": ["Cześć, po naszej rozmowie", "Jak gadaliśmy wcześniej", "Z powodu naszej rozmowy", "W nawiązaniu do naszej rozmowy telefonicznej"], "ans": 3, "exp": "«W nawiązaniu do...» — стандартна ділова формула, відповідник українського «У продовження... / Посилаючись на...». Вимагає родового відмінка (Dopełniacz): «rozmowy», «maila», «ogłoszenia»."}, {"type": "fill", "q": "Доповни стандартну формулу заяви чи офіційного прохання:", "sentence": "Zwracam się z uprzejmą prośbą ___ wydanie zaświadczenia.", "hint": "про (прийменник)", "opts": ["o", "na", "do", "za"], "ans": 0, "audio": "Zwracam się z uprzejmą prośbą o wydanie zaświadczenia.", "exp": "У польській мові «prośba» (і дієслово «prosić») завжди поєднується з прийменником «o» + знахідний відмінок (Biernik): «prośba o wydanie zaświadczenia» — прохання про видачу довідки."}, {"type": "fill", "q": "Передай прохання в непрямій мові (керівник попросив мене надіслати резюме):", "sentence": "Kierownik poprosił, ___ wysłał CV jeszcze dzisiaj.", "hint": "щоб я (1-ша ос.)", "opts": ["że", "czy", "żebym", "żebyś"], "ans": 2, "audio": "Kierownik poprosił, żebym wysłał CV jeszcze dzisiaj.", "exp": "Для передачі прохання до мене («щоб я...») до «żeby» приєднується особове закінчення «-m»: «żebym wysłał» (чол.) або «żebym wysłała» (жін.). «Żebyś» означало б «щоб ти»."}, {"type": "build", "q": "Збери речення польською:", "ua": "У вкладенні надсилаю підписаний договір.", "tokens": ["W", "załączniku", "przesyłam", "podpisaną", "umowę."], "extra": ["załącznik", "wysyłać", "umowa"], "audio": "W załączniku przesyłam podpisaną umowę.", "exp": "«W załączniku przesyłam...» — класична формула ділового листа («У вкладенні надсилаю...»). Дієслово «przesyłać» звучить офіційніше за повсякденне «wysyłać» і вимагає знахідного відмінка: «podpisaną umowę»."}, {"type": "listen", "q": "Послухай і обери значення:", "audio": "Zapytał mnie, czy mam już decyzję z urzędu.", "opts": ["Він сказав мені, що вже отримав рішення з установи.", "Він запитав мене, чи маю я вже рішення з установи.", "Він попросив мене зачекати на рішення установи.", "Він поцікавився, коли я піду до установи."], "ans": 1, "exp": "У непрямому питанні без питального слова обов'язково ставимо «czy» (чи): «Zapytał mnie, czy mam...» — «Запитав мене, чи маю...». Слово «urząd» означає державна установа / управління."}, {"type": "build", "q": "Збери речення польською:", "ua": "Він сказав, що прийде на зустріч завтра.", "tokens": ["Powiedział,", "że", "przyjdzie", "na", "spotkanie", "jutro."], "extra": ["czy", "żeby", "przyszedł"], "audio": "Powiedział, że przyjdzie na spotkanie jutro.", "exp": "У польській непрямій мові (як і в українській, на відміну від англійської) немає узгодження часів: якщо дія буде в майбутньому, після «Powiedział, że» зберігається майбутній час «przyjdzie»."}, {"type": "type", "q": "Напиши польською офіційне прощання в кінці листа:", "ua": "З повагою", "hint": "Z  p • • • • • • • • m", "answer": "Z poważaniem", "accept": ["Z poważaniem", "z poważaniem", "Z poważaniem,"], "audio": "Z poważaniem", "exp": "«Z poważaniem» — найуніверсальніша офіційна формула завершення листа чи заяви («З повагою»). Для підкреслено врочистого стилю вживають також «Z wyrazami szacunku», а для нейтрального — «Pozdrawiam»."}]}, {"id": "b2_3", "num": 23, "title": "Безособові конструкції (-no/-to, się)", "desc": "podpisano umowę, mówi się, warto, należy, nie sposób", "icon": "🏛️", "guide": {"summary": "Польська мова надзвичайно часто використовує безособові конструкції там, де українська вживає «побудували», «кажуть» або форми на «-но/-то». Для минулого часу слугують форми на -no/-to, для теперішнього — дієслово 3-ї особи однини + się, а для оцінки й обов'язку — модальні предикативи.", "points": [{"pl": "Podpisano umowę. / Zbudowano nowy most. (-no/-to)", "ua": "безособовий минулий час (підписали / підписано договір) — додаток завжди у знахідному відмінку (Biernik), підмета немає"}, {"pl": "W Polsce pije się dużo herbaty. / Mówi się, że...", "ua": "безособова дія через «się» (п'ють, кажуть) — дієслово завжди у 3-й особі однини"}, {"pl": "Warto przeczytać. / Należy wypełnić wniosek.", "ua": "«warto» (варто) і «należy» (слід, потрібно — офіційніше за «trzeba») + інфінітив"}, {"pl": "Nie wypada pytać. / Nie sposób tego zrozumieć.", "ua": "«wypada» (личить, годиться), «nie sposób» (неможливо, годі) — елегантна лексика B2"}], "trap": "На відміну від пасиву «Most został zbudowany», після безособових форм на -no/-to іменник стоїть у ЗНАХІДНОМУ відмінку (Biernik): «Podpisano nową umowę» (не «nowa umowa»!), і додавати виконавця через «przez kogoś» НЕ МОЖНА."}, "exercises": [{"type": "fill", "q": "Обери правильний відмінок іменника після безособової форми на -no:", "sentence": "W zeszłym tygodniu podpisano ___.", "hint": "нову угоду (знахідний)", "opts": ["nowa umowa", "nową umowę", "nowej umowy", "nową umową"], "ans": 1, "audio": "W zeszłym tygodniu podpisano nową umowę.", "exp": "Безособова форма «podpisano» керує знахідним відмінком (Biernik), як і активне «podpisali»: «podpisano (kogo? co?) nową umowę». В українській так само: «підписано нову угоду»."}, {"type": "choice", "q": "Як правильно утворити безособову форму минулого часу від «zrobić» (зробили / зроблено)?", "audio": "Zrobiono generalny remont mieszkania.", "opts": ["zrobieto", "zrobiano", "zrobiono", "zrobiło się"], "ans": 2, "exp": "Форма на -no/-to твориться так само, як пасивний дієприкметник (zrobiony → zrobiono, otwarty → otwarto, zamknięty → zamknięto). Правильно: «Zrobiono remont»."}, {"type": "fill", "q": "Доповни речення правильною безособовою формою з «się»:", "sentence": "O tym projekcie ___ teraz w całej firmie.", "hint": "говорять (безособово)", "opts": ["mówią się", "mówiono się", "mówić się", "mówi się"], "ans": 3, "audio": "O tym projekcie mówi się teraz w całej firmie.", "exp": "У конструкції «дієслово + się» дієслово ЗАВЖДИ стоїть у 3-й особі однини (він/вона/воно), навіть якщо українською ми перекладаємо множиною («говорять»): «mówi się», «pije się», «robi się»."}, {"type": "choice", "q": "Що означає вираз «Nie sposób się z tym nie zgodzić»?", "audio": "Nie sposób się z tym nie zgodzić.", "opts": ["З цим неможливо не погодитися.", "Немає способу це змінити.", "Не варто з цим погоджуватися.", "Не личить про це сперечатися."], "ans": 0, "exp": "«Nie sposób» + інфінітив означає «неможливо / годі». Вираз «Nie sposób się z tym nie zgodzić» — природна й вишукана фраза для дискусій та есе рівня B2."}, {"type": "build", "q": "Збери речення польською:", "ua": "У Польщі п'ють багато чаю.", "tokens": ["W", "Polsce", "pije", "się", "dużo", "herbaty."], "extra": ["piją", "herbata", "pito"], "audio": "W Polsce pije się dużo herbaty.", "exp": "Безособове «pije się» відповідає українському «п'ють», а після «dużo» стоїть родовий відмінок: «herbaty»."}, {"type": "listen", "q": "Послухай і обери значення:", "audio": "Przed wysłaniem wniosku należy dokładnie sprawdzić wszystkie dane.", "opts": ["Після подання заяви варто зберегти копію всіх даних.", "До подання заяви неможливо перевірити всі дані.", "Перед надсиланням заяви слід ретельно перевірити всі дані.", "Під час заповнення заяви не личить пропускати жодні дані."], "ans": 2, "exp": "«Należy» — офіційна безособова форма зі значенням «слід / потрібно / належить», що часто трапляється в інструкціях, правилах і державних установах."}, {"type": "type", "q": "Напиши польською (1 слово):", "ua": "варто (у значенні «варто спробувати / подивитися»)", "hint": "w • • • o", "answer": "warto", "accept": ["warto", "Warto"], "audio": "warto", "exp": "«Warto» — незмінний безособовий предикатив, після якого йде інфінітив: «Warto spróbować» (Варто спробувати), «Warto było pojechać» (Варто було поїхати)."}]}, {"id": "b2_4", "num": 24, "title": "Складні числівники і точність", "desc": "dwoje dzieci, troje drzwi, z dwoma kolegami, półtora roku", "icon": "🧮", "guide": {"summary": "Польські числівники мають тонкі правила, які відрізняються від українських: збірні числівники (dwoje, troje, czworo) вживаються значно ширше, «półtora» має окрему форму жіночого роду «półtorej», а у відмінках чоловічі й жіночі форми розрізняються.", "points": [{"pl": "dwoje dzieci, troje drzwi, czworo oczu, dwoje przyjaciół", "ua": "збірні числівники — для дітей, множинних іменників (drzwi, okulary, nożyczki), парних органів і змішаних груп (чоловіки + жінки)"}, {"pl": "z dwoma kolegami / z dwiema koleżankami", "ua": "в орудному відмінку: «dwoma» (чол./сер.) і «dwiema» (літературна норма для жін. роду)"}, {"pl": "po pięciu latach / przed trzema dniami", "ua": "відмінювання числівників: «pięć → pięciu» (місцевий), «trzy → trzema» (орудний)"}, {"pl": "półtora roku / półtorej godziny", "ua": "«półtora» для чоловічого й середнього роду, «półtorej» для жіночого + родовий відмінок однини"}], "trap": "Для іменників, що мають лише множину (drzwi, okulary, skrzypce, spodnie), у польській вживають збірні числівники: «troje drzwi» (НЕ «trzy drzwi»!), причому дієслово стоїть в ОДНИНІ («jest troje drzwi»). А «półtora» і «półtorej» не відмінюються: «po półtora roku», «po półtorej godziny»."}, "exercises": [{"type": "fill", "q": "Обери правильний збірний числівник для слова «dzieci»:", "sentence": "Moi sąsiedzi mają ___ małych dzieci.", "hint": "двоє", "opts": ["dwa", "dwie", "dwoje", "dwóch"], "ans": 2, "audio": "Moi sąsiedzi mają dwoje małych dzieci.", "exp": "Зі словом «dzieci» (а також зі змішаними групами чоловіків і жінок) у польській мові обов'язково вживаємо збірні числівники: «dwoje dzieci», «troje dzieci», «czworo dzieci»."}, {"type": "fill", "q": "Доповни речення правильною формою «półtora / półtorej»:", "sentence": "Czekaliśmy na pociąg prawie ___ godziny.", "hint": "півтори (ж.р.)", "opts": ["półtorej", "półtora", "półtory", "półtorego"], "ans": 0, "audio": "Czekaliśmy na pociąg prawie półtorej godziny.", "exp": "Іменник «godzina» жіночого роду, тому потрібна форма «półtorej» (+ родовий відмінок однини: «godziny»). Для чоловічого й середнього роду вживаємо «półtora»: «półtora roku», «półtora miesiąca»."}, {"type": "choice", "q": "Як правильно сказати польською «У коридорі є троє дверей»?", "audio": "Na korytarzu jest troje drzwi.", "opts": ["Na korytarzu są trzy drzwi.", "Na korytarzu jest trzy drzwi.", "Na korytarzu są trójka drzwi.", "Na korytarzu jest troje drzwi."], "ans": 3, "exp": "Іменник «drzwi» не має однини (pluralia tantum), тому з ним вживаємо збірний числівник «troje» (а не «trzy»). Крім того, зі збірними числівниками дієслово стоїть в однині: «jest troje drzwi»."}, {"type": "choice", "q": "Обери правильний варіант у значенні «з двома подругами (колежанками)»:", "audio": "Poszłam na kolację z dwiema koleżankami.", "opts": ["z dwóch koleżankami", "z dwiema koleżankami", "z dwojgiem koleżankami", "z dwom koleżankami"], "ans": 1, "exp": "В орудному відмінку (Narzędnik) жіночого роду літературна норма — «z dwiema koleżankami», а для чоловічого й середнього — «z dwoma kolegami», «z dwoma oknami»."}, {"type": "build", "q": "Збери речення польською:", "ua": "Після п'яти років вони повернулися додому.", "tokens": ["Po", "pięciu", "latach", "wrócili", "do", "domu."], "extra": ["pięć", "lata", "z"], "audio": "Po pięciu latach wrócili do domu.", "exp": "Після прийменника «po» вживаємо місцевий відмінок (Miejscownik): «pięć» → «pięciu», «lata» → «latach» («po pięciu latach» — після п'яти років)."}, {"type": "listen", "q": "Послухай і обери значення:", "audio": "Mieszkam w Krakowie już półtora roku i pracuję z dwoma kolegami z Ukrainy.", "opts": ["Я живу в Кракові вже півтора року і працюю з двома колегами з України.", "Я живу в Кракові за півтори години від роботи з двома подругами з України.", "Я переїхав до Кракова два роки тому і працюю з двома колегами.", "Я живу в Кракові вже пів року і вчуся з двома друзями з України."], "ans": 0, "exp": "«Półtora roku» (півтора року — чоловічий рід) + «z dwoma kolegami» (з двома колегами-чоловіками в орудному відмінку)."}, {"type": "type", "q": "Напиши польською:", "ua": "півтора року", "hint": "p • • • • • a  r • • u", "answer": "półtora roku", "accept": ["półtora roku", "Półtora roku"], "audio": "półtora roku", "exp": "«Rok» — іменник чоловічого роду, тому «półtora» (не «półtorej»), а сам іменник стоїть у родовому відмінку однини: «półtora roku»."}]}, {"id": "b2_5", "num": 25, "title": "Ідіоми, живий польський і пастки B2", "desc": "brać pod uwagę, dogadać się, awans, pensja, urok", "icon": "🏆", "guide": {"summary": "На рівні B2 важливо не лише уникати граматичних помилок, а й звучати по-справжньому природно завдяки ідіомам і зв'язкам думок. Водночас саме на високому рівні найпідступнішими стають «фальшиві друзі перекладача» — слова, що звучать знайомо, але означають зовсім інше.", "points": [{"pl": "brać pod uwagę / z drugiej strony / w gruncie rzeczy", "ua": "брати до уваги / з іншого боку / по суті, власне кажучи"}, {"pl": "dogadać się / na dłuższą metę / bez dwóch zdań", "ua": "порозумітися, домовитися / у довгостроковій перспективі / без сумніву"}, {"pl": "mieć głowę na karku", "ua": "мати голову на плечах (бути кмітливим, розсудливим)"}, {"pl": "awans = підвищення, pensja = зарплата, urok = чарівність", "ua": "пастки: це НЕ «аванс» (zaliczka), НЕ «пенсія» (emerytura) і НЕ «урок» (lekcja)!"}, {"pl": "czaszka = череп, pukać = стукати, zapamiętać ≠ zapomnieć", "ua": "«чашка» = filiżanka/kubek; «zapamiętać» = запам'ятати, а «zapomnieć» = забути!"}], "trap": "Класичні пастки для українців на роботі й у побуті: «dostać awans» — отримати підвищення (а не аванс — zaliczka!), «dobra pensja» — хороша зарплата (а не пенсія — emerytura!), а «zapomnieć» — це ЗАБУТИ, тоді як «запам'ятати» — «zapamiętać»."}, "exercises": [{"type": "choice", "q": "Колега на роботі радісно каже: «Dostałem awans i wyższą pensję!». Що саме з ним сталося?", "audio": "Dostałem awans i wyższą pensję!", "opts": ["Він отримав аванс і першу пенсію.", "Він оформив позику й додаткову пенсію.", "Він отримав підвищення на посаді й вищу зарплату.", "Він узяв відпустку й отримав премію."], "ans": 2, "exp": "Подвійна пастка! Польське «awans» означає «підвищення» (а український аванс — «zaliczka»), а «pensja» — це «зарплата» (пенсія — «emerytura»)."}, {"type": "fill", "q": "Встав природний польський вираз у значенні «у довгостроковій перспективі»:", "sentence": "Taki plan może zadziałać teraz, ale ___ będzie zbyt drogi.", "hint": "у довгостроковій перспективі", "opts": ["bez dwóch zdań", "z drugiej strony", "w gruncie rzeczy", "na dłuższą metę"], "ans": 3, "audio": "Taki plan może zadziałać teraz, ale na dłuższą metę będzie zbyt drogi.", "exp": "«Na dłuższą metę» — дуже живий і популярний польський ідіом зі значенням «у довгостроковій перспективі / на тривалу дистанцію»."}, {"type": "choice", "q": "Обережно, фальшиві друзі! Що означає речення «To stare miasto ma swój urok»?", "audio": "To stare miasto ma swój urok.", "opts": ["Це старе місто має свою чарівність (свій шарм).", "У цьому старому місті є свій урок історії.", "На це старе місто наклали пристріт.", "У цьому старому місті великий ринок."], "ans": 0, "exp": "«Urok» у польській мові означає «чарівність, привабливість, шарм» (звідси й прикметник «uroczy» — чарівний). Українське «урок» польською — «lekcja»."}, {"type": "fill", "q": "Не сплутай схожі дієслова! Доповни речення:", "sentence": "Przepraszam, zupełnie ___ o naszym dzisiejszym spotkaniu.", "hint": "забув (не запам'ятав!)", "opts": ["zapamiętałem", "zapomniałem", "pamiętałem", "wspomniałem"], "ans": 1, "audio": "Przepraszam, zupełnie zapomniałem o naszym dzisiejszym spotkaniu.", "exp": "«Zapomnieć» = забути («zapomniałem o spotkaniu»), а «zapamiętać» = запам'ятати («zapamiętałem to nazwisko»). Звучать дуже подібно, але значення протилежні!"}, {"type": "build", "q": "Збери речення польською:", "ua": "Ми мусимо взяти до уваги всі витрати.", "tokens": ["Musimy", "wziąć", "pod", "uwagę", "wszystkie", "koszty."], "extra": ["do", "uwagi", "brać"], "audio": "Musimy wziąć pod uwagę wszystkie koszty.", "exp": "Українці часто калькують «do uwagi», але польською правильно лише «brać / wziąć POD uwagę» (+ знахідний відмінок: «uwagę»)! Це обов'язковий зворот для B2."}, {"type": "listen", "q": "Послухай і обери значення:", "audio": "Ktoś puka do drzwi, a w gruncie rzeczy nie spodziewałem się dzisiaj gości.", "opts": ["Хтось ламає двері, а я насправді чекав на гостей.", "Хтось дзвонить у двері, але я зовсім забув про гостей.", "Хтось зачиняє двері, хоча я не бачив сьогодні гостей.", "Хтось стукає у двері, а по суті я сьогодні не очікував гостей."], "ans": 3, "exp": "«Pukać do drzwi» — стукати у двері (польське «pukać» — абсолютно звичайне слово «стукати»), а «w gruncie rzeczy» — «по суті / власне кажучи»."}, {"type": "type", "q": "Напиши польською (у значенні «порозумітися / домовитися»):", "ua": "порозумітися, домовитися", "hint": "d • • • • • ć  s • ę", "answer": "dogadać się", "accept": ["dogadać się", "Dogadać się"], "audio": "dogadać się", "exp": "«Dogadać się» — живий, дуже частотний польський вираз, що означає «порозумітися, знайти спільну мову, домовитися» (наприклад: «Na pewno się dogadamy!»). Також запам'ятай: «mieć głowę na karku» (мати голову на плечах) і «bez dwóch zdań» (без сумніву)."}]}]}];
+const COURSE_KEY = "polski_course_v1";
+const ALL_LESSONS = [];
+const LESSON_MAP = new Map();
+const LEVEL_MAP = new Map();
+
+function indexCourseData() {
+  ALL_LESSONS.length = 0;
+  LESSON_MAP.clear();
+  LEVEL_MAP.clear();
+  COURSE.forEach(lvl => {
+    LEVEL_MAP.set(lvl.level, lvl);
+    lvl.lessons.forEach(les => {
+      les._level = lvl.level;
+      les._color = lvl.color;
+      ALL_LESSONS.push(les);
+      LESSON_MAP.set(les.id, les);
+    });
+  });
+}
+
+let appMode = "dict"; // "dict" | "course"
+let courseState = {
+  level: "A0",
+  completed: {}, // { lessonId: { stars: 1..3, bestPct: 0..100 } }
+  xp: 0,
+  streak: 0,
+  lastDay: "",
+  appMode: "dict"
+};
+
+let courseView = "map"; // "map" | "intro" | "lesson" | "done"
+let cLesson = null;
+let cSession = null; // { queue, idx, totalInit, mistakes, hearts, checked, selectedOpt, buildBank, buildPlaced, wrongIds }
+
+function loadCourseState() {
+  try {
+    const raw = localStorage.getItem(COURSE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (p && typeof p === "object") {
+        if (typeof p.level === "string" && LEVEL_MAP.has(p.level)) courseState.level = p.level;
+        if (p.completed && typeof p.completed === "object") courseState.completed = p.completed;
+        if (typeof p.xp === "number") courseState.xp = p.xp;
+        if (typeof p.streak === "number") courseState.streak = p.streak;
+        if (typeof p.lastDay === "string") courseState.lastDay = p.lastDay;
+        if (p.appMode === "dict" || p.appMode === "course") {
+          courseState.appMode = p.appMode;
+          appMode = p.appMode;
+        }
+      }
+    }
+  } catch (e) {}
+}
+
+function saveCourseState() {
+  courseState.appMode = appMode;
+  try {
+    localStorage.setItem(COURSE_KEY, JSON.stringify(courseState));
+  } catch (e) {}
+}
+
+function getTodayKey() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function updateStreakForToday() {
+  const today = getTodayKey();
+  if (courseState.lastDay === today) return;
+  const yest = new Date();
+  yest.setDate(yest.getDate() - 1);
+  const yKey = `${yest.getFullYear()}-${String(yest.getMonth() + 1).padStart(2, "0")}-${String(yest.getDate()).padStart(2, "0")}`;
+  if (courseState.lastDay === yKey) {
+    courseState.streak = (courseState.streak || 0) + 1;
+  } else {
+    courseState.streak = 1;
+  }
+  courseState.lastDay = today;
+}
+
+function switchAppMode(mode) {
+  appMode = mode === "course" ? "course" : "dict";
+  saveCourseState();
+  clearMatchTimer();
+  hideStickyBar();
+  syncModeChrome();
+  updateHeader();
+  if (appMode === "course") {
+    courseView = "map";
+    renderLevelPills();
+    renderCourseMap();
+  } else {
+    renderBlockPills();
+    initCurrentMode();
+  }
+}
+
+function syncModeChrome() {
+  document.querySelectorAll(".mode-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.appmode === appMode);
+  });
+  const dictWrap = document.getElementById("dictNavWrap");
+  const courseWrap = document.getElementById("courseNavWrap");
+  if (dictWrap) dictWrap.classList.toggle("hidden", appMode !== "dict");
+  if (courseWrap) courseWrap.classList.toggle("hidden", appMode !== "course" || courseView === "lesson");
+}
+
+function setCourseLevel(lvl) {
+  if (!LEVEL_MAP.has(lvl)) return;
+  courseState.level = lvl;
+  courseView = "map";
+  saveCourseState();
+  hideStickyBar();
+  syncModeChrome();
+  renderLevelPills();
+  renderCourseMap();
+}
+
+function renderLevelPills() {
+  const row = document.getElementById("levelPills");
+  if (!row) return;
+  row.innerHTML = COURSE.map(lvl => {
+    const doneCnt = lvl.lessons.filter(l => !!courseState.completed[l.id]).length;
+    const isDone = doneCnt === lvl.lessons.length;
+    const active = courseState.level === lvl.level;
+    return `<button class="pill ${active?'active':''} ${isDone?'done':''}" onclick="setCourseLevel('${lvl.level}')">
+      ${lvl.level} <span class="badge">${isDone ? '✓ ' + doneCnt + '/' + lvl.lessons.length : doneCnt + '/' + lvl.lessons.length}</span>
+    </button>`;
+  }).join("");
+}
+
+function renderCourseMap() {
+  hideStickyBar();
+  courseView = "map";
+  syncModeChrome();
+  updateHeader();
+
+  const lvl = LEVEL_MAP.get(courseState.level) || COURSE[0];
+  if (!lvl) return;
+  const doneCnt = lvl.lessons.filter(l => !!courseState.completed[l.id]).length;
+  const nextLes = lvl.lessons.find(l => !courseState.completed[l.id]) || lvl.lessons[0];
+
+  const app = document.getElementById("app");
+  app.innerHTML = `
+    <div class="course-banner" style="background:linear-gradient(135deg, ${lvl.color}, #1E293B);">
+      <div class="course-banner-top">
+        <div>
+          <h2>${esc(lvl.title)}</h2>
+          <p>${esc(lvl.subtitle)}</p>
+        </div>
+        <span class="course-badge">${doneCnt} / ${lvl.lessons.length}</span>
+      </div>
+      <button class="btn-main" style="width:100%;background:rgba(15,23,42,0.45);border:1px solid rgba(255,255,255,0.28);" onclick="openLessonIntro('${nextLes.id}')">
+        ▶ ${courseState.completed[nextLes.id] ? 'Повторити' : 'Продовжити'}: Урок ${nextLes.num} — ${esc(nextLes.title)}
+      </button>
+    </div>
+
+    <div class="path-wrap">
+      ${lvl.lessons.map((les, idx) => {
+        const rec = courseState.completed[les.id];
+        const isDone = !!rec;
+        const isNext = !isDone && les.id === nextLes.id;
+        const stars = isDone ? ("⭐".repeat(rec.stars || 1) + "☆".repeat(Math.max(0, 3 - (rec.stars || 1)))) : "☆☆☆";
+        const prevDone = idx > 0 && !!courseState.completed[lvl.lessons[idx - 1].id];
+        return `
+          <div class="path-step">
+            ${idx > 0 ? `<div class="path-conn ${prevDone ? 'done' : ''}"></div>` : ''}
+            <button class="lesson-card ${isDone ? 'done' : ''} ${isNext ? 'next' : ''}" onclick="openLessonIntro('${les.id}')">
+              <div class="node-circle" style="background:linear-gradient(135deg, ${lvl.color}, #1E293B);">${les.icon}</div>
+              <div class="lesson-meta">
+                <div class="lesson-num">Урок ${les.num} · ${lvl.level}</div>
+                <div class="lesson-title">${esc(les.title)}</div>
+                <div class="lesson-desc">${esc(les.desc)}</div>
+              </div>
+              <div class="lesson-right">
+                <span class="stars-txt">${stars}</span>
+                <span class="node-tag ${isDone ? 'done' : ''}">${isDone ? '✓ Пройдено' : (isNext ? '▶ Старт' : '7 вправ')}</span>
+              </div>
+            </button>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+function buildGuideHtml(les) {
+  const g = les.guide;
+  return `
+    <p style="margin:0 0 12px;font-size:14px;line-height:1.5;color:#E2E8F0;">${esc(g.summary)}</p>
+    ${g.points.map((pt, idx) => `
+      <div class="guide-point" onclick="speakGuidePoint('${les.id}', ${idx})">
+        <div style="min-width:0;">
+          <div style="font-size:14.5px;font-weight:800;color:#FFF;">${esc(pt.pl)}</div>
+          <div style="font-size:12.5px;color:#CBD5E1;margin-top:2px;">${esc(pt.ua)}</div>
+        </div>
+        <button class="mini-btn" type="button" aria-label="Озвучити">🔊</button>
+      </div>
+    `).join("")}
+    <div class="guide-trap"><strong>⚠️ Пастка для українців:</strong> ${esc(g.trap)}</div>
+  `;
+}
+
+function speakGuidePoint(lessonId, idx) {
+  const les = LESSON_MAP.get(lessonId);
+  if (!les || !les.guide || !les.guide.points[idx]) return;
+  const rawPl = les.guide.points[idx].pl;
+  const clean = rawPl.replace(/\(.*?\)/g, "").replace(/[→•]/g, " ").trim();
+  if (clean) speakPL(clean, false);
+}
+
+function openLessonIntro(lessonId) {
+  const les = LESSON_MAP.get(lessonId);
+  if (!les) return;
+  cLesson = les;
+  courseView = "intro";
+  syncModeChrome();
+
+  const rec = courseState.completed[les.id];
+  const app = document.getElementById("app");
+  app.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+      <button class="icon-btn" onclick="renderCourseMap()">← До карти курсу</button>
+      <span style="font-size:12.5px;font-weight:800;color:var(--primary);">Урок ${les.num} · ${les._level}</span>
+    </div>
+    <div class="guide-card">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+        <div class="node-circle" style="width:52px;height:52px;font-size:24px;background:linear-gradient(135deg,${les._color},#1E293B);">${les.icon}</div>
+        <div>
+          <h2 style="margin:0 0 2px;font-size:18px;">${esc(les.title)}</h2>
+          <div style="font-size:12.5px;color:var(--muted);">${esc(les.desc)}</div>
+        </div>
+      </div>
+      <div style="font-size:12px;font-weight:800;color:var(--primary);text-transform:uppercase;margin-bottom:8px;">📘 Коротке правило (тапни на приклад для звуку)</div>
+      ${buildGuideHtml(les)}
+    </div>
+  `;
+
+  setStickyBar(`
+    <button class="btn-main btn-green" style="width:100%;" onclick="startLesson('${les.id}')">
+      ${rec ? '🔁 Повторити урок (' + les.exercises.length + ' вправ)' : '▶ Почати урок (' + les.exercises.length + ' вправ)'}
+    </button>
+  `);
+}
+
+function openInLessonGuide() {
+  if (!cLesson) return;
+  document.getElementById("guideModalTitle").textContent = `📘 ${cLesson.title}`;
+  document.getElementById("guideModalBody").innerHTML = buildGuideHtml(cLesson);
+  document.getElementById("guideModal").classList.add("open");
+}
+
+function closeGuideModal() {
+  document.getElementById("guideModal").classList.remove("open");
+}
+
+function startLesson(lessonId) {
+  const les = LESSON_MAP.get(lessonId);
+  if (!les) return;
+  cLesson = les;
+  courseView = "lesson";
+  syncModeChrome();
+  hideStickyBar();
+  cSession = {
+    queue: les.exercises.map((ex, i) => Object.assign({ _origIdx: i, _retry: false }, ex)),
+    idx: 0,
+    totalInit: les.exercises.length,
+    mistakes: 0,
+    hearts: 5,
+    checked: false,
+    buildBank: [],
+    buildPlaced: []
+  };
+  renderCourseExercise();
+}
+
+function speakCurrentCourseAudio(slow) {
+  if (!cSession) return;
+  const ex = cSession.queue[cSession.idx];
+  if (ex && ex.audio) speakPL(ex.audio, !!slow);
+}
+
+function canShowChoiceAudioBefore(ex) {
+  if (!ex || !ex.audio) return false;
+  const cleanAudio = ex.audio.toLowerCase().replace(/[.!?«»"']/g, "").trim();
+  if (!cleanAudio) return false;
+  return ex.q.toLowerCase().includes(cleanAudio);
+}
+
+function renderCourseExercise() {
+  hideStickyBar();
+  if (!cSession || !cLesson) return;
+  if (cSession.idx >= cSession.queue.length) {
+    finishCourseLesson();
+    return;
+  }
+
+  const ex = cSession.queue[cSession.idx];
+  cSession.checked = false;
+  cSession.buildBank = [];
+  cSession.buildPlaced = [];
+
+  const doneCount = cSession.idx;
+  const totalCount = cSession.queue.length;
+  const pct = Math.round((doneCount / Math.max(1, totalCount)) * 100);
+  const typeLabels = {
+    choice: "📝 Вибір відповіді",
+    fill: "🧩 Заповни пропуск",
+    build: "🧱 Збери речення",
+    listen: "🎧 Аудіювання",
+    type: "⌨️ Письмо польською"
+  };
+
+  let bodyHtml = "";
+
+  if (ex.type === "choice") {
+    const showPreAudio = canShowChoiceAudioBefore(ex);
+    bodyHtml = `
+      <div class="quiz-card" style="text-align:left;">
+        <span class="ex-type-tag">${typeLabels.choice}${ex._retry ? ' · 🔁 Повтор' : ''}</span>
+        <div class="ex-q">${esc(ex.q)}</div>
+        ${showPreAudio ? `<button class="speak-btn" onclick="speakCurrentCourseAudio(false)">🔊 Прослухати</button>` : ''}
+      </div>
+      <div class="quiz-opts" id="cOpts">
+        ${ex.opts.map((o, i) => `
+          <button class="opt-btn" data-idx="${i}" onclick="checkCourseChoice(this, ${i})">
+            <span>${esc(o)}</span>
+          </button>
+        `).join("")}
+      </div>
+    `;
+  } else if (ex.type === "fill") {
+    const parts = ex.sentence.split("___");
+    const renderedSent = parts.map((p, idx) =>
+      idx < parts.length - 1 ? `${esc(p)}<span id="cFillBlank" class="fill-blank">_____</span>` : esc(p)
+    ).join("");
+    bodyHtml = `
+      <div class="quiz-card" style="text-align:left;">
+        <span class="ex-type-tag">${typeLabels.fill}${ex._retry ? ' · 🔁 Повтор' : ''}</span>
+        <div class="ex-q" style="font-size:15px;">${esc(ex.q)}</div>
+        <div class="fill-sentence">${renderedSent}</div>
+        ${ex.hint ? `<div style="text-align:center;font-size:12.5px;color:var(--muted);">💡 Підказка: <strong style="color:#FDE68A;">${esc(ex.hint)}</strong></div>` : ''}
+      </div>
+      <div class="quiz-opts" id="cOpts">
+        ${ex.opts.map((o, i) => `
+          <button class="opt-btn" data-idx="${i}" onclick="checkCourseChoice(this, ${i})">
+            <span>${esc(o)}</span>
+          </button>
+        `).join("")}
+      </div>
+    `;
+  } else if (ex.type === "listen") {
+    bodyHtml = `
+      <div class="quiz-card" style="text-align:left;">
+        <span class="ex-type-tag">${typeLabels.listen}${ex._retry ? ' · 🔁 Повтор' : ''}</span>
+        <div class="ex-q">${esc(ex.q)}</div>
+        <div class="listen-hero">
+          <button class="listen-big" onclick="speakCurrentCourseAudio(false)">🔊 Слухати</button>
+          <button class="listen-slow" onclick="speakCurrentCourseAudio(true)">🐢 Повільно</button>
+        </div>
+      </div>
+      <div class="quiz-opts" id="cOpts">
+        ${ex.opts.map((o, i) => `
+          <button class="opt-btn" data-idx="${i}" onclick="checkCourseChoice(this, ${i})">
+            <span>${esc(o)}</span>
+          </button>
+        `).join("")}
+      </div>
+    `;
+    setTimeout(() => speakCurrentCourseAudio(false), 150);
+  } else if (ex.type === "build") {
+    cSession.buildBank = shuffle(ex.tokens.concat(ex.extra || []));
+    bodyHtml = `
+      <div class="quiz-card" style="text-align:left;">
+        <span class="ex-type-tag">${typeLabels.build}${ex._retry ? ' · 🔁 Повтор' : ''}</span>
+        <div class="ex-q" style="font-size:14.5px;color:var(--muted);margin-bottom:4px;">${esc(ex.q)}</div>
+        <div style="font-size:18px;font-weight:900;color:#FFF;margin-bottom:12px;">«${esc(ex.ua)}»</div>
+        <div id="cBuildZone" class="build-zone"></div>
+        <div id="cBuildBank" class="word-bank"></div>
+      </div>
+    `;
+  } else if (ex.type === "type") {
+    bodyHtml = `
+      <div class="quiz-card" style="text-align:left;">
+        <span class="ex-type-tag">${typeLabels.type}${ex._retry ? ' · 🔁 Повтор' : ''}</span>
+        <div class="ex-q" style="font-size:14.5px;color:var(--muted);margin-bottom:4px;">${esc(ex.q)}</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <div style="font-size:20px;font-weight:900;color:#FFF;">${esc(ex.ua)}</div>
+          <div style="display:flex;gap:6px;flex-shrink:0;">
+            <button class="speak-btn" style="padding:7px 10px;" onclick="speakCurrentCourseAudio(false)" aria-label="Звук">🔊</button>
+            ${ex.hint ? `<button class="speak-btn slow" style="padding:7px 10px;" onclick="showCourseTypeHint()" aria-label="Підказка">💡</button>` : ''}
+          </div>
+        </div>
+        <input id="cTypeInput" class="spell-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+               placeholder="Напиши польською..." onkeydown="if(event.key==='Enter')checkCourseType()" />
+        <div class="diacritics">
+          ${PL_CHARS.map(ch => `<button class="dia-btn" type="button" onclick="insertCourseDia('${ch}')">${ch}</button>`).join("")}
+        </div>
+        <div id="cTypeHintBox"></div>
+      </div>
+    `;
+  }
+
+  document.getElementById("app").innerHTML = `
+    <div class="lesson-top">
+      <button class="icon-btn" onclick="renderCourseMap()" aria-label="Вийти">✕</button>
+      <div class="lesson-prog"><div class="lesson-prog-fill" style="width:${pct}%"></div></div>
+      <button class="icon-btn" onclick="openInLessonGuide()" title="Правило уроку">💡</button>
+      <span class="hearts-badge">❤️ ${cSession.hearts}</span>
+    </div>
+    ${bodyHtml}
+  `;
+
+  if (ex.type === "build") {
+    renderBuildArea();
+    renderBuildStickyCheck();
+  } else if (ex.type === "type") {
+    setStickyBar(`<button class="btn-main btn-green" style="width:100%;" onclick="checkCourseType()">Перевірити ✓</button>`);
+  }
+}
+
+function renderBuildArea() {
+  const zone = document.getElementById("cBuildZone");
+  const bank = document.getElementById("cBuildBank");
+  if (!zone || !bank || !cSession) return;
+  const placedSet = new Set(cSession.buildPlaced);
+  zone.classList.toggle("has-items", cSession.buildPlaced.length > 0);
+  zone.innerHTML = cSession.buildPlaced.length > 0
+    ? cSession.buildPlaced.map((bIdx, pos) => `<button class="word-chip placed" type="button" onclick="removeBuildChip(${pos})">${esc(cSession.buildBank[bIdx])}</button>`).join("")
+    : `<span style="font-size:13px;color:var(--muted);">Натискай слова нижче у правильному порядку...</span>`;
+  bank.innerHTML = cSession.buildBank.map((tok, bIdx) =>
+    `<button class="word-chip ${placedSet.has(bIdx) ? 'used' : ''}" type="button" onclick="selectBuildChip(${bIdx})">${esc(tok)}</button>`
+  ).join("");
+}
+
+function renderBuildStickyCheck() {
+  if (!cSession || cSession.checked) return;
+  const hasAny = cSession.buildPlaced.length > 0;
+  setStickyBar(`
+    <div style="display:flex;gap:8px;">
+      <button class="btn-main btn-ghost" style="padding:13px 14px;" onclick="clearBuildChips()" ${hasAny ? '' : 'disabled style="opacity:0.45;"'}>↺</button>
+      <button class="btn-main btn-green" style="flex:1;${hasAny ? '' : 'opacity:0.45;'}" onclick="checkCourseBuild()">Перевірити ✓</button>
+    </div>
+  `);
+}
+
+function selectBuildChip(bIdx) {
+  if (!cSession || cSession.checked) return;
+  if (cSession.buildPlaced.includes(bIdx)) return;
+  cSession.buildPlaced.push(bIdx);
+  renderBuildArea();
+  renderBuildStickyCheck();
+}
+
+function removeBuildChip(pos) {
+  if (!cSession || cSession.checked) return;
+  cSession.buildPlaced.splice(pos, 1);
+  renderBuildArea();
+  renderBuildStickyCheck();
+}
+
+function clearBuildChips() {
+  if (!cSession || cSession.checked) return;
+  cSession.buildPlaced = [];
+  renderBuildArea();
+  renderBuildStickyCheck();
+}
+
+function insertCourseDia(ch) {
+  const inp = document.getElementById("cTypeInput");
+  if (!inp || (cSession && cSession.checked)) return;
+  const start = inp.selectionStart || inp.value.length;
+  const end = inp.selectionEnd || inp.value.length;
+  inp.value = inp.value.slice(0, start) + ch + inp.value.slice(end);
+  inp.focus();
+  inp.setSelectionRange(start + 1, start + 1);
+}
+
+function showCourseTypeHint() {
+  if (!cSession || cSession.checked) return;
+  const ex = cSession.queue[cSession.idx];
+  const el = document.getElementById("cTypeHintBox");
+  if (el && ex && ex.hint) {
+    el.innerHTML = `<div class="feedback-box warn">Підказка: <strong>${esc(ex.hint)}</strong></div>`;
+  }
+}
+
+function showCourseFeedback(status, headline, ex) {
+  const nextLabel = cSession.idx + 1 < cSession.queue.length ? "Далі →" : "Завершити урок 🏆";
+  if (status !== "ok") {
+    cSession.mistakes++;
+    cSession.hearts = Math.max(0, cSession.hearts - 1);
+    const heartEl = document.querySelector(".hearts-badge");
+    if (heartEl) heartEl.textContent = "❤️ " + cSession.hearts;
+    if (!ex._retry) {
+      cSession.queue.push(Object.assign({}, ex, { _retry: true }));
+    }
+  }
+  if (ex.audio) speakPL(ex.audio, false);
+  setStickyBar(`
+    <div class="sticky-ex ${status}" onclick="speakCurrentCourseAudio(false)">
+      <div class="sticky-ex-pl">${headline} <span style="margin-left:4px;">🔊</span></div>
+      <div class="sticky-ex-ua">${esc(ex.exp)}</div>
+    </div>
+    <button class="btn-main btn-blue" style="width:100%;" onclick="advanceCourseStep()">${nextLabel}</button>
+  `);
+}
+
+function checkCourseChoice(btn, pickedIdx) {
+  if (!cSession || cSession.checked) return;
+  cSession.checked = true;
+  const ex = cSession.queue[cSession.idx];
+  const ok = pickedIdx === ex.ans;
+  document.querySelectorAll("#cOpts .opt-btn").forEach(b => {
+    const idx = parseInt(b.dataset.idx, 10);
+    if (idx === ex.ans) b.classList.add("correct");
+  });
+  if (!ok && btn) btn.classList.add("wrong");
+
+  if (ex.type === "fill") {
+    const blank = document.getElementById("cFillBlank");
+    if (blank) {
+      blank.textContent = ex.opts[ex.ans];
+      blank.classList.add(ok ? "filled" : "wrong");
+    }
+  }
+  const headline = ok ? `✅ Чудово! ${esc(ex.audio)}` : `❌ Правильно: ${esc(ex.opts[ex.ans])}`;
+  showCourseFeedback(ok ? "ok" : "err", headline, ex);
+}
+
+function normSentence(s) {
+  return String(s).trim().toLowerCase().replace(/\s+/g, " ").replace(/[.!?]+$/, "");
+}
+
+function checkCourseBuild() {
+  if (!cSession || cSession.checked) return;
+  if (cSession.buildPlaced.length === 0) return;
+  cSession.checked = true;
+  const ex = cSession.queue[cSession.idx];
+  const built = cSession.buildPlaced.map(i => cSession.buildBank[i]).join(" ");
+  const target = ex.tokens.join(" ");
+  const ok = normSentence(built) === normSentence(target);
+  const headline = ok ? `✅ Чудово! ${esc(target)}` : `❌ Правильно: ${esc(target)}`;
+  showCourseFeedback(ok ? "ok" : "err", headline, ex);
+}
+
+function checkCourseType() {
+  if (!cSession) return;
+  if (cSession.checked) {
+    advanceCourseStep();
+    return;
+  }
+  const inp = document.getElementById("cTypeInput");
+  if (!inp) return;
+  cSession.checked = true;
+  const ex = cSession.queue[cSession.idx];
+  const userNorm = normSentence(inp.value);
+  const accepts = (ex.accept && ex.accept.length ? ex.accept : [ex.answer]).map(normSentence);
+  const exactOk = accepts.includes(userNorm);
+  const diaOk = !exactOk && accepts.some(a => stripPolishDiacritics(a) === stripPolishDiacritics(userNorm));
+
+  if (exactOk) {
+    showCourseFeedback("ok", `✅ Ідеально! ${esc(ex.answer)}`, ex);
+  } else if (diaOk) {
+    showCourseFeedback("warn", `⚠️ Майже! Діакритики: ${esc(ex.answer)}`, ex);
+  } else {
+    showCourseFeedback("err", `❌ Правильно: ${esc(ex.answer)}`, ex);
+  }
+}
+
+function advanceCourseStep() {
+  if (!cSession) return;
+  cSession.idx++;
+  renderCourseExercise();
+}
+
+function finishCourseLesson() {
+  hideStickyBar();
+  courseView = "done";
+  syncModeChrome();
+
+  const les = cLesson;
+  const mistakes = cSession.mistakes;
+  const stars = mistakes <= 1 ? 3 : (mistakes <= 3 ? 2 : 1);
+  const accuracy = Math.max(0, Math.round(((cSession.totalInit - Math.min(mistakes, cSession.totalInit)) / Math.max(1, cSession.totalInit)) * 100));
+  const earnedXp = 20 + (stars === 3 ? 10 : (stars === 2 ? 5 : 0));
+
+  const prev = courseState.completed[les.id];
+  courseState.completed[les.id] = {
+    stars: Math.max(stars, prev ? (prev.stars || 0) : 0),
+    bestPct: Math.max(accuracy, prev ? (prev.bestPct || 0) : 0)
+  };
+  courseState.xp = (courseState.xp || 0) + earnedXp;
+  updateStreakForToday();
+  saveCourseState();
+  updateHeader();
+  renderLevelPills();
+
+  const curGlobalIdx = ALL_LESSONS.findIndex(l => l.id === les.id);
+  const nextLes = curGlobalIdx >= 0 && curGlobalIdx + 1 < ALL_LESSONS.length ? ALL_LESSONS[curGlobalIdx + 1] : null;
+
+  document.getElementById("app").innerHTML = `
+    <div class="summary-card">
+      <div style="font-size:48px;margin-bottom:6px;">${"⭐".repeat(stars)}${"☆".repeat(3 - stars)}</div>
+      <h2 style="margin:0 0 6px;">Урок ${les.num} пройдено!</h2>
+      <p style="font-size:15px;color:var(--muted);margin:0 0 14px;">${esc(les.title)}</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px;">
+        <div style="background:var(--surface2);border-radius:12px;padding:10px 6px;">
+          <div style="font-size:18px;font-weight:900;color:var(--amber);">+${earnedXp} XP</div>
+          <div style="font-size:11.5px;color:var(--muted);">Досвід</div>
+        </div>
+        <div style="background:var(--surface2);border-radius:12px;padding:10px 6px;">
+          <div style="font-size:18px;font-weight:900;color:var(--green);">${accuracy}%</div>
+          <div style="font-size:11.5px;color:var(--muted);">Точність</div>
+        </div>
+        <div style="background:var(--surface2);border-radius:12px;padding:10px 6px;">
+          <div style="font-size:18px;font-weight:900;color:#FB923C;">🔥 ${courseState.streak}</div>
+          <div style="font-size:11.5px;color:var(--muted);">Серія</div>
+        </div>
+      </div>
+      ${nextLes ? `<button class="btn-main btn-green" style="width:100%;margin-bottom:10px;" onclick="courseState.level='${nextLes._level}';saveCourseState();openLessonIntro('${nextLes.id}')">▶ Наступний: Урок ${nextLes.num} (${nextLes._level})</button>` : ''}
+      <button class="btn-main btn-blue" style="width:100%;" onclick="renderCourseMap()">🗺️ До карти курсу</button>
+    </div>
+  `;
+}
+
 // ---------- Reset Modal ----------
 function openResetModal() { document.getElementById("resetModal").classList.add("open"); }
 function closeResetModal() { document.getElementById("resetModal").classList.remove("open"); }
@@ -1759,17 +2767,36 @@ function confirmReset() {
   state.hard = [];
   syncSets();
   saveState();
+  courseState.completed = {};
+  courseState.xp = 0;
+  courseState.streak = 0;
+  courseState.lastDay = "";
+  saveCourseState();
   closeResetModal();
+  hideStickyBar();
   updateHeader();
-  renderBlockPills();
-  initCurrentMode();
+  if (appMode === "course") {
+    renderLevelPills();
+    renderCourseMap();
+  } else {
+    renderBlockPills();
+    initCurrentMode();
+  }
 }
 
 // ---------- Boot ----------
+indexCourseData();
 loadState();
+loadCourseState();
+syncModeChrome();
 updateHeader();
-renderBlockPills();
-initCurrentMode();
+if (appMode === "course") {
+  renderLevelPills();
+  renderCourseMap();
+} else {
+  renderBlockPills();
+  initCurrentMode();
+}
 </script>
 </body>
 </html>
