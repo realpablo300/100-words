@@ -31,7 +31,7 @@ import java.util.zip.GZIPInputStream;
  */
 public class DictDatabase {
 
-    private static final int DB_VERSION = 2;
+    private static final int DB_VERSION = 3;
     private static final String ASSET_NAME = "dict_pl_uk.db.bin";
     private static final String DB_NAME = "dict_pl_uk.db";
     private static final String PREFS_NAME = "polski_dict_db_prefs";
@@ -664,9 +664,23 @@ public class DictDatabase {
         SQLiteDatabase d = requireDb();
         JSONArray out = new JSONArray();
         if (d == null) return "[]";
-        try (Cursor c = d.rawQuery(
-                "SELECT form_pl, tag FROM forms WHERE entry_id = ? ORDER BY tag ASC, form_pl ASC LIMIT 48",
-                new String[]{String.valueOf(entryId)})) {
+        String sql = "SELECT form_pl, tag FROM forms WHERE entry_id = ? "
+                + "ORDER BY CASE "
+                + "WHEN tag LIKE 'теп.%' THEN 1 "
+                + "WHEN tag LIKE 'майб.%' THEN 2 "
+                + "WHEN tag LIKE 'мин.%' THEN 3 "
+                + "WHEN tag LIKE 'нак.%' THEN 4 "
+                + "WHEN tag LIKE 'наз.%' THEN 5 "
+                + "WHEN tag LIKE 'род.%' THEN 6 "
+                + "WHEN tag LIKE 'дав.%' THEN 7 "
+                + "WHEN tag LIKE 'знах.%' THEN 8 "
+                + "WHEN tag LIKE 'ор.%' THEN 9 "
+                + "WHEN tag LIKE 'місц.%' THEN 10 "
+                + "WHEN tag LIKE 'кл.%' THEN 11 "
+                + "WHEN tag LIKE 'ум.%' THEN 12 "
+                + "WHEN tag != '' THEN 13 "
+                + "ELSE 14 END ASC, tag ASC, form_pl ASC LIMIT 250";
+        try (Cursor c = d.rawQuery(sql, new String[]{String.valueOf(entryId)})) {
             Set<String> seen = new HashSet<>();
             while (c.moveToNext()) {
                 String fpl = c.getString(0);

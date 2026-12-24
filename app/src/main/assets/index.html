@@ -3207,6 +3207,66 @@ function commonPrefixLen(a, b) {
   return i;
 }
 
+// Fallback irregular forms for traps (id >= 90000), web preview, and high-frequency irregular verbs/nouns
+const IRREG_CLOZE_FORMS = {
+  "być": ["jestem","jesteś","jest","jesteśmy","jesteście","są","byłem","byłam","byłeś","byłaś","był","była","było","byli","były","będę","będziesz","będzie","będziemy","będziecie","będą","bądź","bądźmy","bądźcie"],
+  "mieć": ["mam","masz","ma","mamy","macie","mają","miałem","miałam","miał","miała","mieli","miały","miej"],
+  "móc": ["mogę","możesz","może","możemy","możecie","mogą","mogłem","mogłam","mógł","mogła","mogli","mogły"],
+  "musieć": ["muszę","musisz","musi","musimy","musicie","muszą","musiałem","musiałam","musiał","musiała","musieli"],
+  "chcieć": ["chcę","chcesz","chce","chcemy","chcecie","chcą","chciałem","chciałam","chciał","chciała","chcieli"],
+  "iść": ["idę","idziesz","idzie","idziemy","idziecie","idą","szedłem","szłam","szedł","szła","szli","szły","idź","idźmy","idźcie"],
+  "pójść": ["pójdę","pójdziesz","pójdzie","pójdziemy","pójdziecie","pójdą","poszedłem","poszłam","poszedł","poszła","poszli","pójdź"],
+  "przyjść": ["przyjdę","przyjdziesz","przyjdzie","przyjdziemy","przyjdą","przyszedłem","przyszłam","przyszedł","przyszła","przyszli","przyjdź"],
+  "wyjść": ["wyjdę","wyjdziesz","wyjdzie","wyjdziemy","wyjdą","wyszedłem","wyszłam","wyszedł","wyszła","wyszli","wyjdź"],
+  "wejść": ["wejdę","wejdziesz","wejdzie","wejdziemy","wejdą","wszedłem","weszłam","wszedł","weszła","weszli","wejdź"],
+  "przejść": ["przejdę","przejdziesz","przejdzie","przejdziemy","przejdą","przeszedłem","przeszłam","przeszedł","przeszła","przeszli"],
+  "odejść": ["odejdę","odejdziesz","odejdzie","odejdziemy","odejdą","odszedłem","odeszłam","odszedł","odeszła","odeszli"],
+  "znaleźć": ["znajdę","znajdziesz","znajdzie","znajdziemy","znajdą","znalazłem","znalazłam","znalazł","znalazła","znaleźli"],
+  "jechać": ["jadę","jedziesz","jedzie","jedziemy","jedziecie","jadą","jechałem","jechałam","jechał","jechała","jechali","jedź"],
+  "pojechać": ["pojadę","pojedziesz","pojedzie","pojedziemy","pojadą","pojechałem","pojechałam","pojechał","pojechała","pojechali"],
+  "wyjechać": ["wyjadę","wyjedziesz","wyjedzie","wyjedziemy","wyjadą","wyjechałem","wyjechałam","wyjechał","wyjechała","wyjechali"],
+  "przyjechać": ["przyjadę","przyjedziesz","przyjedzie","przyjedziemy","przyjadą","przyjechałem","przyjechał","przyjechała","przyjechali"],
+  "brać": ["biorę","bierzesz","bierze","bierzemy","bierzecie","biorą","brałem","brałam","brał","brała","brali","bierz"],
+  "zabrać": ["zabiorę","zabierzesz","zabierze","zabierzemy","zabiorą","zabrałem","zabrałam","zabrał","zabrała","zabrali","zabierz"],
+  "wybrać": ["wybiorę","wybierzesz","wybierze","wybierzemy","wybiorą","wybrałem","wybrałam","wybrał","wybrała","wybrali","wybierz"],
+  "odebrać": ["odbiorę","odbierzesz","odbierze","odbierzemy","odbiorą","odebrałem","odebrałam","odebrał","odebrała","odebrali","odbierz"],
+  "wziąć": ["wezmę","weźmiesz","weźmie","weźmiemy","weźmiecie","wezmą","wziąłem","wzięłam","wziął","wzięła","wzięli","weź"],
+  "zdjąć": ["zdejmę","zdejmiesz","zdejmie","zdejmiemy","zdejmą","zdjąłem","zdjęłam","zdjął","zdjęła","zdjęli","zdejmij"],
+  "dawać": ["daję","dajesz","daje","dajemy","dajecie","dają","dawałem","dawałam","dawał","dawała","dawali","dawaj"],
+  "dać": ["dam","dasz","da","damy","dacie","dadzą","dałem","dałam","dał","dała","dali","daj"],
+  "stać": ["stoję","stoisz","stoi","stoimy","stoicie","stoją","stałem","stałam","stał","stała","stali","stój"],
+  "spać": ["śpię","śpisz","śpi","śpimy","śpicie","śpią","spałem","spałam","spał","spała","spali","śpij"],
+  "prać": ["piorę","pierzesz","pierze","pierzemy","pierzecie","piorą","prałem","prałam","prał","prała","prali","pierz"],
+  "lecieć": ["lecę","lecisz","leci","lecimy","lecicie","lecą","leciałem","leciałam","leciał","leciała","lecieli","leć"],
+  "wiedzieć": ["wiem","wiesz","wie","wiemy","wiecie","wiedzą","wiedziałem","wiedziałam","wiedział","wiedziała","wiedzieli","wiedz"],
+  "powiedzieć": ["powiem","powiesz","powie","powiemy","powiecie","powiedzą","powiedziałem","powiedziałam","powiedział","powiedziała","powiedz"],
+  "jeść": ["jem","jesz","je","jemy","jecie","jedzą","jadłem","jadłam","jadł","jadła","jedli","jedz"],
+  "zjeść": ["zjem","zjesz","zje","zjemy","zjecie","zjedzą","zjadłem","zjadłam","zjadł","zjadła","zjedli","zjedz"],
+  "pić": ["piję","pijesz","pije","pijemy","pijecie","piją","piłem","piłam","pił","piła","pili","pij"],
+  "bać się": ["boję","boisz","boi","boimy","boicie","boją","bałem","bałam","bał","bała","bali","bój"],
+  "śmiać się": ["śmieję","śmiejesz","śmieje","śmiejemy","śmiejecie","śmieją","śmiałem","śmiałam","śmiał","śmiała","śmiali","śmiej"],
+  "myć się": ["myję","myjesz","myje","myjemy","myjecie","myją","myłem","myłam","mył","myła","myli","myj"],
+  "myć": ["myję","myjesz","myje","myjemy","myjecie","myją","myłem","myłam","mył","myła","myli","myj"],
+  "żyć": ["żyję","żyjesz","żyje","żyjemy","żyjecie","żyją","żyłem","żyłam","żył","żyła","żyli","żyj"],
+  "dotrzeć": ["dotrę","dotrzesz","dotrze","dotrzemy","dotrą","dotarłem","dotarłam","dotarł","dotarła","dotarli"],
+  "płakać": ["płaczę","płaczesz","płacze","płaczemy","płaczecie","płaczą","płakałem","płakałam","płakał","płakała","płakali","płacz"],
+  "kłaść": ["kładę","kładziesz","kładzie","kładziemy","kładziecie","kładą","kładłem","kładłam","kładł","kładła","kładli","kładź"],
+  "biec": ["biegnę","biegniesz","biegnie","biegniemy","biegną","biegłem","biegłam","biegł","biegła","biegli","biegnij"],
+  "usiąść": ["usiądę","usiądziesz","usiądzie","usiądziemy","usiądą","usiadłem","usiadłam","usiadł","usiadła","usiedli","usiądź"],
+  "dzień": ["dnia","dniowi","dniem","dniu","dni","dnie","dniom","dniami","dniach"],
+  "tydzień": ["tygodnia","tygodniowi","tygodniem","tygodniu","tygodnie","tygodni","tygodniom","tygodniami","tygodniach"],
+  "cukier": ["cukru","cukrowi","cukrem","cukrze","cukry","cukrów"],
+  "oko": ["oka","oku","okiem","oczy","oczu","oczom","oczami","oczach"],
+  "krew": ["krwi","krwią"],
+  "las": ["lasu","lasowi","lasem","lesie","lasy","lasów","lasom","lasami","lasach"],
+  "pies": ["psa","psu","psem","psie","psy","psów","psom","psami","psach"],
+  "sen": ["snu","snowi","snem","śnie","sny","snów","snom","snami","snach"],
+  "wieś": ["wsi","wsią","wsie","wsiom","wsiami","wsiach"],
+  "ręka": ["ręki","ręce","rękę","ręką","rąk","rękom","rękami","rękoma","rękach"],
+  "rok": ["roku","rokiem","lata","lat","latom","latami","latach"],
+  "człowiek": ["człowieka","człowiekowi","człowiekiem","człowieku","ludzie","ludzi","ludziom","ludźmi","ludziach"]
+};
+
 function makeClozeItem(w) {
   if (!w || !w.exPl || !w.pl) return null;
   const sent = w.exPl.trim();
@@ -3254,7 +3314,7 @@ function makeClozeItem(w) {
     }
   }
 
-  // 3) Known DB inflected forms match (handles irregulars like iść->idę, dzień->dnia, pies->psa)
+  // 3a) Known DB inflected forms match (full list up to 250 forms, diacritic-exact)
   if (hasNativeDict() && w.id < 90000 && typeof window.AndroidDict.getFormsForEntry === "function") {
     try {
       const formsArr = JSON.parse(window.AndroidDict.getFormsForEntry(w.id) || "[]");
@@ -3268,13 +3328,37 @@ function makeClozeItem(w) {
     } catch (e) {}
   }
 
-  // 4) Stem / longest common prefix match (diacritic-insensitive)
+  // 3b) Built-in irregular forms fallback (covers traps id >= 90000 & web preview)
+  const irregList = IRREG_CLOZE_FORMS[targetLow] || (searchTerms.length === 1 ? IRREG_CLOZE_FORMS[searchTerms[0]] : null);
+  if (irregList) {
+    const irregSet = new Set(irregList);
+    const hit = tokens.find(t => irregSet.has(t.low));
+    if (hit) {
+      return { w, before: sent.slice(0, hit.start), answer: hit.text, after: sent.slice(hit.end) };
+    }
+  }
+
+  // 3c) Productive Polish -ować -> -uj- conjugation stem fallback (e.g. kupować->kupuję, gotować->gotuję)
+  for (const term of searchTerms) {
+    if (term.length >= 6 && term.endsWith("ować")) {
+      const ujStem = stripPolishDiacritics(term.slice(0, -4)) + "uj";
+      const hit = tokens.find(t => t.norm.startsWith(ujStem) && t.norm.length >= ujStem.length + 1);
+      if (hit) {
+        return { w, before: sent.slice(0, hit.start), answer: hit.text, after: sent.slice(hit.end) };
+      }
+    }
+  }
+
+  // 4) Stem / longest common prefix match (diacritic-insensitive, guarding common prefixes)
   let bestTok = null;
   let bestScore = 0;
   for (const term of searchTerms) {
     const tNorm = stripPolishDiacritics(term);
     if (tNorm.length < 2) continue;
-    const minPref = tNorm.length <= 3 ? tNorm.length : Math.min(4, Math.max(3, tNorm.length - 2));
+    let minPref = tNorm.length <= 3 ? tNorm.length : Math.min(4, Math.max(3, tNorm.length - 2));
+    if (tNorm.length >= 6 && /^(przy|prze|roz|pod|nad)/.test(tNorm)) {
+      minPref = Math.max(minPref, 5);
+    }
     for (const tok of tokens) {
       if (tok.norm.length < 2) continue;
       const pref = commonPrefixLen(tok.norm, tNorm);
@@ -3291,8 +3375,9 @@ function makeClozeItem(w) {
     return { w, before: sent.slice(0, bestTok.start), answer: bestTok.text, after: sent.slice(bestTok.end) };
   }
 
-  // 5) Preposition / short exact fallback for multi-word trap phrases (e.g. "z powodu", "na ulicy")
+  // 5) Preposition fallback for multi-word trap phrases (e.g. "z powodu", "na ulicy"), never blanking reflexive "się"
   for (const term of parts) {
+    if (term === "się") continue;
     const hit = tokens.find(t => t.low === term);
     if (hit) {
       return { w, before: sent.slice(0, hit.start), answer: hit.text, after: sent.slice(hit.end) };
