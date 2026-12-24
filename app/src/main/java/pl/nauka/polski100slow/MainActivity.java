@@ -208,6 +208,12 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         }
 
         @JavascriptInterface
+        public String getInitError() {
+            String err = dictDb != null ? dictDb.getInitError() : "dictDb is null";
+            return err != null ? err : "";
+        }
+
+        @JavascriptInterface
         public String getStats() {
             return dictDb != null ? dictDb.getStats() : "{}";
         }

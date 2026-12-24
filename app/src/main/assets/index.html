@@ -1637,14 +1637,19 @@ function ensureDictProgress() {
 }
 
 window.onAndroidDictReady = function(ready) {
-  if (!ready) return;
-  syncNativeDictMeta();
-  updateHeader();
-  if (appMode !== "course") {
-    renderBlockPills();
-    if (state.tab === "dict" || state.filter.startsWith("tier:") || state.filter.startsWith("pos:") || state.filter === "all" || state.filter === "my") {
-      initCurrentMode();
+  if (ready) {
+    syncNativeDictMeta();
+    updateHeader();
+    if (appMode !== "course") {
+      renderBlockPills();
+      if (state.tab === "dict" || state.filter.startsWith("tier:") || state.filter.startsWith("pos:") || state.filter === "all" || state.filter === "my") {
+        initCurrentMode();
+      }
     }
+  }
+  const tm = document.getElementById("topicsModal");
+  if (tm && tm.classList.contains("open")) {
+    renderTopicsModalContent();
   }
 };
 
@@ -2093,6 +2098,7 @@ function toggleTierBlocks(tierNum) {
 }
 
 function renderTopicsModalContent() {
+  if (!dictStats && hasNativeDict()) syncNativeDictMeta();
   document.querySelectorAll("#topicsTabs .modal-tab").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.mtab === topicsModalTab);
   });
@@ -2141,7 +2147,10 @@ function renderTopicsModalContent() {
     }
   } else if (topicsModalTab === "tiers") {
     if (!dictStats || !Array.isArray(dictStats.tiers)) {
-      html = `<div style="padding:18px;text-align:center;color:var(--muted);font-size:13.5px;">⏳ Завантаження великої бази словника (29 000+ слів)...<br>Спробуйте відкрити через секунду.</div>`;
+      const dbErr = (window.AndroidDict && typeof window.AndroidDict.getInitError === "function") ? window.AndroidDict.getInitError() : "";
+      html = dbErr
+        ? `<div style="padding:18px;text-align:center;color:#FCA5A5;font-size:13px;">⚠️ Помилка завантаження бази:<br><code>${esc(dbErr)}</code></div>`
+        : `<div style="padding:18px;text-align:center;color:var(--muted);font-size:13.5px;">⏳ Розпаковується велика база словника (29 000+ слів)...<br>Зачекайте 1–2 секунди, список оновиться автоматично.</div>`;
     } else {
       html += `
         <button class="topic-row ${f==='all'?'active':''}" onclick="pickTopic('all')">

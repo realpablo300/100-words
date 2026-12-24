@@ -13,6 +13,7 @@ import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
+import java.io.PushbackInputStream;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -25,13 +26,13 @@ import java.util.zip.GZIPInputStream;
 
 /**
  * Offline SQLite + FTS4 Polish-Ukrainian dictionary database manager.
- * Unpacks assets/dict_pl_uk.db.gz once per DB_VERSION into internal storage
+ * Unpacks assets/dict_pl_uk.db.bin once per DB_VERSION into internal storage
  * and serves sub-5ms queries to WebView via MainActivity.DictBridge.
  */
 public class DictDatabase {
 
     private static final int DB_VERSION = 1;
-    private static final String ASSET_NAME = "dict_pl_uk.db.gz";
+    private static final String ASSET_NAME = "dict_pl_uk.db.bin";
     private static final String DB_NAME = "dict_pl_uk.db";
     private static final String PREFS_NAME = "polski_dict_db_prefs";
     private static final String PREF_VER_KEY = "installed_db_version";
@@ -72,12 +73,19 @@ public class DictDatabase {
                 if (tmpFile.exists()) {
                     tmpFile.delete();
                 }
-                try (InputStream raw = appContext.getAssets().open(ASSET_NAME);
-                     GZIPInputStream gis = new GZIPInputStream(new BufferedInputStream(raw, 65536));
+                try (PushbackInputStream pbis = new PushbackInputStream(
+                             new BufferedInputStream(appContext.getAssets().open(ASSET_NAME), 65536), 2);
                      BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(tmpFile), 65536)) {
+                    byte[] magic = new byte[2];
+                    int mRead = pbis.read(magic, 0, 2);
+                    if (mRead > 0) {
+                        pbis.unread(magic, 0, mRead);
+                    }
+                    boolean isGzip = (mRead == 2 && (magic[0] & 0xFF) == 0x1F && (magic[1] & 0xFF) == 0x8B);
+                    InputStream src = isGzip ? new GZIPInputStream(pbis, 65536) : pbis;
                     byte[] buf = new byte[65536];
                     int read;
-                    while ((read = gis.read(buf)) != -1) {
+                    while ((read = src.read(buf)) != -1) {
                         bos.write(buf, 0, read);
                     }
                     bos.flush();

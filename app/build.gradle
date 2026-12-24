@@ -10,8 +10,12 @@ android {
         applicationId "pl.nauka.polski100slow"
         minSdk 24
         targetSdk 34
-        versionCode 9
-        versionName "5.0"
+        versionCode 10
+        versionName "5.1"
+    }
+
+    androidResources {
+        noCompress 'bin'
     }
 
     signingConfigs {
