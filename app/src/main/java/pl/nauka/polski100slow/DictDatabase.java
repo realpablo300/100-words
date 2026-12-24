@@ -31,7 +31,7 @@ import java.util.zip.GZIPInputStream;
  */
 public class DictDatabase {
 
-    private static final int DB_VERSION = 1;
+    private static final int DB_VERSION = 2;
     private static final String ASSET_NAME = "dict_pl_uk.db.bin";
     private static final String DB_NAME = "dict_pl_uk.db";
     private static final String PREFS_NAME = "polski_dict_db_prefs";
@@ -655,6 +655,92 @@ public class DictDatabase {
         } catch (Exception ignored) {
         }
         return res.toString();
+    }
+
+    /**
+     * Fetch inflected forms / declension / conjugation rows for a single entry (uses idx_forms_entry_id).
+     */
+    public String getFormsForEntry(int entryId) {
+        SQLiteDatabase d = requireDb();
+        JSONArray out = new JSONArray();
+        if (d == null) return "[]";
+        try (Cursor c = d.rawQuery(
+                "SELECT form_pl, tag FROM forms WHERE entry_id = ? ORDER BY tag ASC, form_pl ASC LIMIT 48",
+                new String[]{String.valueOf(entryId)})) {
+            Set<String> seen = new HashSet<>();
+            while (c.moveToNext()) {
+                String fpl = c.getString(0);
+                String tag = c.getString(1);
+                String key = fpl + "|" + tag;
+                if (seen.add(key)) {
+                    JSONObject o = new JSONObject();
+                    o.put("formPl", fpl);
+                    o.put("tag", tag);
+                    out.put(o);
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        return out.toString();
+    }
+
+    /**
+     * Fetch clean trainer entries that have real bilingual example sentences (ex_pl != '') for Context/Cloze mode.
+     */
+    public String getContextPool(String scope, int blockNum, int limit, String learnedIdsCsv) {
+        SQLiteDatabase d = requireDb();
+        if (d == null) return "[]";
+        Set<Integer> learned = new HashSet<>(parseIntList(learnedIdsCsv));
+        int safeLimit = limit <= 0 ? 20 : Math.min(limit, 80);
+        int fetchN = Math.min(300, safeLimit * 5);
+        List<JSONObject> unlearned = new ArrayList<>();
+        List<JSONObject> rest = new ArrayList<>();
+
+        try {
+            String sql;
+            String[] args;
+            if (scope != null && scope.startsWith("tier:")) {
+                int tier = Integer.parseInt(scope.substring(5));
+                if (blockNum > 0) {
+                    sql = "SELECT " + ENTRY_COLS + " FROM entries e WHERE e.tier = ? AND e.block_num = ? AND e.ex_pl != '' ORDER BY e.id ASC";
+                    args = new String[]{String.valueOf(tier), String.valueOf(blockNum)};
+                } else {
+                    sql = "SELECT " + ENTRY_COLS + " FROM entries e WHERE e.tier = ? AND e.ex_pl != '' ORDER BY RANDOM() LIMIT ?";
+                    args = new String[]{String.valueOf(tier), String.valueOf(fetchN)};
+                }
+            } else if (scope != null && scope.startsWith("pos:")) {
+                String pos = scope.substring(4);
+                sql = "SELECT " + ENTRY_COLS + " FROM entries e WHERE e.in_trainer = 1 AND e.pos = ? AND e.ex_pl != '' ORDER BY RANDOM() LIMIT ?";
+                args = new String[]{pos, String.valueOf(fetchN)};
+            } else {
+                sql = "SELECT " + ENTRY_COLS + " FROM entries e WHERE e.in_trainer = 1 AND e.ex_pl != '' ORDER BY RANDOM() LIMIT ?";
+                args = new String[]{String.valueOf(fetchN)};
+            }
+
+            try (Cursor c = d.rawQuery(sql, args)) {
+                while (c.moveToNext()) {
+                    JSONObject obj = rowToEntryJson(c);
+                    if (learned.contains(obj.optInt("id"))) rest.add(obj);
+                    else unlearned.add(obj);
+                }
+            }
+            // Fallback to all examples if a specific 50-word high-tier block had 0 Tatoeba sentences
+            if (unlearned.isEmpty() && rest.isEmpty() && scope != null && scope.startsWith("tier:")) {
+                int tier = Integer.parseInt(scope.substring(5));
+                try (Cursor c = d.rawQuery(
+                        "SELECT " + ENTRY_COLS + " FROM entries e WHERE e.tier = ? AND e.ex_pl != '' ORDER BY RANDOM() LIMIT ?",
+                        new String[]{String.valueOf(tier), String.valueOf(fetchN)})) {
+                    while (c.moveToNext()) {
+                        JSONObject obj = rowToEntryJson(c);
+                        if (learned.contains(obj.optInt("id"))) rest.add(obj);
+                        else unlearned.add(obj);
+                    }
+                }
+            }
+            return mergePrioritized(unlearned, rest, safeLimit).toString();
+        } catch (Exception ignored) {
+            return "[]";
+        }
     }
 
     private static List<Integer> parseIntList(String csv) {

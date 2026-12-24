@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Потрібно для Android 11+ (API 30+), щоб TextToSpeech бачив системні голоси -->
+    <!-- Запитується лише коли користувач натискає мікрофон у режимі «Аудіо / Голос» -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Потрібно для Android 11+ (API 30+), щоб TextToSpeech і SpeechRecognizer бачили системні сервіси -->
     <queries>
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
         </intent>
     </queries>
 
